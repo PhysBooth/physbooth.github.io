@@ -1,0 +1,11 @@
+# Keep local exports and secrets out of the public site.
+/panoramas/
+/build/
+/dist/
+.env
+.env.*
+*.blend
+*.exr
+__pycache__/
+*.pyc
+.DS_Store
