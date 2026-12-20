@@ -90,5 +90,3 @@ The ticket booth comparison illustrates the combined effect of photon exposure a
 - The API reference includes common calls and a searchable action catalog. Tasks lists the ten task presets.
 - The Home scene strip uses the default panorama thumbnails for ten day/night scenes. The 16 actor-free SDK previews cover eight paired scenes. The rounded exposure readouts in readings.js come from their capture metadata.
 - Inter, Source Serif 4 and a Latin subset of DejaVu Sans Mono are bundled with their licenses in fonts/.
-
-Before public release, check the distribution permissions for XBot imagery and the scene previews and replace the repository links if the SDK remains private.
