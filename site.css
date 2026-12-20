@@ -37,8 +37,7 @@ nav [aria-current]:after{content:"";position:absolute;bottom:.45rem;height:3px;b
 .repo{gap:.65rem;padding-left:2vw;margin-left:3.4vw;border-left:1px solid #ffffff55;height:1.8rem}
 .repo a:not(.star){justify-content:center;width:2.5rem;height:2.5rem;color:#fff}
 .repo a:not(.star):hover{color:var(--orange)}
-.repo svg,.hf-mark{width:1.7rem;height:1.7rem}
-.hf-mark{background:currentColor;mask:url("assets/hf-logo.svg?v=3") center/contain no-repeat}
+.repo svg{width:1.7rem;height:1.7rem}
 .repo .star{margin-left:.45rem}
 .star{padding:.29rem .67rem;gap:.48rem;border:1px solid var(--orange);border-radius:.58rem;font-weight:550;font-size:.95rem}
 .star svg{width:1.06rem;height:1.06rem;fill:var(--orange);stroke:none}
