@@ -1303,7 +1303,7 @@ python -m physbooth view runs/portrait --comparison runs/repeated --output runs/
     <p>Photograph XBot waving at a train on Subway Platform. These examples use a GPU. To run them on a CPU, replace <code>device="gpu"</code> with <code>device="cpu"</code>.</p>
     <h2>01 &nbsp; Install PhysBooth</h2>
     <p>Use Linux x86-64 and Python 3.10 or later. Open a terminal in the folder containing the SDK wheel.</p>
-    <pre class="shell"><code>python -m pip install './physbooth-0.3.0-py3-none-any.whl[hf]'
+    <pre class="shell"><code>python -m pip install ./physbooth-0.3.0-py3-none-any.whl
 python -m physbooth setup</code></pre>
     <p>Setup fetches the starter scenes and presets from <a href="https://huggingface.co/datasets/Ruixiang/PhysBooth">Hugging Face</a> (about 22 MB). It checks for Blender 4.5 LTS with Cycles and installs Blender 4.5.8 if needed. Allow 2.5 GB of free space for a new Blender installation.</p>
     <p><b>When Mixamo opens,</b> choose <b>X Bot</b> and <b>Y Bot</b> under <a href="https://www.mixamo.com/">Characters</a>. Download each as FBX Binary with skin and no animation. Keep the original filenames in <code>~/Downloads</code>. Setup converts and checks both characters automatically.</p>
@@ -1311,8 +1311,8 @@ python -m physbooth setup</code></pre>
       <summary>Check the installation or use a different setup</summary>
       <p>Verify the starter scenes, Blender and both characters offline.</p>
       <pre class="shell"><code>python -m physbooth setup --check</code></pre>
-      <p><b>From source.</b> In the SDK checkout, install the HF extra and run setup.</p>
-      <pre class="shell"><code>python -m pip install '.[hf]'
+      <p><b>From source.</b> In the SDK checkout, install the package and run setup.</p>
+      <pre class="shell"><code>python -m pip install .
 python -m physbooth setup</code></pre>
       <p><b>On a server.</b> Copy both FBX files to one folder, then supply its path.</p>
       <pre class="shell"><code>python -m physbooth setup --source /path/to/downloads</code></pre>
