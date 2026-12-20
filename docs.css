@@ -73,6 +73,11 @@
 .reader pre:before{position:absolute;left:1.45rem;top:1.14em;content:"PYTHON";color:#a8b8be;font:.76em var(--mono);letter-spacing:.09em}
 .reader pre.json:before{content:"JSON"}
 .reader pre.shell:before{content:"SHELL"}
+#docs pre.shell code,#docs [id="docs/subway"]+p+pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:540px){
+  #docs .doc-pair{grid-template-columns:1fr}
+  #docs pre code{font-size:.85em}
+}
 .reader .article{gap:2rem;margin-top:2.2em;grid-template-columns:minmax(0,1.7fr) minmax(14rem,1fr)}
 .reader aside{padding-left:1.8rem}
 .reader .article aside p,.reader .article aside a{font-size:.93em}

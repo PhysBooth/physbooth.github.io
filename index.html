@@ -11,14 +11,14 @@
   <link rel="preload" href="fonts/inter.woff2" as="font" crossorigin>
   <script>if (location.hash === '#scene' || location.hash.startsWith('#scene/')) document.documentElement.classList.add('start-tour')</script>
   <style>.start-tour #home{display:none}</style>
-  <link rel="stylesheet" href="site.css?v=hf2">
+  <link rel="stylesheet" href="site.css?v=hf3">
   <link rel="stylesheet" href="panorama.css?v=spin1">
   <script defer src="readings.js?v=sceneNames1"></script>
   <script data-panorama-root="https://physbooth-pano.songrise.workers.dev/panoramas/" defer src="panorama.js?v=pano50hd1"></script>
-  <link rel="stylesheet" href="docs.css?v=motion1">
-  <script defer src="docs.js?v=motion1"></script>
-  <script defer src="site.js?v=micStudy1"></script>
-  <script defer src="home.js?v=pano50hd1"></script>
+  <link rel="stylesheet" href="docs.css?v=quick030">
+  <script defer src="docs.js?v=shot1"></script>
+  <script defer src="site.js?v=gpu030"></script>
+  <script defer src="home.js?v=gpu030"></script>
   <script defer src="optics.js?v=pinch85"></script>
 </head>
 <body>
@@ -42,37 +42,41 @@
     <a href="#ref-session">Docs</a>
   </nav>
   <div class="repo">
-    <a href="https://huggingface.co/datasets/Ruixiang/PhysBooth" aria-label="PhysBooth dataset on Hugging Face" title="Hugging Face dataset" target="_blank" rel="noopener noreferrer"><img src="assets/hf-logo.svg?v=mono" width="28" height="28" alt=""></a>
-    <a href="https://github.com/songrise/PhysBooth" aria-label="PhysBooth on GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
+    <a href="https://huggingface.co/datasets/Ruixiang/PhysBooth" aria-label="PhysBooth dataset on Hugging Face" title="Hugging Face dataset" target="_blank" rel="noopener noreferrer"><span class="hf-mark" aria-hidden="true"></span></a>
+    <a href="https://github.com/songrise/PhysBooth" aria-label="PhysBooth on GitHub" title="GitHub repository" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
     <a class="star" href="https://github.com/songrise/PhysBooth" target="_blank" rel="noopener" aria-label="Star PhysBooth on GitHub"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.6 7.3 1-5.3 5.1 1.3 7.3-6.4-3.5L5.6 22l1.3-7.3-5.3-5.1 7.3-1z"/></svg>Star</a>
   </div>
   <button id="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <main>
   <section id="home" aria-label="Home">
-    <div class="hero">
-      <div class="art" aria-hidden="true">
-        <img src="assets/studio.webp?v=f179150701" width="1586" height="992" alt="" fetchpriority="high">
-      </div>
-      <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
-      <div class="readout" title="Illustrative camera settings" aria-label="Example camera settings">
-        <span>f/2.8</span><span>1/125 s</span><span>ISO 200</span><span>EV +0.7</span>
-      </div>
-      <div class="intro">
-        <div class="kicker">Research infrastructure</div>
-        <h1>PhysBooth</h1>
-        <p class="tagline">A simulation environment for<br><em>agentic photography.</em></p>
-        <p class="lead">Give your agent a viewfinder. Let it pose the subject, frame the shot and adjust the light before it takes a photo.</p>
-        <div class="actions">
-          <a class="cta" href="#docs">Get Started <svg><use href="#arrow"/></svg></a>
-          <a class="secondary" href="#scene">Explore Scenes</a>
+    <div class="hero-track">
+      <div class="hero">
+        <div class="art" aria-hidden="true">
+          <img src="assets/studio.webp?v=f179150701" width="1586" height="992" alt="" fetchpriority="high">
         </div>
-      </div>
-      <div class="facts">
-        <a href="#scene"><svg><use href="#layers"/></svg><span><strong>50</strong>3D Scenes</span></a>
-        <a href="#tasks"><svg><use href="#task"/></svg><span><strong>10</strong>Task Presets</span></a>
-        <a href="#ref-session"><svg><use href="#code"/></svg><span><b>Python SDK</b>Camera &amp; lights</span></a>
-        <a href="#docs"><svg><use href="#cube"/></svg><span><b>Extensible</b>Scenes &amp; tasks</span></a>
+        <div class="hero-main">
+          <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="intro">
+            <div class="kicker">Research infrastructure</div>
+            <h1>PhysBooth</h1>
+            <p class="tagline">A simulation environment for<br><em>agentic photography.</em></p>
+            <p class="lead">Give your agent a viewfinder. Let it pose the subject, frame the shot and adjust the light before it takes a photo.</p>
+            <div class="actions">
+              <a class="cta" href="#docs">Get Started <svg><use href="#arrow"/></svg></a>
+              <a class="secondary" href="#scene">Explore Scenes</a>
+            </div>
+          </div>
+        </div>
+        <div class="facts">
+          <a href="#scene"><svg><use href="#layers"/></svg><span><strong>50</strong>3D Scenes</span></a>
+          <a href="#tasks"><svg><use href="#task"/></svg><span><strong>10</strong>Task Presets</span></a>
+          <a href="#ref-session"><svg><use href="#code"/></svg><span><b>Python SDK</b>Camera, lights &amp; actor</span></a>
+          <a href="#docs"><svg><use href="#cube"/></svg><span><b>Extensible</b>Scenes &amp; tasks</span></a>
+        </div>
+        <a class="scroll-cue" href="#controls" aria-label="Scroll to Try a shoot">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
       </div>
     </div>
     <div class="manual">
@@ -134,11 +138,6 @@
               <p class="fineprint">Vintage Theatre · Pre-rendered study</p>
             </div>
           </div>
-          <details class="settings" data-reveal>
-            <summary>Python task configuration</summary>
-            <p>These pre-rendered examples illustrate possible actions. The code sets permissions for your planner. Use the Vintage Theatre scene. Only the portrait examples need XBot.</p>
-            <pre><code id="permissions"></code></pre>
-          </details>
           <a class="inline" href="#tasks">Explore all 10 task presets <svg><use href="#arrow"/></svg></a>
         </section>
         <section id="environment">
@@ -183,7 +182,7 @@
             <h2><small>03</small>Shape the light.</h2>
             <p>Move the key light. Compare the lux readings on Ariel’s cheeks and the record sleeve. What changes when you switch exposure?</p>
           </div>
-          <div class="lab" data-reveal>
+          <div class="lab">
             <figure>
               <div id="probe-photo">
                 <img src="assets/ariel/45_90_1.jpg?v=isp1219" loading="lazy" width="1200" height="900" alt="Ariel in three-quarter profile beside a crate of records, lit from the right">
@@ -236,7 +235,7 @@
         </section>
         <section id="camera">
           <div class="camera-studies" id="optical-bench">
-            <div class="camera-head">
+            <div class="camera-head" data-reveal>
               <h2><small>04</small>The physics of a shot.</h2>
               <div class="segments" role="group" aria-label="Camera setting">
                 <button aria-pressed="true" aria-controls="sample-set_aperture">Aperture</button>
@@ -429,7 +428,7 @@
                   </g>
                   <use href="#photon" class="focal-spot" x="194" y="84"/>
                 </svg></div>
-                Eight lens profiles use real lens tests to model sharpness and light falloff across the frame.
+                Nineteen lens profiles use measured sharpness and light falloff across the frame.
               </li>
               <li>
                 <h3>Sensor</h3>
@@ -540,7 +539,9 @@
           </dialog>
         </section>
         <section id="comparison" aria-labelledby="comparison-title">
-          <h2 id="comparison-title"><small>05</small>Beyond viewpoint selection.</h2>
+          <div data-reveal>
+            <h2 id="comparison-title"><small>05</small>Beyond viewpoint selection.</h2>
+          </div>
           <div class="capabilities">
             <div>
               <table aria-labelledby="comparison-title" aria-describedby="comparison-key">
@@ -557,6 +558,11 @@
                   <tr>
                     <th scope="row"><button type="button" aria-pressed="false" data-tour="2" data-posing data-guide="#sdk-staging" data-photos="reflections/orsay-rest.jpg|reflections/orsay-arc.jpg"
                       data-split="0" data-before="Standing" data-after="Arabesque" data-caption="Echo the clock hands">Subject posing</button></th>
+                    <td>—</td><td>—</td><td>✓</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><button type="button" aria-pressed="false" data-guide="#ref-actor-set-props" data-photos="props/umbrella-hd-before.jpg|props/umbrella-hd-after.jpg"
+                      data-split="0" data-before="No umbrella" data-after="Red umbrella" data-caption="Add a red umbrella">Props</button></th>
                     <td>—</td><td>—</td><td>✓</td>
                   </tr>
                   <tr>
@@ -611,13 +617,13 @@
                   <tr>
                     <th scope="row"><button type="button" aria-pressed="false" data-lens data-crop="4" data-tour="6" data-guide="#ref-equipment/lens-profiles"
                       data-photos="camera/lab-lens-off.png|camera/lab-lens-on.png" data-split="39" data-before="Lens profile off" data-after="Lens profile on"
-                      data-caption="Inspect the frame edges">Lens aberrations &amp; vignetting</button></th>
+                      data-caption="Inspect the frame edges">Lens simulation</button></th>
                     <td>—</td><td>—</td><td>✓</td>
                   </tr>
                   <tr>
                     <th scope="row"><button type="button" aria-pressed="false" data-sensor data-crop="8" data-exposure="1/8000 s · ISO 3200" data-tour="7" data-guide="#ref-simulation/noise"
                       data-photos="camera/lab-noise-off.png|camera/lab-noise-on.png" data-split="47" data-before="Noise off" data-after="Noise on"
-                      data-caption="Look into the shadows">Sensor response &amp; noise</button></th>
+                      data-caption="Look into the shadows">Sensor simulation</button></th>
                     <td>—</td><td>—</td><td>✓</td>
                   </tr>
                   <tr>
@@ -628,10 +634,10 @@
                   </tr>
                 </tbody>
               </table>
-              <p id="comparison-key"><span>✓ Documented</span><span>◐ Limited scope</span><span>— Not documented</span></p>
+              <p id="comparison-key"><span>✓ Supported</span><span>◐ Limited scope</span><span>— Not documented</span></p>
             </div>
             <figure class="cap-preview">
-              <div class="cap-head">PhysBooth <span>08 / 12</span></div>
+              <div class="cap-head">PhysBooth <span>09 / 13</span></div>
               <div class="comparison">
                 <img loading="lazy" alt="Rear sync · 1/16" src="assets/studio/flash-1.jpg?v=isp1219">
                 <img loading="lazy" alt="Flash off" src="assets/studio/flash-0.jpg?v=isp1219">
@@ -671,9 +677,10 @@
         <section id="scenes">
           <div data-reveal>
             <h2><small>06</small>50 scenes to explore.</h2>
-            <p>Drag to look around. Change the time of day or follow a marker to another camera position.</p>
+            <p>Each scene is radiometrically calibrated to support physically based photography.</p>
+            <p class="scene-hint">Drag to look around, switch between day and night, or follow a marker to change viewpoints.</p>
           </div>
-          <div data-reveal>
+          <div>
             <div class="contact-head">
               <span id="tour-totals">66 starting views &nbsp; / &nbsp; 82 panoramas</span>
               <div class="segments" role="group" aria-label="Time of day">
@@ -702,7 +709,6 @@
               </div>
               <span class="walk-status" role="status">Loading view…</span>
             </div>
-            <div id="positions" role="group" aria-label="Camera positions"></div>
             <div class="contact" id="scene-strip" role="region" aria-label="Scene panoramas"></div>
             <div class="browse-scenes">
               <div class="scene-arrows">
@@ -714,21 +720,23 @@
           </div>
         </section>
         <section id="session">
-          <h2><small>07</small>Bring your own planner.</h2>
-          <p>Replay the <a href="#environment">subway shoot</a> with the Subway Platform expansion scene and XBot installed. Save <a href="assets/metroloop/subway.json?v=metroLight2" download="subway.json">subway.json ↓</a> beside <a href="assets/metroloop/subway.py" download="subway.py">subway.py ↓</a> for the poses, camera moves and lights.</p>
+          <div data-reveal>
+            <h2><small>07</small>Bring your own planner.</h2>
+            <p>Follow the <a href="#docs">Quick start</a> to install Subway Platform and the <a href="#ref-session-shot-presets">farewell preset</a>. To recreate the <a href="#environment">subway shoot</a>, save <a href="assets/metroloop/subway.json?v=gpu030" download="subway.json">subway.json ↓</a> beside <a href="assets/metroloop/subway.py?v=shot1" download="subway.py">subway.py ↓</a> and run <code>python subway.py</code>. Keep the default preview and final render presets. For CPU rendering, change <code>device="gpu"</code> to <code>device="cpu"</code>.</p>
+          </div>
           <div class="split">
             <pre><code><b>import</b> json
 <b>from</b> pathlib <b>import</b> Path
-<b>from</b> physbooth <b>import</b> PhysBooth
+<b>from</b> physbooth <b>import</b> PhysBooth, SceneCatalog
 
-plan = json.loads(Path(<i>"subway.json"</i>).read_text())
-<b>with</b> PhysBooth(<i>"subway_platform"</i>, actor=<i>"XBot"</i>,
-               device=<i>"gpu"</i>, **plan[<i>"setup"</i>]) <b>as</b> env:
+plan = json.loads(Path(__file__).with_suffix(<i>".json"</i>).read_text())
+shot = SceneCatalog().shot_presets(<i>"subway_platform"</i>)[<i>"farewell"</i>]
+<b>with</b> PhysBooth.from_preset(shot, device=<i>"gpu"</i>, **plan[<i>"setup"</i>]) <b>as</b> env:
     env.reset()
     p = env.planner
-    <b>for</b> step <b>in</b> [<i>"front"</i>, <i>"wave"</i>, <i>"frame"</i>, <i>"light"</i>]:
-        p.apply(plan[step])
-        view = p.observe()
+    p.apply(plan[<i>"frame"</i>])
+    view = p.step(plan[<i>"light"</i>])
+    view.image.save(<i>"auto.jpg"</i>, quality=94)
 
     # Keep XBot still and let the train blur.
     <b>if</b> view.camera[<i>"shutter_seconds"</i>] &lt; 1/60:
@@ -736,15 +744,15 @@ plan = json.loads(Path(<i>"subway.json"</i>).read_text())
         p.camera.set_iso(100)
         p.camera.set_aperture(2.2)
         p.camera.set_shutter_speed(<i>"1/8"</i>)
-    p.shoot().image.save(<i>"subway.jpg"</i>)</code></pre>
+    p.shoot().image.save(<i>"subway.jpg"</i>, quality=94)</code></pre>
             <figure class="sdk-output">
               <div class="segments" role="group" aria-label="Python example output">
                 <button aria-pressed="true">Auto</button>
                 <button aria-pressed="false">Manual</button>
               </div>
-              <img loading="lazy" src="assets/metroloop/light.jpg?v=metroLight2" width="1296" height="864" alt="XBot waving in front of the distinct train doors">
-              <img loading="lazy" src="assets/metroloop/subway.jpg?v=metroLight2" width="1296" height="864" alt="XBot waving beside a blurred train" hidden>
-              <figcaption>Auto · 1/520 s · ISO 3200</figcaption>
+              <img loading="lazy" src="assets/metroloop/light.jpg?v=gpu030" width="1296" height="864" alt="XBot waving in front of the distinct train doors">
+              <img loading="lazy" src="assets/metroloop/subway.jpg?v=gpu030" width="1296" height="864" alt="XBot waving beside a blurred train" hidden>
+              <figcaption>Auto · 1/507 s · ISO 3200</figcaption>
             </figure>
           </div>
           <div class="sdk-links">
@@ -756,7 +764,7 @@ plan = json.loads(Path(<i>"subway.json"</i>).read_text())
         </section>
       </div>
     </div>
-    <footer><span>PhysBooth</span><span>Hero artwork is graded. The optics diagrams are illustrative. <a href="#gallery">See simulator output</a></span><a href="#home">Back to top ↑</a></footer>
+    <footer><span>PhysBooth</span><span>Read our planning paper, <a href="https://arxiv.org/abs/2605.30318" target="_blank" rel="noopener noreferrer">Before the Shutter ↗</a></span><a href="#home">Back to top ↑</a></footer>
   </section>
   <section id="scene" hidden>
     <div id="tour-panel">
@@ -1022,23 +1030,26 @@ plan = json.loads(Path(<i>"subway.json"</i>).read_text())
       <figure><img src="scenes/record_shop-day.jpg" loading="lazy" alt="Record Shop by daylight."><figcaption>default · day</figcaption></figure>
       <figure><img src="scenes/record_shop-night.jpg" loading="lazy" alt="Record Shop under the shop lights at night."><figcaption>default · night</figcaption></figure>
     </div>
-    <h2>Start at the piano</h2>
-    <p>Use <code>initial_viewport</code> for the starting position and <code>lighting_condition</code> for the time of day.</p>
-    <pre><code>from physbooth import PhysBooth
+    <h2>Load a shot preset</h2>
+    <p>After <a href="#docs">Quick start</a>, install Record Shop and its presets.</p>
+    <pre class="shell"><code>python -m physbooth setup scenes record_shop</code></pre>
+    <p>The <code>piano_recital</code> shot selects the Piano Corner view and seats XBot at the keyboard. Choose the night lighting separately.</p>
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
 
-with PhysBooth(
-    "record_shop", actor=None,
-    initial_viewport="piano_corner",
-    lighting_condition="night",
-) as env:
-    env.reset().image.save("corner.jpg")</code></pre>
-    <details class="try-code"><summary>Which views and lighting options can I use?</summary>
-      <pre><code>from physbooth import SceneCatalog
+shot = SceneCatalog().shot_presets("record_shop")["piano_recital"]
+with PhysBooth.from_preset(shot, lighting_condition="night") as env:
+    env.validate()
+    env.reset().image.save("piano.jpg")</code></pre>
+    <p><a href="#ref-session-shot-presets">Browse all shot presets →</a> &nbsp; <a href="#ref-session-from-preset">Override the starting choices →</a></p>
+    <details class="try-code"><summary>Choose a viewpoint without a subject</summary>
+      <p>Set <code>PHYSBOOTH_ASSETS</code> to the folder containing your local library. Use <code>actor=None</code> to photograph the room alone.</p>
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
 
 options = SceneCatalog().options("record_shop")
-print(options.initial_viewports)
-print(options.lighting_conditions)</code></pre>
-      <p>Set <code>PHYSBOOTH_ASSETS</code> to the folder containing your local scene library.</p>
+print(options.initial_viewports, options.lighting_conditions)
+with PhysBooth("record_shop", actor=None, initial_viewport="piano_corner",
+               lighting_condition="night") as env:
+    env.reset().image.save("corner.jpg")</code></pre>
     </details>
     <p><a href="#scene">Browse the panoramas →</a></p>
   </section>
@@ -1048,12 +1059,10 @@ print(options.lighting_conditions)</code></pre>
     <div class="doc-loop"><div><b>Observe</b><span>Viewfinder &amp; meter</span></div><span>→</span><div><b>Decide</b><span>Your planner</span></div><span>→</span><div><b>Execute</b><span>PhysBooth</span></div></div>
     <h2>Try one decision</h2>
     <p>This simple planner zooms to 55 mm if the task allows it. Replace the <code>if</code> block with your own decision.</p>
-    <pre><code>from physbooth import PhysBooth
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
 
-with PhysBooth(
-    actor="XBot", initial_placement="standing",
-    task="composition_only",
-) as env:
+shot = SceneCatalog().shot_presets("record_shop")["piano_recital"]
+with PhysBooth.from_preset(shot, task="composition_only") as env:
     view = env.reset()
     planner = env.planner
     if "zoom" in planner.available_actions():
@@ -1062,7 +1071,7 @@ with PhysBooth(
         ])
     view.viewfinder.save("preview.jpg")
     planner.shoot().image.save("result.jpg")</code></pre>
-    <p>Here the host places XBot because the planner can only frame the shot. After a pose change or checkpoint restore, refresh <code>planner.action_schemas()</code> before choosing the next action.</p>
+    <p>The host loads the pianist before the framing task begins. After a pose change or checkpoint restore, refresh <code>planner.action_schemas()</code> before choosing the next action.</p>
     <p>Use <code>step()</code> to try another action and <code>shoot()</code> for the final photo. If a batch fails, check <a href="#ref-errors-request-error">RequestError</a> or <a href="#ref-errors-simulation-error">SimulationError</a> for the failing action and rollback status.</p>
   </section>
   <section id="sdk-camera" hidden class="page" data-nav="guides">
@@ -1074,14 +1083,20 @@ with PhysBooth(
     </div>
     <p class="note">These Record Shop examples change both camera position and focal length.</p>
     <h2>Place the head slightly left of center</h2>
-    <p>In the <a href="#docs">quick start</a>, try these lines just after <code>planner.actor.set_pose(...)</code>. The two numbers place the head 42% from the left and 68% from the bottom.</p>
-    <pre><code>cam = env.planner.camera
-cam.zoom(55)
-cam.look_at("head", (0.42, 0.68))
-cam.set_auto_focus(True)
-env.planner.observe().viewfinder.save("framed.jpg")</code></pre>
+    <p>Load the pianist, then place the head 42% from the left and 68% from the bottom.</p>
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets("record_shop")["piano_recital"]
+with PhysBooth.from_preset(shot, lighting_condition="night") as env:
+    env.reset()
+    cam = env.planner.camera
+    cam.zoom(55)
+    cam.look_at("head", (0.42, 0.68))
+    cam.set_auto_focus(True)
+    env.planner.observe().viewfinder.save("framed.jpg")</code></pre>
+    <p>Run the following examples inside the same <code>with</code> block.</p>
     <details class="try-code"><summary>Focus once and adjust white balance</summary>
-    <p>Continue with the quick start’s joint task and default ISP. Focus on the head, then compare a fixed color temperature with automatic white balance.</p>
+    <p>Keep the default joint task and image processing settings. Focus on the head, then compare a fixed color temperature with automatic white balance.</p>
     <pre><code>cam.focus_uv((0.42, 0.68))
 cam.set_white_balance(kelvin=4200)
 env.planner.observe().image.save("fixed.jpg")
@@ -1116,26 +1131,24 @@ env.planner.shoot().image.save("burst.jpg")</code></pre>
     </details>
   </section>
   <section id="sdk-staging" hidden class="page" data-nav="guides">
-    <h1>Pose the subject</h1>
+    <h1>Pose the subject and add props</h1>
     <p>Keep the camera still and change the pose. Here XBot moves from the rug to the piano bench.</p>
     <div class="doc-pair">
       <figure><img loading="lazy" src="assets/record/0.jpg" alt="XBot standing on the rug next to the piano."><figcaption>Starting pose</figcaption></figure>
       <figure><img loading="lazy" src="assets/record/1.jpg" alt="XBot sitting at the keyboard."><figcaption>Staged pose</figcaption></figure>
     </div>
-    <h2>Try a small change in the studio</h2>
-    <p>With the <a href="#docs">XBot asset</a> installed, the first pose places XBot at the studio’s standing point, turns the body 15° and bends the left elbow.</p>
-    <pre><code>from physbooth import PhysBooth
+    <p>Load the Record Shop shot with XBot standing, then apply its saved pose.</p>
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
 
-with PhysBooth(
-    actor="XBot", task="staging_only"
+shot = SceneCatalog().shot_presets("record_shop")["piano_recital"]
+with PhysBooth.from_preset(
+    shot, initial_pose=None, initial_placement="standing",
+    lighting_condition="night", task="staging_only",
 ) as env:
-    env.reset()
-    env.actor.set_pose({
-        "yaw_deg": 15,
-        "joints": {"left_elbow": [0, 20, 0]},
-    })
-    env.observe().image.save("pose.jpg")</code></pre>
-    <p>Check <code>env.capabilities</code> for the joints you can move. Joint angles here are in degrees.</p>
+    env.reset().image.save("standing.jpg")
+    env.actor.preset(shot.initial_pose)
+    env.observe().image.save("pianist.jpg")</code></pre>
+    <p><a href="#ref-actor-apply-pose-preset">actor.preset()</a> keeps the camera still. Use <a href="#ref-actor-set-pose">set_pose()</a> to change individual joints afterward.</p>
     <details class="try-code"><summary>Describe a pose in plain English</summary>
     <p><a href="#docs/staging">Install optional staging</a> and configure a <a href="#ref-session/staging">language staging provider</a> on the host. Choose a view with a visible bench. Providers may make external requests.</p>
     <pre><code>env.actor.stage(
@@ -1145,6 +1158,28 @@ with PhysBooth(
 )</code></pre>
     <p>Replace the example coordinates with a point on the seat in your view.</p>
     </details>
+    <h2>Add a red umbrella</h2>
+    <p>The <a href="#ref-session-shot-presets">rain_portrait shot</a> includes a red umbrella. Start with <code>props=[]</code> to leave it out, then restore the shot’s props. Watch XBot’s right hand close around the handle.</p>
+    <div class="doc-pair">
+      <figure><img loading="lazy" src="assets/props/umbrella-before.jpg?v=isp1219" width="720" height="480" alt="XBot outside the convenience store with an empty right hand."><figcaption>Empty hand</figcaption></figure>
+      <figure><img loading="lazy" src="assets/props/umbrella-after.jpg?v=isp1219" width="720" height="480" alt="XBot holding a red umbrella outside the same store."><figcaption>Red umbrella</figcaption></figure>
+    </div>
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets("neon_convenience_store")["rain_portrait"]
+with PhysBooth.from_preset(shot, props=[]) as env:
+    env.reset()
+    cam = env.camera
+    cam.zoom(47)
+    cam.look_at("head", (0.49, 0.54))
+    cam.set_mode("M")
+    cam.set_aperture(2.8)
+    cam.set_iso(400)
+    cam.set_shutter_speed("1/15")
+    env.shoot().image.save("before.jpg")
+    env.actor.set_props(shot.props)
+    env.shoot().image.save("umbrella.jpg")</code></pre>
+    <p>Each <a href="#ref-actor-set-props">set_props()</a> call replaces the entire selection. See how to combine a scarf and umbrella or place a paper boat in the courtyard pool.</p>
   </section>
   <section id="sdk-lighting" hidden class="page" data-nav="guides">
     <h1>Add a key light</h1>
@@ -1173,12 +1208,12 @@ with PhysBooth(
   </section>
   <section id="sdk-capture" hidden class="page" data-nav="guides">
     <h1>Save a preview and a final photo</h1>
-    <p>Previews default to <code>standard</code> (up to 64 samples per pixel). Final shots default to <code>high</code> (up to 256). This example uses <code>draft</code> for faster framing.</p>
+    <p>Previews default to <code>standard</code> (up to 64 samples per pixel). Final shots default to <code>high</code> (up to 256). We recommend keeping these defaults.</p>
     <pre><code>from physbooth import PhysBooth, SimulationConfig
 
 with PhysBooth(
     actor="XBot", initial_placement="standing", width=960,
-    preview_preset="draft", final_preset="high",
+    device="gpu",
     simulation=SimulationConfig(handheld_blur=False, noise=True),
 ) as env:
     env.reset().viewfinder.save("preview.jpg")
@@ -1216,18 +1251,79 @@ python -m physbooth view runs/portrait --comparison runs/repeated --output runs/
   <section id="docs" data-nav="guides" hidden class="page">
     <div class="kicker">Quick start</div>
     <h1>Take your first photo</h1>
-    <p>Photograph XBot in the built-in studio. You can run this example on a CPU without an API key.</p>
+    <p>Photograph XBot waving at a train on Subway Platform. These examples use a GPU. To run them on a CPU, replace <code>device="gpu"</code> with <code>device="cpu"</code>.</p>
+    <h2>01 &nbsp; Install PhysBooth</h2>
+    <p>Use Linux x86-64 and Python 3.10 or later. Open a terminal in the folder containing the SDK wheel.</p>
+    <pre class="shell"><code>python -m pip install './physbooth-0.3.0-py3-none-any.whl[hf]'
+python -m physbooth setup</code></pre>
+    <p>Setup fetches the starter scenes and presets from <a href="https://huggingface.co/datasets/Ruixiang/PhysBooth">Hugging Face</a> (about 22 MB). It checks for Blender 4.5 LTS with Cycles and installs Blender 4.5.8 if needed. Allow 2.5 GB of free space for a new Blender installation.</p>
+    <p><b>When Mixamo opens,</b> choose <b>X Bot</b> and <b>Y Bot</b> under <a href="https://www.mixamo.com/">Characters</a>. Download each as FBX Binary with skin and no animation. Keep the original filenames in <code>~/Downloads</code>. Setup converts and checks both characters automatically.</p>
+    <details class="try-code" id="docs/install">
+      <summary>Check the installation or use a different setup</summary>
+      <p>Verify the starter scenes, Blender and both characters offline.</p>
+      <pre class="shell"><code>python -m physbooth setup --check</code></pre>
+      <p><b>From source.</b> In the SDK checkout, install the HF extra and run setup.</p>
+      <pre class="shell"><code>python -m pip install '.[hf]'
+python -m physbooth setup</code></pre>
+      <p><b>On a server.</b> Copy both FBX files to one folder, then supply its path.</p>
+      <pre class="shell"><code>python -m physbooth setup --source /path/to/downloads</code></pre>
+      <p><b>Studio only.</b> After installing the wheel, run the command below and skip to the <a href="#docs/studio">studio portrait</a>. Omit <code>actor="XBot"</code> to use the built-in mannequin without downloading scenes or characters.</p>
+      <pre class="shell"><code>python -m physbooth setup blender</code></pre>
+      <p><b>More scenes.</b> Install a scene with its presets or download the full library (about 12 GB).</p>
+      <pre class="shell"><code>python -m physbooth setup scenes hong_kong</code></pre>
+      <pre class="shell"><code>python -m physbooth setup scenes --all</code></pre>
+      <p><b>Genesis 9 loader coming soon.</b> Compatible Genesis 9 <code>.blend</code> files already work.</p>
+    </details>
+    <h2 id="docs/subway">02 &nbsp; Take the first shot</h2>
+    <p>Load the <code>farewell</code> pose and save your first photograph. We recommend the SDK defaults for all examples on this page. <code>reset()</code> renders a standard preview (up to 64 samples per pixel) and <code>shoot()</code> takes a high-quality photograph (up to 256).</p>
+    <pre><code>from physbooth import PhysBooth, SceneCatalog
+
+catalog = SceneCatalog()
+print([s.id for s in catalog.list()])
+shot = catalog.shot_presets("subway_platform")["farewell"]
+
+with PhysBooth.from_preset(shot, device="gpu", width=800) as env:
+    env.reset()
+    env.shoot().image.save("platform.jpg", quality=94)</code></pre>
+    <div class="doc-pair">
+      <figure><img src="assets/metroloop/platform-start.jpg?v=gpu030" width="800" height="533" loading="lazy" alt="XBot waves beside a subway train in the default view down the platform."><figcaption>platform.jpg · Your first frame</figcaption></figure>
+      <figure><img src="assets/metroloop/subway.jpg?v=gpu030" width="1296" height="864" loading="lazy" alt="A closer side view of XBot with the moving train blurred behind it."><figcaption>subway.jpg · Homepage example</figcaption></figure>
+    </div>
+    <p>Keep the pose and change the photograph. The <a href="#session">homepage script</a> moves the camera to the side, lights XBot and slows the shutter to blur the train.</p>
     <div class="article">
       <div>
-        <h2>01 &nbsp; Install the SDK</h2>
-        <p>Use Linux, Python 3.10+ and Blender 4.5.8 LTS with Cycles. In your <a href="https://github.com/songrise/PhysBooth">PhysBooth checkout</a>, set the Blender path and install the SDK.</p>
-        <pre class="shell"><code>export PHYSBOOTH_BLENDER=/path/to/blender
-export PHYSBOOTH_ASSETS="$PWD/assets-local"
-python -m pip install .</code></pre>
-        <p>Put your licensed <code>XBot.blend</code> in <code>assets-local/human/</code>.</p>
+        <h2 id="docs/studio">03 &nbsp; Light a studio portrait</h2>
+        <p>By default, <a href="#ref-session-reset">reset()</a> shows the empty studio. The first <code>set_pose()</code> places XBot and turns it slightly. Then zoom to 70 mm and add a key light.</p>
+        <pre><code>from physbooth import PhysBooth
+
+with PhysBooth(actor="XBot", device="gpu", width=800) as env:
+    env.reset()
+    planner = env.planner
+    planner.actor.set_pose({"yaw_deg": 25})
+    planner.camera.zoom(70)
+    planner.camera.look_at("head", (0.46, 0.76))
+    planner.lighting.set_light(
+        "key", distance=1.8, azimuth=45,
+        elevation=30, energy=35
+    )
+    planner.observe().viewfinder.save("preview.jpg", quality=94)
+    planner.shoot().image.save("portrait.jpg", quality=94)</code></pre>
+        <p class="note">To check your installation without a character file, omit <code>actor="XBot"</code> to use the built-in debug figure.</p>
+      </div>
+      <aside>
+        <h2>Sample output</h2>
+        <figure class="example">
+          <img src="assets/preview.jpg?v=gpu030" loading="lazy" alt="XBot in the studio with exposure and focus settings above the photograph.">
+          <figcaption>preview.jpg · Viewfinder</figcaption>
+          <img src="assets/portrait.jpg?v=gpu030" loading="lazy" alt="Studio portrait of XBot under the key light without the status bar.">
+          <figcaption>portrait.jpg · Final capture</figcaption>
+        </figure>
+        <p><a href="#manual">Read the viewfinder →</a></p>
+      </aside>
+    </div>
         <details class="try-code" id="docs/staging">
           <summary>Optional · Install natural language staging</summary>
-          <p>Skip this for the portrait below. Install the extra to direct a subject with text, such as “Sit on the bench.” Run these commands from the PhysBooth checkout in your SDK environment.</p>
+          <p>Skip this step for the examples on this page. Install the extra to direct a subject with text, such as “Sit on the bench.” Run these commands from the PhysBooth checkout in your SDK environment.</p>
           <pre class="shell"><code>python -m pip install -e '.[staging]'
 export PHYSBOOTH_SMPLX_DATA=/path/to/smplx/data</code></pre>
           <p>Point the variable at your licensed SMPL-X Blender add-on data directory. The SDK needs <code>smplx_handposes.npz</code> there even when you use an external service.</p>
@@ -1241,40 +1337,7 @@ export PHYSBOOTH_SMPLX_DATA=/path/to/smplx/data</code></pre>
           <p>For the built-in <a href="#ref-staging-openai-proposal">OpenAI proposal provider</a>, set <code>OPENAI_API_KEY</code> on the host. Calling <code>stage()</code> sends images to the provider and may incur charges.</p>
           <p>Use <code>actor="smplx"</code> or configure <a href="#ref-staging-rokoko">Rokoko</a> for XBot, YBot or Genesis 9. <a href="https://github.com/songrise/PhysBooth/blob/main/docs/staging.md#host-configuration">See the complete host setup →</a></p>
         </details>
-        <h2>02 &nbsp; Frame and light a portrait</h2>
-        <p>By default, <a href="#ref-session-reset">reset()</a> shows the empty studio. The first <code>set_pose()</code> places XBot and turns it slightly. Then zoom to 70 mm and add a key light.</p>
-        <pre><code>from physbooth import PhysBooth
-
-with PhysBooth(
-    actor="XBot", width=800,
-    preview_preset="draft",
-    final_preset="draft",
-) as env:
-    env.reset()
-    planner = env.planner
-    planner.actor.set_pose({"yaw_deg": 25})
-    planner.camera.zoom(70)
-    planner.camera.look_at("head", (0.46, 0.76))
-    planner.lighting.set_light(
-        "key", distance=1.8, azimuth=45,
-        elevation=30, energy=35
-    )
-    planner.observe().viewfinder.save("preview.jpg")
-    planner.shoot().image.save("portrait.jpg")</code></pre>
-        <p class="note">To check your installation without a character file, omit <code>actor="XBot"</code> to use the built-in debug figure.</p>
-      </div>
-      <aside>
-        <h2>Sample output</h2>
-        <figure class="example">
-          <img src="assets/preview.jpg?xbot030" loading="lazy" alt="XBot in the studio with exposure and focus settings above the photograph.">
-          <figcaption>preview.jpg · Viewfinder</figcaption>
-          <img src="assets/portrait.jpg?xbot030" loading="lazy" alt="XBot playing the piano under the key light without the status bar.">
-          <figcaption>portrait.jpg · Final capture</figcaption>
-        </figure>
-        <p><a href="#manual">Read the viewfinder →</a></p>
-      </aside>
-    </div>
-    <h2 id="docs/planner">03 &nbsp; Run a minimal external planner</h2>
+    <h2 id="docs/planner">04 &nbsp; Run a minimal external planner</h2>
     <p>Run this script on its own with the same XBot asset. The planner turns the subject, frames the head and fixes the exposure. It checks each preview before increasing the power of the same key light.</p>
     <pre><code>from PIL import ImageStat
 from physbooth import PhysBooth
@@ -1303,8 +1366,7 @@ def external_planner(p):
     return p.shoot().image
 
 
-with PhysBooth(actor="XBot", width=480, preview_preset="draft",
-               final_preset="draft") as env:
+with PhysBooth(actor="XBot", device="gpu", width=480) as env:
     env.reset()
     external_planner(env.planner).save("planned.jpg")</code></pre>
     <p>Each line prints the lamp power in watts and the average brightness around the head on a 0–255 scale. The planner takes one photo when the reading reaches 120 or after three previews. Replace this rule with <a href="#sdk-loop">your own planner</a>.</p>
@@ -1357,12 +1419,12 @@ with PhysBooth(actor="XBot", width=480, preview_preset="draft",
 <section id="ref-session" class="page sdk-ref" data-nav="ref-session" data-version="0.3.0" hidden>
 <h1>PhysBooth</h1>
 <p>Create a host session, select a scene and define what the planner can control. The constructor prepares the configuration. <code>reset()</code> opens a fresh private scene and returns the first observation.</p>
-<details class="signature"><summary>Python signature<span>31 parameters</span></summary><pre><code>PhysBooth(
+<details class="signature"><summary>Python signature<span>33 parameters</span></summary><pre><code>PhysBooth(
     scene=&#x27;studio&#x27;, *, actor=&#x27;mannequin&#x27;,
-    initial_placement=&#x27;deferred&#x27;, camera=&#x27;full_frame&#x27;,
-    equipment=None, simulation=None, task=&#x27;joint&#x27;,
-    observation=&#x27;photographic&#x27;, initial_state=None,
-    device=&#x27;cpu&#x27;, seed=0, width=640,
+    initial_placement=&#x27;deferred&#x27;, initial_pose=None, props=(),
+    camera=&#x27;sony_a7&#x27;, equipment=None, simulation=None,
+    task=&#x27;joint&#x27;, observation=&#x27;photographic&#x27;,
+    initial_state=None, device=&#x27;cpu&#x27;, seed=0, width=640,
     preview_preset=&#x27;standard&#x27;, final_preset=&#x27;high&#x27;,
     samples=None, final_samples=None, initial_viewport=None,
     camera_name=None, lighting_condition=None, assets=None,
@@ -1372,22 +1434,25 @@ with PhysBooth(actor="XBot", width=480, preview_preset="draft",
     pose_provider=None,
 )</code></pre></details>
 <h2>Scene and subject</h2>
+<p>To start with a saved shot, choose a name from <a href="#ref-session-shot-presets">SceneCatalog.shot_presets</a> and pass the recipe to <a href="#ref-session-from-preset">PhysBooth.from_preset</a>. You can also select each part independently.</p>
 <dl class="spec-list">
 <div data-key="scene"><dt><a href="#ref-session/scene">scene</a><small>str <code>&#x27;studio&#x27;</code></small></dt><dd><p>Scene ID from <code>SceneCatalog().list()</code>, or <code>"studio"</code> for the built-in set. See <a href="#sdk-scenes">scene selection</a>.</p></dd></div>
-<div data-key="actor"><dt><a href="#ref-session/actor">actor</a><small>str or None <code>&#x27;mannequin&#x27;</code></small></dt><dd><p>Use <code>"XBot"</code> or <code>"YBot"</code> for a licensed Mixamo rig in <code>assets-local/human/</code>. Other choices are a supported Genesis 9 (G9) file stem without the <code>.blend</code> extension, <code>"smplx"</code>, the built-in debug figure or <code>None</code> for an empty scene. File stems are case-sensitive and accept ASCII letters, digits, hyphens and underscores.</p></dd></div>
+<div data-key="actor"><dt><a href="#ref-session/actor">actor</a><small>str or None <code>&#x27;mannequin&#x27;</code></small></dt><dd><p>Use <code>"XBot"</code> or <code>"YBot"</code> for a locally licensed rig from <a href="https://www.mixamo.com/">Adobe Mixamo</a>. Run <code>python -m physbooth setup bots</code> with an existing Blender installation to install both bots in the selected library’s <code>human/</code> directory. <strong>Genesis 9 loader coming soon.</strong> Check <a href="https://wwwimages2.adobe.com/content/dam/cc/en/legal/servicetou/Mixamo-Addl-Terms-en_US-20210623.pdf">Mixamo's usage restrictions</a> before use. Other choices are a supported Genesis 9 (G9) file stem without the <code>.blend</code> extension, <code>"smplx"</code>, the built-in debug figure or <code>None</code> for an empty scene. File stems are case-sensitive and accept ASCII letters, digits, hyphens and underscores.</p></dd></div>
 <div data-key="initial_placement"><dt><a href="#ref-session/initial_placement">initial_placement</a><small>str <code>&#x27;deferred&#x27;</code></small></dt><dd><p><code>"deferred"</code> loads the rig and waits for a successful pose or staging action. Use <code>"standing"</code> to place the subject at the scene’s standing point before setup. This requires an actor. See <a href="#ref-session-reset">the first observation</a>.</p></dd></div>
+<div data-key="initial_pose"><dt><a href="#ref-session/initial_pose">initial_pose</a><small>str or None <code>None</code></small></dt><dd><p>Pose name from <a href="#ref-session-options">SceneCatalog.options</a> for this scene and actor. Requires an actor with <code>initial_placement="deferred"</code>. The pose places the subject before the first preview.</p></dd></div>
+<div data-key="props"><dt><a href="#ref-session/props">props</a><small>list or tuple of str <code>()</code></small></dt><dd><p>Prop IDs to equip before the first preview. Use an empty list to override a shot’s props. Character attachments stay hidden until placement. Environmental props need a matching scene anchor. See <a href="#ref-actor-set-props">set_props</a>.</p></dd></div>
 <div data-key="initial_viewport"><dt><a href="#ref-session/initial_viewport">initial_viewport</a><small>str or None <code>None</code></small></dt><dd><p>Starting camera position and orientation. Choose a semantic name such as <code>"piano_corner"</code> from the scene's <code>initial_viewports</code>. Omit to use the scene default.</p></dd></div>
 <div data-key="lighting_condition"><dt><a href="#ref-session/lighting_condition">lighting_condition</a><small>str or None <code>None</code></small></dt><dd><p>Authored illumination, e.g. <code>"day"</code> or <code>"night"</code> if listed in <code>lighting_conditions</code>. Omit to use the scene default. This choice is independent of portable lights.</p></dd></div>
 <div data-key="camera_name"><dt><a href="#ref-session/camera_name">camera_name</a><small>str or None <code>None</code></small></dt><dd><p>Host override using a Blender camera name. An indexed scene checks it against the camera list. Mutually exclusive with <code>initial_viewport</code>.</p></dd></div>
 </dl>
 <h2>Camera and task</h2>
 <dl class="spec-list">
-<div data-key="camera"><dt><a href="#ref-session/camera">camera</a><small>str <code>&#x27;full_frame&#x27;</code></small></dt><dd><p>Fallback body (<code>"full_frame"</code>, <code>"aps_c"</code> or <code>"smartphone"</code>), independent of the starting viewpoint. An equipment body can override it. See <a href="#ref-equipment/camera-profiles">body specifications</a>.</p></dd></div>
+<div data-key="camera"><dt><a href="#ref-session/camera">camera</a><small>str <code>&#x27;sony_a7&#x27;</code></small></dt><dd><p>Fallback body (<code>"sony_a7"</code>, <code>"sony_a6000"</code>, <code>"canon_r5"</code>, <code>"canon_r7"</code>, <code>"fuji_gfx100s_ii"</code>, <code>"sony_rx100_vii"</code>, <code>"apple_iphone_11"</code> or <code>"oracle"</code>), independent of the starting viewpoint. An equipment body can override it. See <a href="#ref-equipment/camera-profiles">body specifications</a>.</p></dd></div>
 <div data-key="equipment"><dt><a href="#ref-session/equipment">equipment</a><small>Equipment, str, dict or path <code>None</code></small></dt><dd><p>Select a named kit or supply <a href="#ref-equipment">equipment limits</a>. Omitting this option leaves the device inventory unrestricted. An explicit empty kit provides zero off-camera devices.</p></dd></div>
 <div data-key="simulation"><dt><a href="#ref-session/simulation">simulation</a><small>SimulationConfig or dict <code>None</code></small></dt><dd><p>Configure the <a href="#ref-simulation">sensor, ISP and motion</a>. The host chooses these settings once for the session.</p></dd></div>
 <div data-key="task"><dt><a href="#ref-session/task">task</a><small>Task, str, dict or path <code>&#x27;joint&#x27;</code></small></dt><dd><p>Select a <a href="#ref-task">preset or custom task</a>. The default grants all task fields. Equipment, subject availability and observation policy still limit the actions.</p></dd></div>
 <div data-key="observation"><dt><a href="#ref-session/observation">observation</a><small>str or ObservationPolicy <code>&#x27;photographic&#x27;</code></small></dt><dd><p><code>"photographic"</code> returns camera metadata and receipts. <code>"rgb_only"</code> withholds both and removes explicit metering actions. <a href="#ref-task/observation-policy">Compare policies</a>.</p></dd></div>
-<div data-key="initial_state"><dt><a href="#ref-session/initial_state">initial_state</a><small>list, dict or path <code>None</code></small></dt><dd><p>Up to 128 setup actions as a list of <code>{"action": ..., "params": {...}}</code> records or a mapping with an <code>actions</code> list. The host applies them after equipment defaults and before activating the task. The host uses the joint task and photographic feedback during setup. Equipment limits already apply.</p></dd></div>
+<div data-key="initial_state"><dt><a href="#ref-session/initial_state">initial_state</a><small>list, dict or path <code>None</code></small></dt><dd><p>Up to 128 setup actions including any action generated by <code>initial_pose</code> or a nonempty <code>props</code> selection. Supply your own actions as a list of <code>{"action": ..., "params": {...}}</code> records or a mapping with an <code>actions</code> list. The host applies equipment defaults, then the starting pose and props, then these actions before activating the task. The host uses the joint task and photographic feedback during setup. Equipment limits already apply.</p></dd></div>
 </dl>
 <h2>Rendering</h2>
 <dl class="spec-list">
@@ -1401,18 +1466,18 @@ with PhysBooth(actor="XBot", width=480, preview_preset="draft",
 <div data-key="handheld_blur"><dt><a href="#ref-session/handheld_blur">handheld_blur</a><small>bool or None <code>None</code></small></dt><dd><p>Top-level override for <a href="#ref-simulation/handheld_blur">camera shake</a>. Leave unset when passing a simulation object.</p></dd></div>
 <div data-key="motion_blur"><dt><a href="#ref-session/motion_blur">motion_blur</a><small>bool or None <code>None</code></small></dt><dd><p>Top-level override for <a href="#ref-simulation/motion_blur">scene motion</a>. Conflicting top-level and simulation values raise <code>ValueError</code>.</p></dd></div>
 </dl>
-<table><thead><tr><th scope="col">Preset</th><th scope="col">Preview / final spp</th><th scope="col">Scale</th><th scope="col">Time limit</th></tr></thead><tbody><tr><td>draft</td><td>8 / 32</td><td>Scene</td><td>10 s</td></tr><tr><td>standard</td><td>64 / 64</td><td>80%</td><td>20 s</td></tr><tr><td>high</td><td>256 / 256</td><td>100%</td><td>60 s</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Preset</th><th scope="col">Preview / final spp</th><th scope="col">Scale</th><th scope="col">Time limit</th></tr></thead><tbody><tr><td>draft</td><td>8 / 32</td><td>Scene</td><td>10 s</td></tr><tr><td>standard</td><td>64 / 64</td><td>80%</td><td>30 s</td></tr><tr><td>high</td><td>256 / 256</td><td>100%</td><td>60 s</td></tr></tbody></table>
 <p>The time limit covers rendering. Scene loading and image processing take additional time. See the <a href="#sdk-capture">capture guide</a> for example images.</p>
 <h2>Runtime and paths</h2>
 <dl class="spec-list">
-<div data-key="assets"><dt><a href="#ref-session/assets">assets</a><small>str or Path <code>None</code></small></dt><dd><p>Library root. Resolution order is explicit path, <code>PHYSBOOTH_ASSETS</code>, then <code>assets-local</code> under the current working directory.</p></dd></div>
-<div data-key="blender"><dt><a href="#ref-session/blender">blender</a><small>str or Path <code>None</code></small></dt><dd><p>Blender executable. Falls back to <code>PHYSBOOTH_BLENDER</code>, then <code>blender</code> on the system path.</p></dd></div>
+<div data-key="assets"><dt><a href="#ref-session/assets">assets</a><small>str or Path <code>None</code></small></dt><dd><p>Library root. Resolution order is explicit path, <code>PHYSBOOTH_ASSETS</code>, existing <code>assets-local/</code> in the working directory, then <code>$XDG_DATA_HOME/physbooth/assets</code> (normally <code>~/.local/share/physbooth/assets</code>).</p></dd></div>
+<div data-key="blender"><dt><a href="#ref-session/blender">blender</a><small>str or Path <code>None</code></small></dt><dd><p>Blender executable. Falls back to <code>PHYSBOOTH_BLENDER</code>, the user installation from <code>python -m physbooth setup blender</code>, then <code>blender</code> on PATH. SDK sessions never install Blender.</p></dd></div>
 <div data-key="work_root"><dt><a href="#ref-session/work_root">work_root</a><small>str or Path <code>None</code></small></dt><dd><p>Parent directory for private session files. Falls back to <code>PHYSBOOTH_WORK_ROOT</code>, then the system temporary directory.</p></dd></div>
 <div data-key="timeout"><dt><a href="#ref-session/timeout">timeout</a><small>number or None <code>300</code></small></dt><dd><p>Worker communication timeout in seconds. Use a positive finite value up to <code>threading.TIMEOUT_MAX</code>, or <code>None</code> to disable it.</p></dd></div>
 <div data-key="threads"><dt><a href="#ref-session/threads">threads</a><small>int <code>4</code></small></dt><dd><p>Blender thread count, 1–256.</p></dd></div>
 </dl>
 <h2>Optional staging</h2>
-<p>Direct local joint edits on XBot and YBot work without a staging provider. See <a href="#sdk-staging">subject staging</a> for the two pose formats.</p>
+<p>Direct local joint edits on XBot and YBot work without a staging provider. See <a href="#sdk-staging">subject staging</a> for saved poses, props and local edits.</p>
 <dl class="spec-list">
 <div data-key="staging"><dt><a href="#ref-session/staging">staging</a><small>Staging or None <code>None</code></small></dt><dd><p>Optional language pipeline from <code>physbooth.staging</code>. Requires <code>actor="smplx"</code> or a configured retargeter. Cannot be combined with either provider callback.</p></dd></div>
 <div data-key="correction"><dt><a href="#ref-session/correction">correction</a><small>PoseCorrection or dict <code>None</code></small></dt><dd><p>Controls canonical pose fitting. <code>anatomical</code>, <code>collision</code> and <code>contact</code> are independent booleans, all enabled by default. Contact fitting addresses visible gaps and intersections.</p></dd></div>
@@ -1421,12 +1486,13 @@ with PhysBooth(actor="XBot", width=480, preview_preset="draft",
 <div data-key="pose_provider"><dt><a href="#ref-session/pose_provider">pose_provider</a><small>callable or None <code>None</code></small></dt><dd><p>Callback used by <code>actor.from_proposal()</code>. Receives <code>image</code> and <code>target_uv</code> as keywords and returns a pose mapping.</p></dd></div>
 </dl>
 <h2>Example</h2>
-<p>This example uses the local XBot file from the <a href="#docs">quick start</a>. The host sets up the portrait and hands the planner a framing task.</p>
-<pre><code>from physbooth import PhysBooth
+<p>Use the Record Shop, its pose library and the <a href="#docs">XBot asset</a>. The host seats XBot at the piano before handing the planner a framing task.</p>
+<pre><code>from physbooth import PhysBooth, SceneCatalog
 
-with PhysBooth(
-    actor=&quot;XBot&quot;, initial_placement=&quot;standing&quot;, equipment=&quot;portrait&quot;,
-    task=&quot;composition_only&quot;, preview_preset=&quot;draft&quot;,
+shot = SceneCatalog().shot_presets(&quot;record_shop&quot;)[&quot;piano_recital&quot;]
+with PhysBooth.from_preset(
+    shot, lighting_condition=&quot;night&quot;, equipment=&quot;portrait&quot;,
+    task=&quot;composition_only&quot;,
     initial_state=[{&quot;action&quot;: &quot;zoom&quot;, &quot;params&quot;: {&quot;focal_length&quot;: 50}}],
 ) as env:
     env.validate()
@@ -1454,9 +1520,14 @@ with PhysBooth(
 <div data-key="handheld_blur"><dt><a href="#ref-simulation/handheld_blur">handheld_blur</a><small>bool <code>True</code></small></dt><dd><p>Simulate camera shake over the shutter interval. Disable for a steady viewpoint. Deliberate exposure motion has separate <a href="#sdk-camera">camera controls</a>.</p></dd></div>
 <div data-key="motion_blur"><dt><a href="#ref-simulation/motion_blur">motion_blur</a><small>bool <code>False</code></small></dt><dd><p>Integrate animated scene motion during the exposure. A moving car can leave a trail while a stationary sign stays sharp. <a href="#manual-exposure">Compare shutter speeds</a>.</p></dd></div>
 </dl>
+<h2>Oracle readout</h2>
+<p>With the <a href="#ref-equipment/oracle-controls">Oracle body</a>, <code>env.simulation.noise</code> is always false. The detector retains shutter, aperture and ISO gain without a full well or ADC. Its linear output can exceed display white. The default ISP uses RGGB sampling, zero sensor variance, white balance and the <code>sony_a7</code> display curve. With <code>isp=False</code>, exposed RGB goes directly to the bounded display. A saved photograph can still clip. Motion and finite render sampling can still reduce image quality.</p>
 <h2>Imaging calibration</h2>
-<p><strong>Lens.</strong> Eight <a href="#ref-equipment/lens-profiles">lens profiles</a> use sharpness and corner falloff measurements from real lenses. For example, the 50 mm f/1.4 profile uses <a href="https://www.lenstip.com/645.4-Lens_review-Sony_FE_50_mm_f_1.4_GM_Image_resolution.html">LensTip resolution tests</a> to fit blur across the frame. Its <a href="https://www.lenstip.com/645.8-Lens_review-__Vignetting.html">measured corner loss</a> drops from 2.89 EV at f/1.4 to 0.72 EV at f/8. The simulator interpolates between measurements and models light scatter separately.</p>
-<p><strong>Sensor.</strong> The full-frame and APS-C profiles use ISO 100 photon transfer measurements for the Sony A7 and <a href="https://www.photonstophotos.net/Charts/PTC.htm#Sony%20ILCE-6000">Sony A6000</a>. Their modeled read noise is 4.70 and 7.25 electrons respectively. The phone profile uses <a href="https://doi.org/10.1117/1.JBO.28.8.086003">iPhone 11 RAW measurements</a> at ISO 400. The simulator approximates the response at other ISO settings.</p>
+<p><strong>Lens.</strong> Nineteen <a href="#ref-equipment/lens-profiles">lens profiles</a> use sharpness and corner falloff measurements from real lenses. For example, the 50 mm f/1.4 profile uses <a href="https://www.lenstip.com/645.4-Lens_review-Sony_FE_50_mm_f_1.4_GM_Image_resolution.html">LensTip resolution tests</a> to fit blur across the frame. Its <a href="https://www.lenstip.com/645.8-Lens_review-__Vignetting.html">measured corner loss</a> drops from 2.89 EV at f/1.4 to 0.72 EV at f/8. The simulator interpolates between measurements and models light scatter separately.</p>
+<p>The <a href="https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx100m7/specifications">RX100 VII</a> uses <a href="https://www.photoreview.com.au/reviews/compact-fixed-lens-cameras/sony-cyber-shot-rx100-vii-dscrx100m7/">Photo Review Imatest results</a> at five focal lengths as a sharpness proxy. Its radial falloff uses the <a href="https://github.com/lensfun/lensfun/blob/master/data/db/compact-sony.xml">shared Lensfun VI/VII profile</a> at the uncropped RAW corner. Distortion correction is omitted. Intermediate aperture limits approximate <a href="https://www.cameralabs.com/sony-rx100-vi-review/">RX100 VI measurements</a>. Near focus interpolates between the lens-front distances of 8 cm and 1 m. The simulation uses a round pupil and the common ISP.</p>
+<p>For Canon RF, the fit uses OpticalLimits full-frame measurements at four field positions. The simulator accounts for the test sensor's sampling pitch separately from the selected body. The <a href="https://opticallimits.com/canon/canon-rf/canon-rf-28-70mm-f-2-usm-l/">28–70 mm f/2</a> uses the 45 MP chart. The other five profiles use 30 MP charts. An APS-C body samples the central part of the same image circle.</p>
+<p>Fujinon GF uses the medium-format image circle. The <a href="https://blog.kasson.com/the-last-word/off-axis-testing-of-the-fuji-23-4-gf-on-the-gfx-100s/">23 mm</a>, <a href="https://blog.kasson.com/gfx-50s/off-axis-testing-of-the-fuji-80-gf-on-the-gfx-100s-2/">80 mm</a> and <a href="https://blog.kasson.com/gfx-50s/off-axis-testing-of-the-fuji-110-2-gf-on-the-gfx-100s/">110 mm</a> fits combine two edge orientations from raw MTF50 tests. The <a href="https://www.photoreview.com.au/reviews/medium_format/fujinon-gf-55mm-f-1-7-r-wr-lens/">55 mm</a> uses a downsampled Imatest chart as a proxy. The fit excludes measurements beyond the sampling limit. The 23 mm and 110 mm use corner losses derived from <a href="https://github.com/lensfun/lensfun/blob/master/data/db/mil-fujifilm.xml">Lensfun</a>. The <a href="https://www.ephotozine.com/article/fujifilm-fujinon-gf-55mm-f-1-7-r-wr-lens-review-36814">55 mm</a> and <a href="https://www.ephotozine.com/article/fujifilm-fujinon-gf-80mm-f-1-7-r-wr-lens-review-35460/performance">80 mm</a> use reported falloff that may include correction.</p>
+<p><strong>Sensor.</strong> The Sony-inspired full-frame and APS-C profiles use ISO 100 photon transfer measurements for the Sony A7 and <a href="https://www.photonstophotos.net/Charts/PTC.htm#Sony%20ILCE-6000">Sony A6000</a>. Their modeled read noise is 4.70 and 7.25 electrons respectively. Canon R5 and R7 profiles use <a href="https://www.photonstophotos.net/Charts/RN_e.htm#Canon%20EOS%20R5_14,Canon%20EOS%20R7_14">Photons to Photos</a> 14-bit ISO 100 input-referred read noise (4.14 and 3.97 electrons) and estimated full-well capacities (49,605 and 25,499 electrons). Both use a nominal 2048 DN pedestal and the common ISP. The <a href="https://www.fujifilm-x.com/global/products/cameras/gfx100s-ii/specifications/">GFX100S II</a> profile uses the <a href="https://www.photonstophotos.net/Charts/RN_e.htm#FujiFilm%20GFX%20100S%20II_16">16-bit ISO 100 series</a> with 3.46 electrons read noise, estimated 41,871 electrons full well and an assumed 4096 DN pedestal. It retains the common ISO range, render grid and ISP, including the selected scene aspect ratio. Film simulations are omitted. The RX100 VII uses <a href="https://www.photonstophotos.net/Charts/RN_e.htm#Sony%20DSC-RX100M7_14">14-bit ISO 100 data</a> with 3.12 electrons of read noise, an estimated 12,338 electrons of full well capacity and an assumed 512 DN pedestal. The phone profile uses <a href="https://doi.org/10.1117/1.JBO.28.8.086003">iPhone 11 RAW measurements</a> at ISO 400. The simulator approximates the response at other ISO settings.</p>
 <p><strong>Image signal processor.</strong> The shared single-frame ISP corrects 80% of the modeled corner loss in EV, reconstructs RGB from Bayer samples with <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/Demosaicing_ICASSP04.pdf">Malvar–He–Cutler demosaicing</a> and reduces noise using the sensor model. White balance, color processing and denoising use simulator settings. The profiles do not reproduce a particular manufacturer's JPEG processing.</p>
 <p><strong>Homepage comparison.</strong> <a href="?comparison=optics#comparison">Compare the calibration target</a> at 50 mm, f/1.4, 1/4000 s and ISO 1600. Both views use the same linear Cycles render and crop. Blender Native uses Blender’s AgX view transform with equivalent exposure. Full pipeline uses the PhysBooth lens, sensor and ISP. The comparison includes differences in tone mapping.</p>
 <h2>Visual comparison</h2>
@@ -1485,8 +1556,7 @@ for name, noise, isp in [
     (&quot;no-isp&quot;, True, False),
 ]:
     sim = SimulationConfig(noise=noise, isp=isp, handheld_blur=False)
-    with PhysBooth(actor=&quot;XBot&quot;, width=480, seed=42, simulation=sim,
-                   preview_preset=&quot;draft&quot;, final_preset=&quot;draft&quot;) as env:
+    with PhysBooth(actor=&quot;XBot&quot;, width=480, seed=42, simulation=sim) as env:
         env.reset()
         env.actor.set_pose({&quot;yaw_deg&quot;: 25})
         cam = env.camera
@@ -1521,12 +1591,33 @@ for name, noise, isp in [
 </dl>
 <p><strong>Inventory matters.</strong> <code>PhysBooth(equipment=None)</code> and <code>equipment="a3pose_original"</code> leave the portable inventory unrestricted. <code>PhysBooth(equipment=Equipment())</code> declares an empty inventory. A kit lists available devices. The planner must still deploy them.</p>
 <h2>Camera profiles</h2>
-<table><thead><tr><th scope="col">Body</th><th scope="col">Lens (mm)</th><th scope="col">f-number</th><th scope="col">Modes</th><th scope="col">Meter</th></tr></thead><tbody><tr><td>full_frame</td><td>10–200</td><td>1.4–22</td><td>A / S / M</td><td>MULTI</td></tr><tr><td>aps_c</td><td>10–200</td><td>1.4–22</td><td>A / S / M</td><td>SPOT</td></tr><tr><td>smartphone</td><td>2.125–4.25</td><td>1.8–2.4</td><td>A / M</td><td>SPOT</td></tr></tbody></table>
-<p>The session defaults to <code>full_frame</code>. The table shows each body's default lens and initial metering method. Select a starting position separately with <a href="#ref-session/initial_viewport">initial viewport</a>.</p>
-<p>All three bodies support MULTI and SPOT. For example, <code>Equipment(camera={"body": "full_frame", "metering": ["spot", "multi"]})</code> starts with a centered spot and also permits MULTI. After reset, <code>env.capabilities["camera"]["body"]</code> identifies the active body. Photographic observations report the same identifier in <code>obs.camera["profile"]</code>.</p>
-<p>Sensor parameters are based on the Sony A7 for full frame, Sony A6000 for APS-C and iPhone 11 main camera for the smartphone. Each model approximates sensor response and uses the simulator's common ISP.</p>
+<table><thead><tr><th scope="col">Body</th><th scope="col">Lens (mm)</th><th scope="col">f-number</th><th scope="col">Modes</th><th scope="col">Meter</th></tr></thead><tbody><tr><td>sony_a7</td><td>10–200</td><td>1.4–22</td><td>A / S / M</td><td>MULTI</td></tr><tr><td>sony_a6000</td><td>10–200</td><td>1.4–22</td><td>A / S / M</td><td>SPOT</td></tr><tr><td>apple_iphone_11</td><td>2.125–4.25</td><td>1.8–2.4</td><td>A / M</td><td>SPOT</td></tr><tr><td>canon_r5</td><td>24–70</td><td>2.8–22</td><td>A / S / M</td><td>MULTI</td></tr><tr><td>canon_r7</td><td>24–70</td><td>2.8–22</td><td>A / S / M</td><td>MULTI</td></tr><tr><td>fuji_gfx100s_ii</td><td>55</td><td>1.7–22</td><td>A / S / M</td><td>MULTI</td></tr><tr><td>sony_rx100_vii</td><td>9–72</td><td>2.8–11</td><td>A / S / M</td><td>MULTI</td></tr><tr><td>oracle</td><td>1–2000</td><td>0.1–128</td><td>A / S / M</td><td>MULTI</td></tr></tbody></table>
+<p>The session defaults to <code>sony_a7</code>. The table shows each body's default lens and initial metering method. Select a starting position separately with <a href="#ref-session/initial_viewport">initial viewport</a>.</p>
+<p>All eight bodies support MULTI and SPOT. For example, <code>Equipment(camera={"body": "sony_a7", "metering": ["spot", "multi"]})</code> starts with a centered spot and also permits MULTI. After reset, <code>env.capabilities["camera"]["body"]</code> identifies the active body. Photographic observations report the same identifier in <code>obs.camera["profile"]</code>.</p>
+<p>Sensor profiles cover the Sony A7, A6000 and RX100 VII (13.2 × 8.8 mm), Canon EOS R5 (36 × 24 mm) and R7 (22.3 × 14.8 mm), Fujifilm GFX100S II (43.8 × 32.9 mm), and iPhone 11 main camera. Each model approximates sensor response and uses the simulator's common ISP.</p>
+<h2>Oracle controls</h2>
+<p>Use <code>Equipment(camera="oracle")</code> for an ideal body and lens. Select either independently for controlled comparisons. Both are synthetic profiles.</p>
+<table>
+<thead>
+<tr>
+<th>Kit</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Equipment(camera="oracle", lens="prime_50_f14")</code></td>
+<td>The 36 × 24 mm detector preserves linear exposure and ISO gain without noise, saturation or ADC quantization. The real lens profile still shapes the image.</td>
+</tr>
+<tr>
+<td><code>Equipment(camera="sony_a7", lens="oracle")</code></td>
+<td>The real sensor model remains active. The ideal lens gives continuous 1–2000 mm zoom and f/0.1–128 with a circular aperture.</td>
+</tr>
+</tbody>
+</table>
+<p>The Oracle lens preserves perspective, focus and geometric defocus. It adds no PSF, diffraction, scatter or vignetting. Filters and motion remain available. The Oracle body accepts all interchangeable and virtual lenses. Every interchangeable body accepts the Oracle lens. Compact and phone optics remain integrated.</p>
 <h2>Lens profiles</h2>
-<p>The <code>full_frame</code> and <code>aps_c</code> bodies share these profiles. Select one at initialization with <code>Equipment(lens="prime_85_f14")</code>.</p>
+<p>The <code>sony_a7</code> and <code>sony_a6000</code> bodies accept the E-mount and virtual profiles below. Select one at initialization with <code>Equipment(lens="prime_85_f14")</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1536,8 +1627,8 @@ for name, noise, isp in [
 </thead>
 <tbody>
 <tr>
-<td>General purpose</td>
-<td><code>generic_zoom</code> (default)</td>
+<td>Virtual zoom</td>
+<td><code>generic_zoom</code> (E-mount default)</td>
 </tr>
 <tr>
 <td>Constant maximum aperture zooms</td>
@@ -1548,20 +1639,109 @@ for name, noise, isp in [
 <td><code>prime_24_f14</code>, <code>prime_35_f18</code>, <code>prime_50_f14</code>, <code>prime_85_f14</code>, <code>prime_135_f18</code></td>
 </tr>
 <tr>
-<td>Close focus</td>
+<td>Virtual close focus</td>
 <td><code>macro_100_f28</code></td>
 </tr>
 </tbody>
 </table>
-<p>Lens profiles apply a near focus limit and mild optical vignetting automatically. Stopping down reduces corner falloff. APS-C captures the central region of the lens image circle. The macro profile models closer focusing without specifying a reproduction ratio.</p>
-<p>For eight prime and zoom profiles, PhysBooth fits the core of the point spread function (PSF) to published MTF50 measurements across the frame and aperture range. Other profiles use a generic core. Weak scatter is modeled separately. A diffusion filter extends the PSF. See <a href="#ref-simulation/imaging-calibration">imaging calibration</a> for the measurements and assumptions.</p>
-<p>The <code>smartphone</code> body uses <code>phone_dual_zoom</code>. The simulator approximates the two rear cameras with one sensor. Focal length and aperture vary continuously between the two endpoints. This model omits sensor switching, parallax and digital cropping.</p>
+<p>The <code>canon_r5</code> and <code>canon_r7</code> bodies accept the same two virtual profiles and these RF lenses. Both default to <code>rf_24_70_f28</code>. Cross-mount combinations raise <code>ValueError</code> at session construction.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Focal length</th>
+<th>Aperture</th>
+<th>Blades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rf_15_35_f28</code></td>
+<td>15–35 mm</td>
+<td>f/2.8–22</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>rf_24_70_f28</code></td>
+<td>24–70 mm</td>
+<td>f/2.8–22</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>rf_70_200_f28</code></td>
+<td>70–200 mm</td>
+<td>f/2.8–32</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>rf_28_70_f2</code></td>
+<td>28–70 mm</td>
+<td>f/2–22</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>rf_50_f12</code></td>
+<td>50 mm</td>
+<td>f/1.2–16</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>rf_85_f12</code></td>
+<td>85 mm</td>
+<td>f/1.2–16</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>Equipment(camera="canon_r7", lens="rf_50_f12")</code> for the APS-C crop of the 50 mm prime. Its focal length stays at 50 mm. For the RF 24–70, the simulator interpolates the near focus limit from 0.21 m to 0.38 m as the lens zooms in.</p>
+<p>The <code>fuji_gfx100s_ii</code> body accepts four G-mount primes. Use <code>Equipment(camera="fuji_gfx100s_ii", lens="gf_80_f17")</code> for an 80 mm portrait lens. The default is <code>gf_55_f17</code>. All four have fixed focal length, so zoom actions are unavailable. GFX also accepts the Oracle lens. E, RF, generic zoom, macro and phone lenses are excluded.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Focal length</th>
+<th>Aperture</th>
+<th>Blades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gf_23_f4</code></td>
+<td>23 mm</td>
+<td>f/4–32</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>gf_55_f17</code></td>
+<td>55 mm</td>
+<td>f/1.7–22</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>gf_80_f17</code></td>
+<td>80 mm</td>
+<td>f/1.7–22</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>gf_110_f2</code></td>
+<td>110 mm</td>
+<td>f/2–22</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Lens profiles apply a near focus limit and optical vignetting automatically. Stopping down reduces corner falloff. APS-C captures the central region of the lens image circle. The macro profile models closer focusing without specifying a reproduction ratio.</p>
+<p>For nineteen prime and zoom profiles, PhysBooth fits the core of the point spread function (PSF) to published sharpness measurements across the frame and aperture range. The <code>generic_zoom</code>, <code>macro_100_f28</code> and <code>phone_dual_zoom</code> profiles use a generic PSF core. PhysBooth models weak scatter separately for these three profiles and the nineteen calibrated lenses. The <a href="#ref-equipment/oracle-controls">Oracle lens</a> preserves geometric defocus without adding a lens PSF or scatter. An optional diffusion filter can still spread light. See <a href="#ref-simulation/imaging-calibration">imaging calibration</a> for the measurements and assumptions.</p>
+<p>The RX100 VII compact has a built-in <code>rx100_9_72</code> lens. Choose <code>Equipment(camera="sony_rx100_vii")</code>. It starts at the widest allowed focal length. Zoom in physical millimetres from 9 to 72. The nominal 24–200 mm equivalent is read-only.</p>
+<p>The maximum aperture changes in steps from f/2.8 at 9 mm to f/4.5 at 72 mm. The smallest aperture is f/11. Read <code>env.capabilities["camera"]["min_f_stop_by_focal_mm"]</code> for the lower f-number bound at each zoom breakpoint. Zooming preserves the current f-number when possible and raises it when required, including in composition-only tasks. Zooming back out does not reopen the lens. Explicit aperture requests outside the current interval fail. A zoom exposure uses one f-number valid for the entire sweep.</p>
+<p>The <code>smartphone</code> equipment kit selects the <code>apple_iphone_11</code> body with its integrated <code>phone_dual_zoom</code> lens. The simulator approximates the two rear cameras with one sensor. Focal length and aperture vary continuously between the two endpoints. This model omits sensor switching, parallax and digital cropping.</p>
 <p>Pass physical millimetres to <code>env.camera.zoom()</code> and <code>dolly_zoom</code>. The 0.5× end is 2.125 mm at f/2.4, 0.75× is 3.1875 mm at f/2.1 and 1× is 4.25 mm at f/1.8. The phone starts at the longest permitted focal length unless you set <code>camera.initial.focal_length_mm</code>. The read-only <code>equivalent_focal_length_mm</code> reports the nominal 13–26 mm equivalent range in capabilities and the current equivalent focal length in photographic observations.</p>
 <p>With <code>aperture_coupled_to_zoom</code>, a composition task can zoom while independent aperture control stays disabled. Restrict the phone lens by focal length alone. A mode sets the shutter automatically. M mode holds the selected shutter as the aperture follows zoom. S mode and zoom during exposure are unavailable. Exposure-time rotation remains available.</p>
 <p>A kit can supply both an ND and a diffusion filter. See <a href="#ref-camera-set-nd-filter">ND</a> and <a href="#ref-camera-set-diffusion-filter">diffusion</a> for the controls.</p>
 <h2>Preset kits</h2>
 <p>Pass a kit name to <code>PhysBooth(equipment=...)</code>. The portrait fill is limited to 1–60 W and the bounce panel measures 1.2 × 1.2 m. Restrictions must fit the selected lens.</p>
-<table><thead><tr><th scope="col">Kit</th><th scope="col">Camera and lens</th><th scope="col">Inventory</th></tr></thead><tbody><tr><td>smartphone</td><td>smartphone</td><td>None</td></tr><tr><td>street</td><td>Session body · 35 mm · flash off</td><td>None</td></tr><tr><td>tourist</td><td>Session body · 24–70 mm</td><td>None</td></tr><tr><td>portrait</td><td>Session body · 24–70 mm · 2.8–22 f-number</td><td>key (area), fill (area), bounce (reflector)</td></tr><tr><td>studio</td><td>Session body</td><td>key (area), fill (area), rim (area), background (area), bounce (reflector), flag (black_flag)</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Kit</th><th scope="col">Camera and lens</th><th scope="col">Inventory</th></tr></thead><tbody><tr><td>smartphone</td><td>apple_iphone_11</td><td>None</td></tr><tr><td>street</td><td>Session body · 35 mm · flash off</td><td>None</td></tr><tr><td>tourist</td><td>Session body · 24–70 mm</td><td>None</td></tr><tr><td>portrait</td><td>Session body · 24–70 mm · 2.8–22 f-number</td><td>key (area), fill (area), bounce (reflector)</td></tr><tr><td>studio</td><td>Session body</td><td>key (area), fill (area), rim (area), background (area), bounce (reflector), flag (black_flag)</td></tr></tbody></table>
 <h2>Camera settings</h2>
 <p>Within <code>Equipment(camera={...})</code>, a supplied list must be nonempty and contain unique, supported choices.</p>
 <table>
@@ -1680,7 +1860,8 @@ with PhysBooth(actor=&quot;XBot&quot;, equipment=kit) as env:
 <div data-key="groups"><dt><a href="#ref-task/groups">**groups</a><small>keyword arguments </small></dt><dd><p>Pass a domain with a mode or a mapping of field names to <code>"fixed"</code>, <code>"auto"</code> or <code>"controllable"</code>. Assign each field once.</p></dd></div>
 </dl>
 <h2>Presets</h2>
-<p>For a portrait in <code>pose_only</code>, <code>composition_only</code> or <code>lighting_only</code>, set <a href="#ref-session/initial_placement">initial_placement</a> to <code>"standing"</code> or place the subject in <a href="#ref-session/initial_state">initial_state</a>. These tasks keep placement fixed. With deferred placement and no setup pose, the first view has no subject.</p>
+<p>For a portrait, load a <a href="#ref-session-from-preset">shot preset</a> before the task begins. You can also choose the starting placement directly. In <code>pose_only</code>, <code>composition_only</code> or <code>lighting_only</code>, set <a href="#ref-session/initial_placement">initial_placement</a> to <code>"standing"</code> or place the subject in <a href="#ref-session/initial_state">initial_state</a>. These tasks keep placement fixed. With deferred placement and no setup pose, the first view has no subject.</p>
+<p>Both <a href="#ref-actor-apply-pose-preset">apply_pose_preset</a> and <a href="#ref-actor-set-props">set_props</a> require <code>actor.placement</code>, <code>actor.pose</code> and <code>actor.hands</code> together. A <code>pose_only</code> planner can still edit individual joints with <a href="#ref-actor-set-pose">set_pose</a>.</p>
 <p>These mode lists assume a body with A, S and M. Automatic exposure in the first four presets uses aperture priority. The <code>available_light</code> preset also enables the ambient-only check.</p>
 <table><thead><tr><th scope="col">Task</th><th scope="col">Controllable</th><th scope="col">Automatic</th><th scope="col">Modes</th></tr></thead><tbody><tr><td>staging_only</td><td>actor</td><td>camera.focus, exposure.shutter</td><td>A</td></tr><tr><td>pose_only</td><td>actor.pose, actor.hands</td><td>camera.focus, exposure.shutter</td><td>A</td></tr><tr><td>composition_only</td><td>camera.position, camera.orientation, camera.focal_length</td><td>camera.focus, exposure.shutter</td><td>A</td></tr><tr><td>viewpoint_only</td><td>camera.position, camera.orientation</td><td>camera.focus, exposure.shutter</td><td>A</td></tr><tr><td>exposure_only</td><td>exposure</td><td>—</td><td>A / S / M</td></tr><tr><td>camera_only</td><td>camera, exposure, isp, motion</td><td>—</td><td>A / S / M</td></tr><tr><td>lighting_only</td><td>lighting</td><td>—</td><td>M</td></tr><tr><td>lighting_exposure</td><td>lighting, exposure, isp, flash, motion</td><td>—</td><td>A / S / M</td></tr><tr><td>available_light</td><td>actor, camera, exposure, isp, motion</td><td>—</td><td>A / S / M</td></tr><tr><td>joint</td><td>actor, camera, isp, exposure, lighting, flash, motion</td><td>—</td><td>A / S / M</td></tr></tbody></table>
 <h2>Permission fields</h2>
@@ -1744,7 +1925,7 @@ with PhysBooth(actor=&quot;XBot&quot;, equipment=kit) as env:
 </table>
 <h2>Example</h2>
 <p>Allow framing and pose edits. Let the camera set shutter time and keep focus on the subject.</p>
-<pre><code>from physbooth import PhysBooth, Task
+<pre><code>from physbooth import PhysBooth, SceneCatalog, Task
 
 task = Task(
     name=&quot;pose_and_frame&quot;,
@@ -1752,7 +1933,8 @@ task = Task(
                   &quot;camera.orientation&quot;, &quot;camera.focal_length&quot;],
     automatic=[&quot;camera.focus&quot;, &quot;exposure.shutter&quot;],
 )
-with PhysBooth(actor=&quot;XBot&quot;, initial_placement=&quot;standing&quot;, task=task) as env:
+shot = SceneCatalog().shot_presets(&quot;vintage_theatre&quot;)[&quot;on_stage&quot;]
+with PhysBooth.from_preset(shot, task=task) as env:
     env.reset()
     print(env.planner.available_actions())
     env.set_task(&quot;lighting_only&quot;)
@@ -1824,9 +2006,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -1923,9 +2102,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2089,9 +2265,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2171,9 +2344,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2291,9 +2461,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2460,9 +2627,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2586,9 +2750,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2668,9 +2829,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2732,9 +2890,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2832,9 +2987,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -2945,9 +3097,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3065,9 +3214,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3200,9 +3346,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: True, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3267,9 +3410,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3344,9 +3484,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3408,9 +3545,6 @@ with PhysBooth(
     width=1600,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3582,29 +3716,74 @@ with PhysBooth(
 <p><a href="#api/zoom">View zoom in Action space →</a></p>
 
 </section>
+<section id="ref-actor-apply-pose-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<h1>apply_pose_preset</h1>
+<!-- status: ready -->
+
+<p>Load the <a href="#ref-session-from-preset">piano_recital shot</a> with its pose disabled, then place XBot at the keyboard with <code>playing_piano</code>.</p>
+<pre class="python"><code>from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets(&quot;record_shop&quot;)[&quot;piano_recital&quot;]
+with PhysBooth.from_preset(shot, initial_pose=None, task=&quot;staging_only&quot;) as env:
+    env.reset()
+    env.actor.preset(shot.initial_pose)
+    env.observe().image.save(&quot;piano.jpg&quot;)</code></pre>
+<h2>Calling the action</h2>
+<pre class="python"><code>env.planner.actor.preset(preset, *, props=None)</code></pre>
+<h2>Parameters</h2>
+<dl class="spec-list"><div data-key="preset"><dt><a href="#ref-actor-apply-pose-preset/preset">preset</a><small>string · required</small></dt><dd><p>Name of a pose in the current scene, such as playing_piano. Use an entry from initial_poses that matches the active rig.</p></dd></div><div data-key="props"><dt><a href="#ref-actor-apply-pose-preset/props">props</a><small>string[] · default <code>None</code></small></dt><dd><p>Replace the selected props with this list. Pass [] to remove them all. Omit this argument to keep the current props. In JSON, omit the key instead of sending null.</p></dd></div></dl>
+<details class="signature"><summary>Base JSON schema</summary><pre class="json"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;preset&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1
+    },
+    &quot;props&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;minItems&quot;: 0,
+      &quot;uniqueItems&quot;: true,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;minLength&quot;: 1
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;preset&quot;
+  ]
+}</code></pre></details>
+<h2>Results and side effects</h2>
+
+<p>The action replaces the actor’s placement, orientation and joint rotations. A deferred actor appears in the saved pose. The camera, exposure and lights stay as they were. To adjust a single joint afterward, use <a href="#ref-actor-set-pose">set_pose</a>.</p>
+<p>Omitting <code>props</code> keeps the current selection and reapplies any grip to the new pose. To restore the saved pose and remove attachments in one call, use <code>env.actor.preset("playing_piano", props=[])</code>.</p>
+<p>With photographic feedback, the receipt includes <code>applied</code>, <code>preset</code> and <code>props</code>. If the pose is unavailable, check the scene and rig against <a href="#ref-observation-scene-options">SceneOptions</a>.</p>
+<h2>Availability</h2>
+<p>Required controls include <code>actor.placement</code>, <code>actor.pose</code>, <code>actor.hands</code>. Choose a rig with an installed pose for this scene. The pose can place a deferred actor. After reset, use <code>env.planner.action_schemas()</code> for current restrictions.</p>
+
+<p><a href="#api/apply_pose_preset">View apply_pose_preset in Action space →</a></p>
+
+</section>
 <section id="ref-actor-set-pose" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
 <h1>set_pose</h1>
 <!-- status: ready -->
 
-<p>Move XBot from the rug to the piano bench in the Record Shop. Expand the Python example for the full <code>piano_pose</code> dictionary, including both hands on the keys.</p>
+<p>Move XBot from the rug to the piano bench with a <a href="#ref-actor-apply-pose-preset">saved pose</a>. To adjust the head afterward without moving either hand, call <code>env.actor.set_pose({"joints": {"head": [-12, 28, 0]}})</code>.</p>
 <pre class="python"><code>before = env.shoot()
-env.actor.set_pose(piano_pose)
+env.actor.preset(&quot;playing_piano&quot;)
 after = env.shoot()</code></pre><div class="doc-pair ref-pair"><figure><img src="assets/reference/actor/set_pose-before.jpg?v=818ffe7c9c" alt="set pose · Standing" loading="lazy"><figcaption>Standing</figcaption></figure><figure><img src="assets/reference/actor/set_pose-after.jpg?v=3050ceb5e3" alt="set pose · Playing the piano" loading="lazy"><figcaption>Playing the piano</figcaption></figure></div>
 
-<details class="try-code"><summary>Run this example in Python</summary><pre class="python"><code>from physbooth import PhysBooth
+<details class="try-code"><summary>Run this example in Python</summary><pre class="python"><code>from physbooth import PhysBooth, SceneCatalog
 
-with PhysBooth(
-    scene=&#x27;record_shop&#x27;,
-    initial_viewport=&#x27;piano_corner&#x27;,
+shot = SceneCatalog().shot_presets(&quot;record_shop&quot;)[&quot;piano_recital&quot;]
+with PhysBooth.from_preset(shot,
     lighting_condition=&#x27;night&#x27;,
-    actor=&#x27;XBot&#x27;,
+    initial_pose=None,
     initial_placement=&#x27;standing&#x27;,
     width=720,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=96,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3613,58 +3792,10 @@ with PhysBooth(
     cam.set_mode(&quot;M&quot;)
     cam.set_aperture(4)
     cam.set_shutter_speed(&quot;1/8&quot;)
-    piano_pose = {
-        &quot;target_uv&quot;: [0.5064, 0.13664], &quot;yaw_deg&quot;: 117.08,
-        &quot;joints&quot;: {
-            &quot;spine1&quot;: [21.951, -0.0, 0.0],
-            &quot;spine2&quot;: [4.249, -0.0, 0.0],
-            &quot;spine3&quot;: [-3.579, 0.0, 0.0],
-            &quot;neck&quot;: [9.06, -0.0, 0.0],
-            &quot;head&quot;: [-5.92, -0.112, -2.169],
-            &quot;left_hip&quot;: [76.648, -2.228, 3.032],
-            &quot;left_knee&quot;: [-80.032, -3.495, -3.368],
-            &quot;left_ankle&quot;: [3.471, -0.025, 0.777],
-            &quot;left_foot&quot;: [-0.065, -0.0, -0.662],
-            &quot;left_shoulder&quot;: [57.111, -18.536, 33.384],
-            &quot;left_elbow&quot;: [-14.955, 11.169, 73.368],
-            &quot;left_wrist&quot;: [-17.73, 50.574, -22.481],
-            &quot;left_index1&quot;: [0.564, -0.007, 1.422],
-            &quot;left_index2&quot;: [22.01, 0.01, -0.052],
-            &quot;left_index3&quot;: [19.418, 0.005, -0.028],
-            &quot;left_middle1&quot;: [0.564, -0.007, 1.421],
-            &quot;left_middle2&quot;: [22.009, 0.008, -0.043],
-            &quot;left_middle3&quot;: [19.418, 0.007, -0.038],
-            &quot;left_pinky1&quot;: [0.564, -0.006, 1.183],
-            &quot;left_pinky2&quot;: [22.01, 0.004, -0.018],
-            &quot;left_pinky3&quot;: [19.417, 0.005, -0.03],
-            &quot;left_ring1&quot;: [0.564, -0.007, 1.416],
-            &quot;left_ring2&quot;: [22.009, 0.008, -0.041],
-            &quot;left_ring3&quot;: [19.418, 0.006, -0.036],
-            &quot;right_hip&quot;: [76.26, 2.028, -2.991],
-            &quot;right_knee&quot;: [-62.364, 3.199, 3.418],
-            &quot;right_ankle&quot;: [-13.795, -0.1, -0.884],
-            &quot;right_foot&quot;: [-0.063, 0.0, 0.521],
-            &quot;right_shoulder&quot;: [57.108, 18.597, -33.49],
-            &quot;right_elbow&quot;: [-14.698, -11.005, -73.514],
-            &quot;right_wrist&quot;: [-18.264, -50.691, 23.096],
-            &quot;right_index1&quot;: [0.564, 0.007, -1.398],
-            &quot;right_index2&quot;: [22.01, -0.003, 0.013],
-            &quot;right_index3&quot;: [19.417, -0.008, 0.047],
-            &quot;right_middle1&quot;: [0.564, 0.007, -1.36],
-            &quot;right_middle2&quot;: [22.01, 0.01, -0.05],
-            &quot;right_middle3&quot;: [19.418, -0.013, 0.077],
-            &quot;right_pinky1&quot;: [0.563, 0.007, -1.477],
-            &quot;right_pinky2&quot;: [22.01, 0.01, -0.049],
-            &quot;right_pinky3&quot;: [19.417, -0.016, 0.096],
-            &quot;right_ring1&quot;: [0.564, 0.007, -1.435],
-            &quot;right_ring2&quot;: [22.01, -0.012, 0.064],
-            &quot;right_ring3&quot;: [19.418, -0.008, 0.047],
-        },
-    }
 
     # Compare
     before = env.shoot()
-    env.actor.set_pose(piano_pose)
+    env.actor.preset(&quot;playing_piano&quot;)
     after = env.shoot()
     before.image.save(&quot;before.jpg&quot;)
     after.image.save(&quot;after.jpg&quot;)</code></pre></details>
@@ -3865,11 +3996,83 @@ with PhysBooth(
 }</code></pre></details>
 <h2>Results and side effects</h2>
 
-<p>A deferred actor appears on first placement. Joint angles depend on the rig. The support point depends on the camera view, so these values assume the Piano Corner starting view. For a canonical <code>SMPLXPose</code>, use the SDK’s <code>support</code> option when fitting a pose to a surface.</p>
+<p>A deferred actor appears on first placement. The first pose can use a visible support point in the current view or the scene’s standing point. Later joint edits can change one part of the pose. Angles depend on the rig.</p>
+<p>Use <a href="#ref-actor-apply-pose-preset">actor.preset()</a> to restore a complete saved pose. For a canonical <a href="#ref-staging-smplx-pose">SMPLXPose</a>, use the SDK’s <code>support</code> option when fitting the subject to a surface.</p>
 <h2>Availability</h2>
 <p>Check the current task for availability. Choose a rig. The first placement requires <code>actor.placement</code>. After reset, use <code>env.planner.action_schemas()</code> for current restrictions.</p>
-<p>Later updates can be restricted to individual controls.</p>
+
 <p><a href="#api/set_pose">View set_pose in Action space →</a></p>
+
+</section>
+<section id="ref-actor-set-props" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<h1>set_props</h1>
+<!-- status: ready -->
+
+<p>Replace or clear the current prop selection. Start with the <a href="#sdk-staging">umbrella portrait</a>, add a scarf and remove the two items independently.</p>
+<pre class="python"><code>from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets(&quot;neon_convenience_store&quot;)[&quot;rain_portrait&quot;]
+with PhysBooth.from_preset(shot) as env:
+    env.reset()  # XBot starts with the umbrella.
+    env.actor.set_props([&quot;red_umbrella&quot;, &quot;red_scarf&quot;])
+    env.actor.set_props([&quot;red_scarf&quot;])  # Remove only the umbrella.
+    env.actor.set_props([])             # Remove the scarf too.
+    env.actor.set_props(shot.props)      # Restore the original selection.</code></pre>
+<h2>Place a paper boat</h2>
+<p>The <code>poolside</code> shot in Moroccan Riad puts a paper boat at the pool anchor. To photograph just the boat, override both the actor and the starting pose. The boat stays in the water until you clear the selection.</p>
+<pre><code class="language-python">from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets(&quot;moroccan_riad&quot;)[&quot;poolside&quot;]
+with PhysBooth.from_preset(shot, actor=None, initial_pose=None) as env:
+    env.reset().image.save(&quot;boat.jpg&quot;)
+    env.actor.set_props([])
+    env.observe().image.save(&quot;empty-pool.jpg&quot;)
+</code></pre>
+<h2>Photograph a prop on its own</h2>
+<p>The same overrides work for the swim ring in Vintage Natatorium, the ball in School Corridor and the suitcase on Subway Platform. Each prop keeps its position when you change the pose. The ball and suitcase stay put even when the foot or hand moves away.</p>
+<pre><code class="language-python">from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets(&quot;vintage_natatorium&quot;)[&quot;pool_break&quot;]
+with PhysBooth.from_preset(shot, actor=None, initial_pose=None) as env:
+    env.reset()
+    env.camera.pan(&quot;right&quot;, 30.75)
+    env.camera.tilt(&quot;down&quot;, 21.9)
+    env.camera.zoom(100)
+    env.camera.set_auto_focus(False)
+    env.camera.set_focus_distance(5.37)
+    env.shoot().image.save(&quot;swim-ring.jpg&quot;)
+</code></pre>
+<p>To photograph the fishing kit without XBot, load <code>quiet_cast</code> with the same overrides. The rod, creel, line and float form one prop. The float stays at its authored position on the water. You can also isolate the paint box in Attic Art Studio, the chess table in Victorian Parlor or the leather suitcase in Violet Car.</p>
+<h2>Calling the action</h2>
+<pre class="python"><code>env.planner.actor.set_props(props)</code></pre>
+<h2>Parameters</h2>
+<dl class="spec-list"><div data-key="props"><dt><a href="#ref-actor-set-props/props">props</a><small>string[] · required</small></dt><dd><p>Full list of prop identifiers to keep after this action. Pass [] to remove all props. Choose unique names from the live schema. Two items cannot occupy the same joint or scene anchor.</p></dd></div></dl>
+<details class="signature"><summary>Base JSON schema</summary><pre class="json"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;props&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;minItems&quot;: 0,
+      &quot;uniqueItems&quot;: true,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;minLength&quot;: 1
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;props&quot;
+  ]
+}</code></pre></details>
+<h2>Results and side effects</h2>
+
+<p>Each call replaces the whole selection. Pass <code>[]</code> to clear it. Removing a handheld prop restores joints that still match its grip and preserves later manual edits. Attachments stay hidden until the actor is placed. Environmental props use scene anchors and can work with <code>actor=None</code>.</p>
+<p>With photographic feedback, the receipt includes <code>applied</code> and the complete <code>props</code> list. Check the current schema for installed items. If a requested item is unavailable, check for <code>PROP_UNAVAILABLE</code>. Shared joints or anchors raise <code>PROP_CONFLICT</code>.</p>
+<h2>Availability</h2>
+<p>Required controls include <code>actor.placement</code>, <code>actor.pose</code>, <code>actor.hands</code>. After reset, use <code>env.planner.action_schemas()</code> for current restrictions.</p>
+
+<p><a href="#api/set_props">View set_props in Action space →</a></p>
 
 </section>
 <section id="ref-actor-set-subject-gaze-to-camera" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
@@ -3891,9 +4094,6 @@ with PhysBooth(
     width=720,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=96,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3948,9 +4148,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -3984,9 +4181,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4020,9 +4214,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4056,9 +4247,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4092,9 +4280,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4128,9 +4313,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4164,9 +4346,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4200,9 +4379,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4236,9 +4412,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4272,9 +4445,6 @@ with PhysBooth(
     width=1440,
     device=&#x27;gpu&#x27;,
     seed=42,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4364,9 +4534,6 @@ with PhysBooth(
     width=1440,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4489,9 +4656,6 @@ with PhysBooth(
     width=1440,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4591,9 +4755,6 @@ with PhysBooth(
     width=720,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=96,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4626,9 +4787,6 @@ with PhysBooth(
     width=1440,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4728,9 +4886,6 @@ with PhysBooth(
     width=1440,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=128,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -4865,8 +5020,32 @@ with PhysBooth(
 <dl class="spec-list"><div data-key="source"><dt><a href="#ref-session-from-config/source">source</a><small>dict | str | Path · required</small></dt><dd><p>Read session settings from a mapping or a JSON or YAML file. A single experiment wrapper is accepted.</p></dd></div><div data-key="host_options"><dt><a href="#ref-session-from-config/host_options">**host_options</a><small>keyword arguments · optional</small></dt><dd><p>Pass host settings such as the Blender executable or callbacks to PhysBooth. Explicit host values override the file.</p></dd></div></dl>
 <h2>Behavior</h2>
 
-<p>Returns a configured PhysBooth instance. Unknown experiment fields are rejected. Call <a href="#ref-session-reset">reset()</a> when you want the initial view.</p>
+<p>Returns a configured PhysBooth instance. Use <code>initial_pose</code> and <code>props</code> in the experiment file to supply the starting pose and prop names. To load a named shot in Python, call <a href="#ref-session-from-preset">from_preset()</a>. Unknown experiment fields are rejected. Call <a href="#ref-session-reset">reset()</a> when you want the initial view.</p>
 <p><a href="#sdk-loop">Read the related guide →</a></p>
+
+</section>
+<section id="ref-session-from-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<h1>PhysBooth.from_preset</h1>
+<!-- status: ready -->
+
+<p>Start a session with a saved shot. The host chooses the scene, actor, viewpoint, pose and props before handing control to the planner.</p>
+<h2>Python interface</h2>
+<pre class="python"><code>PhysBooth.from_preset(shot: physbooth.catalog.ShotPreset, **overrides)</code></pre>
+<h2>Parameters</h2>
+<dl class="spec-list"><div data-key="shot"><dt><a href="#ref-session-from-preset/shot">shot</a><small>physbooth.catalog.ShotPreset · required</small></dt><dd><p>ShotPreset from the scene catalog or a recipe you constructed.</p></dd></div><div data-key="overrides"><dt><a href="#ref-session-from-preset/overrides">**overrides</a><small>keyword arguments · optional</small></dt><dd><p>Session arguments to add or replace, including the task, lighting and rendering options.</p></dd></div></dl>
+<h2>Example</h2>
+<pre class="python"><code>from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets(&quot;neon_convenience_store&quot;)[&quot;rain_portrait&quot;]
+with PhysBooth.from_preset(shot, task=&quot;composition_only&quot;) as env:
+    env.validate()
+    env.reset().image.save(&quot;rain.jpg&quot;)</code></pre>
+<h2>Behavior</h2>
+
+<p>The first <a href="#ref-session-reset">reset()</a> loads the shot. In this example the planner can reframe the portrait while XBot holds the umbrella.</p>
+<p>Explicit arguments take precedence over the <a href="#ref-session-shot-preset">ShotPreset</a>. Use <code>props=[]</code> to leave the umbrella out or <code>initial_pose=None</code> to skip the pose. Each override affects only that session. To start standing, pass both <code>initial_pose=None</code> and <code>initial_placement="standing"</code>.</p>
+<p>A shot selects a starting viewpoint. Set the lens, exposure and lights separately using <a href="#ref-session">session options</a> or planner controls.</p>
+<p><a href="#sdk-scenes">Read the related guide →</a></p>
 
 </section>
 <section id="ref-session-initial-viewport" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
@@ -4901,6 +5080,27 @@ with PhysBooth(
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
+<section id="ref-session-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<h1>SceneCatalog.options</h1>
+<!-- status: ready -->
+
+<p>Check which viewpoints, lighting conditions, poses and props are installed before opening Blender.</p>
+<h2>Python interface</h2>
+<pre class="python"><code>SceneCatalog.options(scene, *, actor=None) -&gt; physbooth.catalog.SceneOptions</code></pre>
+<h2>Parameters</h2>
+<dl class="spec-list"><div data-key="scene"><dt><a href="#ref-session-options/scene">scene</a><small>str · required</small></dt><dd><p>Installed scene ID or studio.</p></dd></div><div data-key="actor"><dt><a href="#ref-session-options/actor">actor</a><small>str or None · default <code>None</code></small></dt><dd><p>Filter choices by rig, for example XBot. Omit to discover choices across rigs.</p></dd></div></dl>
+<h2>Example</h2>
+<pre class="python"><code>from physbooth import SceneCatalog
+
+options = SceneCatalog().options(&quot;moroccan_riad&quot;, actor=&quot;XBot&quot;)
+print(options.initial_poses)
+print(options.props)  # Includes paper_boat at the pool anchor.</code></pre>
+<h2>Behavior</h2>
+<p>Return annotation <code>physbooth.catalog.SceneOptions</code></p>
+<p>Returns <a href="#ref-observation-scene-options">SceneOptions</a>. Without an actor filter, check <code>pose_actors</code> to see which rig each pose needs. With a filter, the available choices match that rig and the scene’s anchors. A running planner should consult <a href="#ref-observation-action-schemas">action_schemas()</a> for current permissions.</p>
+<p><a href="#sdk-scenes">Read the related guide →</a></p>
+
+</section>
 <section id="ref-session-reset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
 <h1>env.reset</h1>
 <!-- status: ready -->
@@ -4925,7 +5125,11 @@ with PhysBooth(
 <td>The scene has no rig. The planner cannot add a subject.</td>
 </tr>
 <tr>
-<td>A rig with <code>"deferred"</code> (default)</td>
+<td>A <a href="#ref-session-from-preset">shot with an initial pose</a></td>
+<td>The first frame includes the placed subject and the selected props.</td>
+</tr>
+<tr>
+<td>A rig with <code>"deferred"</code> and no starting pose</td>
 <td>The subject stays out of view until a successful pose or staging action places it. AF-C has no subject to track yet.</td>
 </tr>
 <tr>
@@ -4942,7 +5146,7 @@ with PhysBooth(
 <p>With the <a href="#docs">XBot asset</a> installed, compare the available actions before and after placing XBot. The default joint task permits placement.</p>
 <pre class="python"><code>from physbooth import PhysBooth
 
-with PhysBooth(actor=&quot;XBot&quot;, preview_preset=&quot;draft&quot;) as env:
+with PhysBooth(actor=&quot;XBot&quot;) as env:
     empty = env.reset()
     planner = env.planner
     print(&quot;orbit&quot; in planner.action_schemas())  # False
@@ -4962,7 +5166,7 @@ with PhysBooth(actor=&quot;XBot&quot;, preview_preset=&quot;draft&quot;) as env:
 <!-- status: ready -->
 <!-- session/scene_options -->
 
-<p>Inspect named starting views and lighting choices on the host.</p>
+<p>Inspect starting views, lighting conditions, poses and props for the selected scene and actor.</p>
 <h2>Python interface</h2>
 <pre class="python"><code>env.scene_options</code></pre>
 
@@ -4989,6 +5193,217 @@ with PhysBooth(actor=&quot;XBot&quot;, preview_preset=&quot;draft&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
+<section id="ref-session-shot-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<h1>ShotPreset</h1>
+<!-- status: ready -->
+
+<p>Build an immutable shot from installed scene and actor choices.</p>
+<h2>Python interface</h2>
+<pre class="python"><code>ShotPreset(scene: str, actor: str, initial_viewport: str = &#x27;default&#x27;, initial_pose: str | None = None, props: tuple[str, ...] = ())</code></pre>
+<h2>Parameters</h2>
+<dl class="spec-list"><div data-key="scene"><dt><a href="#ref-session-shot-preset/scene">scene</a><small>str · required</small></dt><dd><p>ID of the scene containing the shot.</p></dd></div><div data-key="actor"><dt><a href="#ref-session-shot-preset/actor">actor</a><small>str · required</small></dt><dd><p>Rig name used to interpret the pose and attachments.</p></dd></div><div data-key="initial_viewport"><dt><a href="#ref-session-shot-preset/initial_viewport">initial_viewport</a><small>str · default <code>&#x27;default&#x27;</code></small></dt><dd><p>Name of an existing starting view in this scene.</p></dd></div><div data-key="initial_pose"><dt><a href="#ref-session-shot-preset/initial_pose">initial_pose</a><small>str | None · default <code>None</code></small></dt><dd><p>Saved pose for this scene and actor. None leaves placement to the session.</p></dd></div><div data-key="props"><dt><a href="#ref-session-shot-preset/props">props</a><small>tuple[str, ...] · default <code>()</code></small></dt><dd><p>Unique prop names. The recipe stores them as a tuple.</p></dd></div></dl>
+<h2>Example</h2>
+<pre class="python"><code>from physbooth import PhysBooth, ShotPreset
+
+shot = ShotPreset(&quot;dover_white_cliffs&quot;, &quot;XBot&quot;,
+                  initial_pose=&quot;looking_out&quot;, props=(&quot;red_scarf&quot;,))
+with PhysBooth.from_preset(shot, props=[]) as env:
+    env.reset().image.save(&quot;without-scarf.jpg&quot;)</code></pre>
+<h2>Behavior</h2>
+
+<p>The constructor checks names and duplicate props. <a href="#ref-session-from-preset">PhysBooth.from_preset</a> accepts the recipe just like a <a href="#ref-session-shot-presets">catalog entry</a>. Call <code>env.validate()</code> to check it against your installed assets. The same recipe can be reused across tasks.</p>
+<p><a href="#sdk-scenes">Read the related guide →</a></p>
+
+</section>
+<section id="ref-session-shot-presets" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<h1>SceneCatalog.shot_presets</h1>
+<!-- status: ready -->
+
+<p>Look up saved shots by name on the host. The catalog reads the installed pose library without starting Blender.</p>
+<h2>Python interface</h2>
+<pre class="python"><code>SceneCatalog.shot_presets(scene) -&gt; dict[str, physbooth.catalog.ShotPreset]</code></pre>
+<h2>Parameters</h2>
+<dl class="spec-list"><div data-key="scene"><dt><a href="#ref-session-shot-presets/scene">scene</a><small>str · required</small></dt><dd><p>Installed scene ID, for example record_shop.</p></dd></div></dl>
+<h2>Example</h2>
+<pre class="python"><code>from physbooth import SceneCatalog
+
+shots = SceneCatalog().shot_presets(&quot;record_shop&quot;)
+for name, shot in shots.items():
+    print(name, shot.initial_viewport, shot.initial_pose, shot.props)</code></pre>
+<h2>Behavior</h2>
+<p>Return annotation <code>dict[str, physbooth.catalog.ShotPreset]</code></p>
+<p>Returns a dictionary of <a href="#ref-session-shot-preset">ShotPreset</a> objects, or an empty dictionary if the scene has no shots. Use the shot name here and the pose name with <a href="#ref-actor-apply-pose-preset">actor.preset()</a>. A recipe can name an optional prop that is missing locally. Check <code>env.validate()</code> or override with <code>props=[]</code> when <a href="#ref-session-from-preset">loading the shot</a>.</p>
+<h2>Included shots</h2>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Shot</th>
+<th>Pose</th>
+<th>Prop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>afterhours_bar</code></td>
+<td><code>copper_toast</code></td>
+<td><code>raising_mug</code></td>
+<td><code>copper_mug</code></td>
+</tr>
+<tr>
+<td><code>alpine_village</code></td>
+<td><code>mountain_watch</code></td>
+<td><code>scanning_peaks</code></td>
+<td><code>binoculars</code></td>
+</tr>
+<tr>
+<td><code>american_classroom</code></td>
+<td><code>first_flight</code></td>
+<td><code>launching_plane</code></td>
+<td><code>paper_airplane</code></td>
+</tr>
+<tr>
+<td><code>amusement_park</code></td>
+<td><code>fairground_breeze</code></td>
+<td><code>raising_pinwheel</code></td>
+<td><code>pinwheel</code></td>
+</tr>
+<tr>
+<td><code>attic_art_studio</code></td>
+<td><code>color_study</code></td>
+<td><code>choosing_brush</code></td>
+<td><code>paint_box</code></td>
+</tr>
+<tr>
+<td><code>boutique_street</code></td>
+<td><code>night_portrait</code></td>
+<td><code>finger_frame</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>chinese_street</code></td>
+<td><code>after_school</code></td>
+<td><code>slung_over_shoulder</code></td>
+<td><code>school_backpack</code></td>
+</tr>
+<tr>
+<td><code>chinese_street</code></td>
+<td><code>summer_stroll</code></td>
+<td><code>showing_fan</code></td>
+<td><code>folding_fan</code></td>
+</tr>
+<tr>
+<td><code>corner_bookstore</code></td>
+<td><code>window_reading</code></td>
+<td><code>reading_by_window</code></td>
+<td><code>open_book</code></td>
+</tr>
+<tr>
+<td><code>dover_white_cliffs</code></td>
+<td><code>sea_breeze</code></td>
+<td><code>looking_out</code></td>
+<td><code>red_scarf</code></td>
+</tr>
+<tr>
+<td><code>lakeside_cabin</code></td>
+<td><code>quiet_cast</code></td>
+<td><code>watching_float</code></td>
+<td><code>fishing_kit</code></td>
+</tr>
+<tr>
+<td><code>mediterranean_beach</code></td>
+<td><code>beach_day</code></td>
+<td><code>cradling_ball</code></td>
+<td><code>beach_ball</code></td>
+</tr>
+<tr>
+<td><code>modern_gym</code></td>
+<td><code>strength_training</code></td>
+<td><code>single_arm_curl</code></td>
+<td><code>dumbbell</code></td>
+</tr>
+<tr>
+<td><code>moroccan_riad</code></td>
+<td><code>poolside</code></td>
+<td><code>leaning_by_pool</code></td>
+<td><code>paper_boat</code></td>
+</tr>
+<tr>
+<td><code>neon_convenience_store</code></td>
+<td><code>rain_portrait</code></td>
+<td><code>catching_rain</code></td>
+<td><code>red_umbrella</code></td>
+</tr>
+<tr>
+<td><code>rainy_alley</code></td>
+<td><code>streetlight</code></td>
+<td><code>catching_light</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>record_shop</code></td>
+<td><code>piano_recital</code></td>
+<td><code>playing_piano</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>school_corridor</code></td>
+<td><code>hallway_dribble</code></td>
+<td><code>stopping_ball</code></td>
+<td><code>soccer_ball</code></td>
+</tr>
+<tr>
+<td><code>subway_platform</code></td>
+<td><code>farewell</code></td>
+<td><code>waving_goodbye</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>subway_platform</code></td>
+<td><code>last_train</code></td>
+<td><code>waiting_by_suitcase</code></td>
+<td><code>rolling_suitcase</code></td>
+</tr>
+<tr>
+<td><code>victorian_parlor</code></td>
+<td><code>next_move</code></td>
+<td><code>studying_board</code></td>
+<td><code>chess_table</code></td>
+</tr>
+<tr>
+<td><code>vintage_natatorium</code></td>
+<td><code>pool_break</code></td>
+<td><code>resting_on_pool_edge</code></td>
+<td><code>swim_ring</code></td>
+</tr>
+<tr>
+<td><code>vintage_theatre</code></td>
+<td><code>on_stage</code></td>
+<td><code>singing</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>violet_car</code></td>
+<td><code>road_trip</code></td>
+<td><code>leaning_on_car</code></td>
+<td><code>leather_suitcase</code></td>
+</tr>
+<tr>
+<td><code>yearbook_studio</code></td>
+<td><code>graduation_day</code></td>
+<td><code>graduation_v_sign</code></td>
+<td><code>graduation_cap</code></td>
+</tr>
+</tbody>
+</table>
+<p>These shots use XBot. Install the matching scene, character and pose files. Use <a href="#ref-session-options">options()</a> to check individual choices.</p>
+<p>The open book, beach ball and binoculars position both hands and follow the right wrist. If you change either arm, adjust the other hand to maintain contact. The graduation cap follows the head and leaves both hands free.</p>
+<p>In Chinese Street, select <code>after_school</code> for the backpack or <code>summer_stroll</code> for the fan. The backpack follows the upper body and positions the right hand on the strap.</p>
+<p>The fishing kit, paint box, chess table and leather suitcase use fixed <a href="#ref-actor-set-props">scene anchors</a>, as do the swim ring, soccer ball, rolling suitcase and paper boat. The poses line up with these objects at reset. Moving the actor can break contact.</p>
+<p>Use <code>quiet_cast</code> to start on the pier with a rod on its stand and a float on the lake. In <code>color_study</code>, the painter reaches for a brush in the jar. In <code>next_move</code>, the player leans over a chess table beside the sofa. In <code>road_trip</code>, the traveler rests against the car with a leather suitcase on the gravel.</p>
+<p><a href="#sdk-scenes">Read the related guide →</a></p>
+
+</section>
 <section id="ref-session-validate" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
 <h1>env.validate</h1>
 <!-- status: ready -->
@@ -5001,7 +5416,7 @@ with PhysBooth(actor=&quot;XBot&quot;, preview_preset=&quot;draft&quot;) as env:
 <dl class="spec-list"><div data-key="blender"><dt><a href="#ref-session-validate/blender">blender</a><small>bool · default <code>False</code></small></dt><dd><p>Also start Blender to check scene bindings without taking a photograph. False checks assets without a worker. Run before reset or after close.</p></dd></div></dl>
 <h2>Behavior</h2>
 <p>Return annotation <code>physbooth.catalog.SceneInfo</code></p>
-<p>Returns scene metadata. A failed check can identify a missing asset or an invalid viewpoint before the planner begins.</p>
+<p>Returns scene metadata. The host checks the selected pose, prop availability and conflicts. Use <code>blender=True</code> to check the scene file against its manifest revision. A failed check can identify a missing asset or an invalid viewpoint before the planner begins.</p>
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
@@ -5015,9 +5430,20 @@ with PhysBooth(actor=&quot;XBot&quot;, preview_preset=&quot;draft&quot;) as env:
 <pre class="python"><code>env.action_schemas()</code></pre>
 
 
+<h2>Example</h2>
+<pre class="python"><code>from physbooth import PhysBooth, SceneCatalog
+
+shot = SceneCatalog().shot_presets(&quot;neon_convenience_store&quot;)[&quot;rain_portrait&quot;]
+with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
+    env.reset()
+    actions = env.planner.action_schemas()
+    if &quot;apply_pose_preset&quot; in actions:
+        fields = actions[&quot;apply_pose_preset&quot;][&quot;properties&quot;]
+        print(fields[&quot;preset&quot;][&quot;enum&quot;])
+        print(fields[&quot;props&quot;][&quot;items&quot;].get(&quot;enum&quot;, []))</code></pre>
 <h2>Behavior</h2>
 
-<p>Returns a dictionary keyed by action name. Check it again after changing the task, camera mode, actor placement or equipment. <a href="#api">Action space</a> describes the base actions.</p>
+<p>Returns a dictionary keyed by action name. Check it again after changing the task, camera mode, actor placement or equipment. For example, <code>apply_pose_preset</code> appears only when the chosen rig has a pose in this scene and the task permits it. Read the <code>preset</code> and <code>props</code> enums under <code>properties</code> for valid names. <a href="#api">Action space</a> describes the base actions.</p>
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
@@ -5124,12 +5550,13 @@ with PhysBooth(actor=&quot;XBot&quot;, preview_preset=&quot;draft&quot;) as env:
 
 <p>Discover which named choices the scene exposes for the start of a run.</p>
 <h2>Python interface</h2>
-<pre class="python"><code>SceneOptions(initial_viewports: tuple[str, ...], lighting_conditions: tuple[str, ...], initial_viewport: str | None, lighting_condition: str | None)</code></pre>
+<pre class="python"><code>SceneOptions(initial_viewports: tuple[str, ...], lighting_conditions: tuple[str, ...], initial_viewport: str | None, lighting_condition: str | None, initial_poses: tuple[str, ...] = (), props: tuple[str, ...] = (), pose_actors: dict[str, str] = &lt;factory&gt;)</code></pre>
 <h2>Parameters</h2>
-<dl class="spec-list"><div data-key="initial_viewports"><dt><a href="#ref-observation-scene-options/initial_viewports">initial_viewports</a><small>tuple[str, ...] · required</small></dt><dd><p>Names available for selecting a starting camera position.</p></dd></div><div data-key="lighting_conditions"><dt><a href="#ref-observation-scene-options/lighting_conditions">lighting_conditions</a><small>tuple[str, ...] · required</small></dt><dd><p>Names of the lighting variants available in this scene.</p></dd></div><div data-key="initial_viewport"><dt><a href="#ref-observation-scene-options/initial_viewport">initial_viewport</a><small>str | None · required</small></dt><dd><p>Name of the selected starting viewpoint, or None when no named viewpoint is selected.</p></dd></div><div data-key="lighting_condition"><dt><a href="#ref-observation-scene-options/lighting_condition">lighting_condition</a><small>str | None · required</small></dt><dd><p>Name of the selected lighting variant, or None when no named variant is selected.</p></dd></div></dl>
+<dl class="spec-list"><div data-key="initial_viewports"><dt><a href="#ref-observation-scene-options/initial_viewports">initial_viewports</a><small>tuple[str, ...] · required</small></dt><dd><p>Names available for selecting a starting camera position.</p></dd></div><div data-key="lighting_conditions"><dt><a href="#ref-observation-scene-options/lighting_conditions">lighting_conditions</a><small>tuple[str, ...] · required</small></dt><dd><p>Names of the lighting variants available in this scene.</p></dd></div><div data-key="initial_viewport"><dt><a href="#ref-observation-scene-options/initial_viewport">initial_viewport</a><small>str | None · required</small></dt><dd><p>Name of the selected starting viewpoint, or None when no named viewpoint is selected.</p></dd></div><div data-key="lighting_condition"><dt><a href="#ref-observation-scene-options/lighting_condition">lighting_condition</a><small>str | None · required</small></dt><dd><p>Name of the selected lighting variant, or None when no named variant is selected.</p></dd></div><div data-key="initial_poses"><dt><a href="#ref-observation-scene-options/initial_poses">initial_poses</a><small>tuple[str, ...] · default <code>()</code></small></dt><dd><p>Pose names available for the scene and selected rig. A pose includes a world position and joint rotations.</p></dd></div><div data-key="props"><dt><a href="#ref-observation-scene-options/props">props</a><small>tuple[str, ...] · default <code>()</code></small></dt><dd><p>Available prop identifiers. The list includes compatible attachments and props with a matching scene anchor.</p></dd></div><div data-key="pose_actors"><dt><a href="#ref-observation-scene-options/pose_actors">pose_actors</a><small>dict[str, str] · default <code>&lt;factory&gt;</code></small></dt><dd><p>Maps each available pose name to its required actor.</p></dd></div></dl>
 <h2>Behavior</h2>
 
-<p>Use the available names when configuring a new session. These fields describe initial choices and do not track later camera movements.</p>
+<p>Use <a href="#ref-session-options">SceneCatalog.options</a> to discover choices before a session. During a run, <code>initial_poses</code> and <code>props</code> list available choices. To find the current selection after an edit, read the action receipt under photographic feedback.</p>
+<p>A planner can check the live <a href="#ref-observation-action-schemas">action schemas</a> to see which changes its task permits.</p>
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
@@ -5256,9 +5683,6 @@ with PhysBooth(
     width=720,
     seed=42,
     device=&#x27;gpu&#x27;,
-    preview_preset=&#x27;draft&#x27;,
-    final_preset=&#x27;high&#x27;,
-    final_samples=96,
     simulation={&#x27;noise&#x27;: False, &#x27;handheld_blur&#x27;: False},
 ) as env:
     env.reset()
@@ -5316,8 +5740,7 @@ with PhysBooth(
 <pre class="python"><code>from physbooth import PhysBooth, Recorder
 
 with PhysBooth(scene=&quot;record_shop&quot;, actor=None, device=&quot;gpu&quot;,
-               width=480, seed=42, preview_preset=&quot;draft&quot;,
-               final_preset=&quot;draft&quot;) as env:
+               width=480, seed=42) as env:
     rec = env.attach(Recorder(&quot;session&quot;, images=&quot;all&quot;))
     env.reset()
     env.camera.pan(&quot;left&quot;, 20)
@@ -5578,7 +6001,7 @@ print(page.resolve())</code></pre>
 <p>The second action omits <code>focal_length</code>. Correct it and submit the whole batch again if you still want both actions.</p>
 <pre class="python"><code>from physbooth import PhysBooth, RequestError
 
-with PhysBooth(actor=None, preview_preset=&quot;draft&quot;) as env:
+with PhysBooth(actor=None) as env:
     env.reset()
     try:
         env.planner.apply([
@@ -5642,6 +6065,7 @@ with PhysBooth(actor=None, preview_preset=&quot;draft&quot;) as env:
 <h2>Behavior</h2>
 
 <p>This ValueError exposes a stable code. Inspect the message for context and check the requested scene, viewpoint and lighting names before trying again.</p>
+<p>For <code>POSE_UNAVAILABLE</code> or <code>PROP_UNAVAILABLE</code>, check <a href="#ref-session-options">the installed choices</a> for the selected rig. For <code>PROP_CONFLICT</code>, remove one item that uses the same joint or anchor. For <code>SCENE_VERSION_MISMATCH</code>, install the scene file and metadata from the same release.</p>
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
@@ -5660,7 +6084,7 @@ with PhysBooth(actor=None, preview_preset=&quot;draft&quot;) as env:
 <pre class="python"><code>from physbooth import Equipment, PhysBooth, SimulationError
 
 kit = Equipment(lens=&quot;standard_24_70_f28&quot;)
-with PhysBooth(actor=None, equipment=kit, preview_preset=&quot;draft&quot;) as env:
+with PhysBooth(actor=None, equipment=kit) as env:
     env.reset()
     try:
         env.planner.camera.zoom(200)
@@ -5724,7 +6148,7 @@ with PhysBooth(actor=None, equipment=kit, preview_preset=&quot;draft&quot;) as e
 <h1>Action space</h1>
 <p>Browse the planner’s JSON actions and their <a href="#ref-task/permission-fields">task permissions</a>.
 After reset, check <a href="#ref-observation-action-schemas"><code>env.planner.action_schemas()</code></a>
-for the actions and fields available with the current task, actor and equipment.</p>
+for the actions and fields available with the current task, scene, actor and equipment.</p>
 <div class="action-tools">
 <div class="segments" role="group" aria-label="Filter by action group">
 <button aria-pressed="true">All</button><button aria-pressed="false">Camera</button>
@@ -5773,6 +6197,8 @@ for the actions and fields available with the current task, actor and equipment.
 <tr id="api/set_white_balance"><th scope="row"><a href="#ref-camera-set-white-balance">set_white_balance</a></th><td class="args"><a href="#ref-camera-set-white-balance/mode">mode</a> <a href="#ref-camera-set-white-balance/kelvin">kelvin</a></td><td>Set a color temperature or use automatic white balance.</td><td class="permissions"><a href="#ref-task/isp.white_balance">isp.white_balance</a></td></tr></tbody>
 <tbody data-domain="Actor"><tr><th scope="rowgroup" colspan="4">Actor · Subject</th></tr>
 <tr id="api/set_pose"><th scope="row"><a href="#ref-actor-set-pose">set_pose</a></th><td class="args"><a href="#ref-actor-set-pose/pose">pose</a></td><td>Place, turn or pose the subject.</td><td class="permissions"><small>By parameter</small> <a href="#ref-task/actor.placement">actor.placement</a> <a href="#ref-task/actor.pose">actor.pose</a> <a href="#ref-task/actor.hands">actor.hands</a> <a href="#ref-task/actor.gaze">actor.gaze</a></td></tr>
+<tr id="api/apply_pose_preset"><th scope="row"><a href="#ref-actor-apply-pose-preset">apply_pose_preset</a></th><td class="args"><a href="#ref-actor-apply-pose-preset/preset">preset</a> <a href="#ref-actor-apply-pose-preset/props">props</a></td><td>Place the actor in a saved pose and optionally replace the props.</td><td class="permissions"><a href="#ref-task/actor.placement">actor.placement</a> <a href="#ref-task/actor.pose">actor.pose</a> <a href="#ref-task/actor.hands">actor.hands</a></td></tr>
+<tr id="api/set_props"><th scope="row"><a href="#ref-actor-set-props">set_props</a></th><td class="args"><a href="#ref-actor-set-props/props">props</a></td><td>Replace or clear the props attached to the actor or scene.</td><td class="permissions"><a href="#ref-task/actor.placement">actor.placement</a> <a href="#ref-task/actor.pose">actor.pose</a> <a href="#ref-task/actor.hands">actor.hands</a></td></tr>
 <tr id="api/set_subject_gaze_to_camera"><th scope="row"><a href="#ref-actor-set-subject-gaze-to-camera">set_subject_gaze_to_camera</a></th><td class="args"><span aria-label="No parameters">—</span></td><td>Direct the eyes toward the lens. Requires Genesis 9 (G9).</td><td class="permissions"><a href="#ref-task/actor.gaze">actor.gaze</a></td></tr></tbody>
 <tbody data-domain="Lighting"><tr><th scope="rowgroup" colspan="4">Lighting · Portable lights and modifiers</th></tr>
 <tr id="api/apply_lighting_preset"><th scope="row"><a href="#ref-lighting-apply-lighting-preset">apply_lighting_preset</a></th><td class="args"><a href="#ref-lighting-apply-lighting-preset/preset">preset</a> <a href="#ref-lighting-apply-lighting-preset/body_part">body_part</a> <a href="#ref-lighting-apply-lighting-preset/energy">energy</a> <a href="#ref-lighting-apply-lighting-preset/color_temperature">color_temperature</a> <a href="#ref-lighting-apply-lighting-preset/rotation">rotation</a> <a href="#ref-lighting-apply-lighting-preset/scale">scale</a></td><td>Arrange a lighting setup around the subject.</td><td class="permissions"><a href="#ref-task/lighting.deployment">lighting.deployment</a> <a href="#ref-task/lighting.placement">lighting.placement</a> <a href="#ref-task/lighting.power">lighting.power</a> <a href="#ref-task/lighting.temperature">lighting.temperature</a> <a href="#ref-task/lighting.modifiers">lighting.modifiers</a></td></tr>
@@ -5788,7 +6214,7 @@ for the actions and fields available with the current task, actor and equipment.
   <section id="tasks" data-nav="guides" hidden class="page">
     <div class="kicker">Experiment design</div>
     <h1>Choose a task</h1>
-    <p>Pick a preset to see what your planner can change. The host <a href="#ref-session/initial_placement">places XBot at startup</a> so the same portrait works across tasks.</p>
+    <p>The host loads the <a href="#ref-session-from-preset">on_stage shot</a> in Vintage Theatre. Pick a task to see which controls the planner can use with the same singer.</p>
     <div class="task-panel">
       <div id="choices" role="group" aria-label="Select a task"></div>
       <div aria-live="polite"><h2 id="task-title"></h2><p id="task-info"></p><pre><code id="task-code"></code></pre><a id="task-reference" href="#ref-task/joint">View preset permissions →</a></div>

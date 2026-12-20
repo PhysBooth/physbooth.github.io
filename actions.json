@@ -930,5 +930,45 @@
     "required": [
       "pose"
     ]
+  },
+  "set_props": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "props": {
+        "type": "array",
+        "minItems": 0,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "required": [
+      "props"
+    ]
+  },
+  "apply_pose_preset": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "preset": {
+        "type": "string",
+        "minLength": 1
+      },
+      "props": {
+        "type": "array",
+        "minItems": 0,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "required": [
+      "preset"
+    ]
   }
 }

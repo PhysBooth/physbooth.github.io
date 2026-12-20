@@ -11,7 +11,7 @@ async function initReplay() {
   let move, forwardClip;
   let timer, pulse, index = 0, version = 0, playing = false;
 
-  const data = await fetch('assets/metroloop/camera.json?v=metroLight2').then(r => r.json());
+  const data = await fetch('assets/metroloop/camera.json?v=gpu030').then(r => r.json());
   // Show the selected compensation in aperture priority and the meter in manual.
   const meter = i => {
     const shot = data[i];
@@ -183,7 +183,7 @@ async function initReplay() {
     const request = ++version;
     if (images[i]) return true;
     const next = new Image(1296,864);
-    next.src = 'assets/metroloop/'+data[i].frame+'.jpg?v=metroLight2';
+    next.src = 'assets/metroloop/'+data[i].frame+'.jpg?v=gpu030';
     next.alt = steps[i][4];
     try {
       await next.decode();
@@ -236,12 +236,12 @@ function initSceneStrip() {
   const root = window.panoramaRoot;
   const additions = {moroccan_riad:'Moroccan Riad', vintage_natatorium:'Vintage Natatorium'};
   const titles = {...scenes, ...additions};
-  const keys = ['moroccan_riad','record_shop','vintage_natatorium','hong_kong','kyoto_pagoda_street','amusement_park',
+  const keys = ['vintage_natatorium','moroccan_riad','record_shop','hong_kong','kyoto_pagoda_street','amusement_park',
     'american_classroom','boutique_street','bakery_cafe','curved_staircase'];
   const strip = one('#scene-strip');
   const arrows = all('.scene-arrows button');
   const stage = one('#look'), markers = one('.markers'), spin = one('#spin');
-  const positions = one('#positions'), status = one('.walk-status');
+  const status = one('.walk-status');
   const open = one('#open-view');
   const rad = Math.PI/180;
   const label = name => name.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
@@ -326,7 +326,6 @@ function initSceneStrip() {
     status.hidden = false;
     rotate(rotating);
     markers.replaceChildren();
-    positions.replaceChildren();
     open.href = '#scene/'+selected+'/'+time;
     try {
       if (!catalog) {
@@ -354,14 +353,6 @@ function initSceneStrip() {
       render=next;
       one('#view-name').textContent = titles[selected];
       status.hidden=true;
-      for(const key of Object.keys(views)) {
-        const b=document.createElement('button');
-        b.textContent=key==='default' ? 'Main view' : label(key);
-        b.setAttribute('aria-pressed',String(view===key));
-        b.onclick=()=>select(selected,key);
-        positions.append(b);
-      }
-      positions.hidden=positions.childElementCount<2;
       for(const key of Object.keys(start.links)) {
         const b=document.createElement('button');
         b.dataset.target=key;

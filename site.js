@@ -47,15 +47,25 @@ function glideDivider(range, end, render, duration = 480, done) {
   slides.set(range,requestAnimationFrame(tick));
 }
 
-const blocks = all('[data-reveal]');
 const home = one('#home');
+const scrollCue = one('.scroll-cue');
 const masthead = one('header');
+const chapterHeads = all('.chapters [data-reveal]');
 let frame = 0;
 function updateScroll() {
   frame = 0;
   if (home.hidden) return;
   const height = window.innerHeight;
   const top = masthead.offsetHeight;
+  // Measure the stationary wrappers. Re-arm only after the whole heading
+  // leaves the visible area so a short reversal cannot restart the animation.
+  const bounds = chapterHeads.map(head => head.getBoundingClientRect());
+  chapterHeads.forEach((head, i) => {
+    const box = bounds[i];
+    if (box.top >= height || box.bottom <= top) head.classList.add('pending');
+    else if (box.top < height - 24 && box.bottom > top + 24) head.classList.remove('pending');
+  });
+  scrollCue.classList.toggle('away', window.scrollY > 12);
   const marker = top + height * .25;
   let index = 0;
   chapters.forEach((chapter, i) => {
@@ -66,29 +76,12 @@ function updateScroll() {
     if (i === index) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   });
-  if (reduced.matches) return;
-  // Measure the unmoving wrappers. Transform their children so the scroll distance
-  // stays independent of the animation, including when reversing direction.
-  const fade = Math.min(170, height * .19);
-  const progress = blocks.map(block => {
-    const box = block.getBoundingClientRect();
-    const enter = (height - box.top) / Math.min(fade, box.height * .65 + 32);
-    const exit = (box.bottom - top) / Math.min(fade, box.height * .65 + 32);
-    const hidden = 1 - Math.max(0, Math.min(enter, exit, 1));
-    return enter < exit ? hidden : -hidden;
-  });
-  blocks.forEach((block, i) => {
-    const ratio = progress[i];
-    block.style.setProperty('--offset', (ratio * 52).toFixed(1)+'px');
-    block.style.setProperty('--visibility', (1-Math.abs(ratio)).toFixed(3));
-  });
 }
 function queueScroll() {
   if (!frame) frame = requestAnimationFrame(updateScroll);
 }
 window.addEventListener('scroll', queueScroll, {passive:true});
 window.addEventListener('resize', queueScroll);
-reduced.addEventListener('change', queueScroll);
 document.fonts.ready.then(queueScroll);
 function route() {
   const pages = all('main > section');
@@ -325,17 +318,15 @@ if ('IntersectionObserver' in window) {
   nearby.observe(one('.workbench'));
 }
 
-// The masks describe illustrative plates. A named task uses the SDK preset,
-// including automatic controls and any capabilities beyond the four switches.
 const studies = [
-  [15, 'Joint planning', 'joint', 'Frame the singer from below and add stage lights. Switch to manual exposure for a brighter portrait with less grain.'],
-  [14, 'Microphone still life', null, 'Frame the microphone against the drums. Light the grille from the side and trace its edge in blue. Lower ISO to clean up the shadows.'],
-  [2, 'Viewfinder planning', 'composition_only', 'Move in from the balcony. Focus on the microphone at 70 mm and let the drums fall out of focus.'],
-  [1, 'Subject staging', 'staging_only', 'Place the singer at the microphone with both hands around it. Keep the wide view.'],
-  [3, 'Pose + camera', null, 'Frame the singer on the left, with the drums behind them on the right.'],
-  [4, 'Lighting', 'lighting_only', 'Keep the balcony view. Light the microphone and watch the pool of blue light form on the stage.'],
-  [8, 'Exposure', 'exposure_only', 'Start with the microphone framed and lit. Lower ISO from 3200 to 200 and slow the shutter to 1/30 s. Compare the grain in the curtain.'],
-  [12, 'Lighting + exposure', 'lighting_exposure', 'Light the microphone and bring out the red curtains with a brighter exposure.']
+  [15, 'Joint planning', 'Frame the singer from below and add stage lights. Switch to manual exposure for a brighter portrait with less grain.'],
+  [14, 'Microphone still life', 'Frame the microphone against the drums. Light the grille from the side and trace its edge in blue. Lower ISO to clean up the shadows.'],
+  [2, 'Viewfinder planning', 'Move in from the balcony. Focus on the microphone at 70 mm and let the drums fall out of focus.'],
+  [1, 'Subject staging', 'Place the singer at the microphone with both hands around it. Keep the wide view.'],
+  [3, 'Pose + camera', 'Frame the singer on the left, with the drums behind them on the right.'],
+  [4, 'Lighting', 'Keep the balcony view. Light the microphone and watch the pool of blue light form on the stage.'],
+  [8, 'Exposure', 'Start with the microphone framed and lit. Lower ISO from 3200 to 200 and slow the shutter to 1/30 s. Compare the grain in the curtain.'],
+  [12, 'Lighting + exposure', 'Light the microphone and bring out the red curtains with a brighter exposure.']
 ];
 const studyMenu = one('#studies');
 for (const [mask,name] of studies) studyMenu.add(new Option(name,mask));
@@ -357,37 +348,17 @@ function setControls(mask, {initial=false, fixed=0} = {}) {
     const bit = Number(button.dataset.bit);
     button.disabled = bit !== 0 && !(mask & bit);
   });
-  const fields = [];
   controls.forEach((button, i) => {
-    const on = Boolean(mask & (1 << i));
-    button.setAttribute('aria-checked', String(on));
-    if (on) {
-      const field = button.dataset.field;
-      if (field === 'camera') fields.push('camera.position', 'camera.orientation', 'camera.focal_length');
-      else fields.push(field);
-    }
+    button.setAttribute('aria-checked', String(Boolean(mask & (1 << i))));
   });
   showPlate(initial ? 0 : mask);
   if (!initial) warmChoices();
   const study = studies.find(row => row[0] === mask && (mask!==8 || fixedMask));
   custom.textContent = mask ? 'Custom task' : 'Fixed controls';
   studyMenu.value = study ? String(mask) : 'custom';
-  one('#brief').textContent = study ? study[3] : mask
+  one('#brief').textContent = study ? study[2] : mask
     ? 'Your planner can use the selected controls.'
     : 'Choose a task or enable individual controls.';
-  const preset = study?.[2];
-  if (!preset && (mask & 2) && !(mask & 1)) fields.push('camera.focus');
-  const args = fields.map(key => '    "' + key + '",').join('\n');
-  const task = preset ? '"' + preset + '"' : 'Task(controllable=[' + (args ? '\n' + args + '\n' : '') + '])';
-  one('#permissions').textContent = `from physbooth import PhysBooth${preset ? '' : ', Task'}
-
-task = ${task}
-with PhysBooth(
-    "vintage_theatre", actor=${mask & 1 ? '"XBot"' : 'None'}, initial_viewport="balcony",
-    task=task,
-) as env:
-    env.reset()
-    print(env.planner.available_actions())`;
   queueScroll();
 }
 controls.forEach((button,i) => button.onclick = () => {
@@ -397,7 +368,6 @@ one('#reset-controls').onclick = () => setControls(0);
 one('#enable-controls').onclick = () => setControls(15);
 setControls(15, {initial:true});
 playOnceInView(shotFrame, playShot, () => revision, 1450);
-one('.settings').addEventListener('toggle',queueScroll);
 function buttonPair(selector, handler) {
   const buttons = all(selector);
   buttons.forEach((button,i) => button.onclick = () => {
@@ -642,12 +612,10 @@ for (const [id, description] of Object.entries(tasks)) {
     one('#task-title').textContent = id.replaceAll('_', ' ').replace(/^./, x => x.toUpperCase());
     one('#task-info').textContent = description;
     one('#task-reference').href = '#ref-task/' + id;
-    one('#task-code').textContent = `from physbooth import PhysBooth
+    one('#task-code').textContent = `from physbooth import PhysBooth, SceneCatalog
 
-with PhysBooth(
-    actor="XBot", initial_placement="standing",
-    task="${id}",
-) as env:
+shot = SceneCatalog().shot_presets("vintage_theatre")["on_stage"]
+with PhysBooth.from_preset(shot, task="${id}") as env:
     env.reset()
     print(env.planner.available_actions())`;
   };
@@ -676,7 +644,7 @@ with PhysBooth(
     actor=None,
     initial_viewport="default",
     lighting_condition="${lighting}",
-    camera="full_frame",
+    camera="sony_a7",
     handheld_blur=False,
 ) as env:
     view = env.reset()
@@ -694,7 +662,7 @@ buttonPair('.camera-studies .segments button', index => {
 });
 buttonPair('.sdk-output button', index => {
   all('.sdk-output img').forEach((image,i) => image.hidden = i !== index);
-  one('.sdk-output figcaption').textContent = index ? 'subway.jpg · M · 1/8 s' : 'Auto · 1/520 s · ISO 3200';
+  one('.sdk-output figcaption').textContent = index ? 'subway.jpg · M · 1/8 s' : 'Auto · 1/507 s · ISO 3200';
 });
 
 // Follow the pressed button, including presets selected by the individual switches.

@@ -34,11 +34,11 @@
     'manual-focus': ['ref-camera-camera-meter-human','Meter a body landmark'],
     'manual-flash': ['ref-equipment/on-camera-flash','Flash settings'],
     docs: ['ref-session','All session options'],
-    'sdk-scenes': ['ref-session/initial_viewport','Starting views and lighting'],
+    'sdk-scenes': ['ref-session-shot-presets','Browse shot presets'],
     'sdk-loop': ['ref-task/observation-policy','What your planner can see'],
     tasks: ['ref-task/permission-fields','All task permissions'],
     'sdk-camera': ['api/look_at_body_part','Framing parameters'],
-    'sdk-staging': ['ref-session/optional-staging','Staging options'],
+    'sdk-staging': ['ref-actor-apply-pose-preset','Apply a saved pose'],
     'sdk-lighting': ['ref-equipment/portable-devices','Light types and limits'],
     'sdk-capture': ['ref-session/rendering','Render presets and sample limits'],
     'sdk-replay': ['ref-task/activation-rules','Task changes and checkpoints']
