@@ -356,7 +356,8 @@ function initSceneStrip() {
       for(const key of Object.keys(start.links)) {
         const b=document.createElement('button');
         b.dataset.target=key;
-        b.textContent='↗ '+(key==='default'?'Main view':label(key));
+        b.innerHTML='<svg aria-hidden="true"><use href="#arrow"/></svg>';
+        b.append(key==='default'?'Main view':label(key));
         b.onclick=()=>select(selected,key);
         markers.append(b);
       }

@@ -801,6 +801,9 @@ footer span a{color:var(--muted);font-size:inherit;text-decoration:underline;tex
 .markers,.walk-caption{pointer-events:none}
 .markers button,.walk-status,#spin{background:#0a1014c9;color:white;border-radius:2em;font-size:.82em;padding:.64em 1.05em;pointer-events:auto}
 .markers button,.walk-status{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #ffffff64}
+.markers button{display:flex;align-items:center;gap:.42em}
+.markers button svg{width:1.24em;height:1.24em;stroke-width:2;color:var(--orange);transform:rotate(-45deg);pointer-events:none}
+.markers button:hover svg{color:inherit}
 .walk-status{left:50%;top:50%}
 .walk-status button,.markers button:hover{color:var(--lime)}
 .walk-caption{position:absolute;inset:auto 0 0;padding:2.8em 1.4em 1.3em;background:linear-gradient(transparent,#0a1014de);display:flex;align-items:center;gap:1.4em}
