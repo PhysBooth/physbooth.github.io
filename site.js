@@ -47,6 +47,7 @@ function glideDivider(range, end, render, duration = 480, done) {
   slides.set(range,requestAnimationFrame(tick));
 }
 
+const homeTitle = document.title;
 const home = one('#home');
 const scrollCue = one('.scroll-cue');
 const masthead = one('header');
@@ -96,7 +97,7 @@ function route() {
     if (a.hash === '#' + (current.dataset.nav || current.id)) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  document.title = current === home ? 'PhysBooth — Agentic Photography Simulator'
+  document.title = current === home ? homeTitle
     : current.querySelector('h1').textContent + ' — PhysBooth';
   document.documentElement.classList.remove('start-tour');
   window.sceneTour(current.id === 'scene', anchor, time);
@@ -139,7 +140,6 @@ function plate(mask) {
 const scrub = one('#scrub');
 const shotFrame = one('.shot-frame');
 const readout = all('.shot-readout span');
-// The move is rendered along the camera path for the unlit singer (plates 1 → 3).
 // Let the browser choose a supported stream before it starts downloading.
 function setMoveSources(clip, base) {
   for (const ext of ['mp4', 'webm']) {
@@ -150,51 +150,114 @@ function setMoveSources(clip, base) {
   }
 }
 
-const reframe = one('#reframe');
-setMoveSources(reframe, 'assets/theatre/reframe');
-let cancelReframe;
-function endMove() {
-  cancelReframe?.();
+const singerMove = one('#reframe');
+const micMove = one('#mic-reframe');
+setMoveSources(singerMove, 'assets/theatre/reframe');
+
+function setTransport(button, active, idle = 'Play') {
+  button.setAttribute('aria-pressed', String(active));
+  button.textContent = active ? 'Pause' : idle;
 }
 
-function playReframe(from, done) {
-  // Some mobile browsers defer the first frame until play(), even with auto preload.
+// Each demo has only one requested still. A late decode must not override
+// a pause, a new selection or a timeout, even when reusing a cached image.
+function stillLoader(panel) {
   let timer;
-  function finish(completed) {
-    if (cancelReframe !== cancel) return;
-    cancelReframe = null;
+  function cancel() {
     clearTimeout(timer);
-    reframe.onplaying = reframe.onwaiting = reframe.onended = reframe.onerror = null;
-    reframe.hidden = true;
-    reframe.pause();
-    if (completed) done();
+    timer = null;
+    panel.removeAttribute('aria-busy');
   }
-  const cancel = () => finish(false);
-  const resume = () => finish(true);
-  const wait = () => {
-    clearTimeout(timer);
-    timer = setTimeout(resume, 4500);
-  };
-  cancelReframe = cancel;
-  reframe.poster = from.src;
-  reframe.muted = true;
-  if (reframe.currentTime) reframe.currentTime = 0;
-  reframe.onwaiting = wait;
-  reframe.onplaying = () => {
-    clearTimeout(timer);
-    timer = setTimeout(resume, 3500);
-  };
-  reframe.onended = reframe.onerror = resume;
-  reframe.hidden = false;
-  wait();
-  reframe.play().catch(resume);
+  function load(img, ready, failed) {
+    cancel();
+    if (img.complete && img.naturalWidth) return ready();
+    panel.setAttribute('aria-busy', 'true');
+    img.fetchPriority = 'high';
+    function settle(callback) {
+      if (timer !== request) return;
+      cancel();
+      callback();
+    }
+    const request = setTimeout(() => settle(failed), 10000);
+    timer = request;
+    img.decode().then(() => settle(ready), () => settle(failed));
+  }
+  return {load, cancel};
 }
+
+// Both moves already have their destination still. Watch actual playback
+// progress since a stalled stream does not always fire a waiting event.
+function cameraMove(panel, clip, done, reveal) {
+  let watch;
+  function pause() {
+    clearInterval(watch);
+    watch = null;
+    clip.onplaying = clip.onwaiting = clip.onended = clip.onerror = null;
+    clip.pause();
+    panel.removeAttribute('aria-busy');
+  }
+  function play() {
+    if (watch) return;
+    const start = performance.now();
+    let progressed = start;
+    let position = clip.currentTime;
+    function finish() {
+      if (watch !== run) return;
+      pause();
+      done();
+    }
+    const run = setInterval(() => {
+      const now = performance.now();
+      if (clip.currentTime > position + .02) {
+        position = clip.currentTime;
+        progressed = now;
+        panel.removeAttribute('aria-busy');
+      }
+      if (now - progressed >= 250) panel.setAttribute('aria-busy', 'true');
+      if (now - progressed >= (position > 0 ? 1500 : 3000) || now - start >= 5000) finish();
+    }, 250);
+    watch = run;
+    clip.onwaiting = () => panel.setAttribute('aria-busy', 'true');
+    clip.onplaying = () => {
+      panel.removeAttribute('aria-busy');
+      reveal?.();
+    };
+    clip.onended = clip.onerror = finish;
+    panel.setAttribute('aria-busy', 'true');
+    clip.play().catch(finish);
+  }
+  return {clip, play, pause};
+}
+
+const shotLoader = stillLoader(shotFrame);
+let shotMove, pendingShot;
 let revision = 0;
+
 function stopShot() {
-  endMove();
   clearTimeout(playTimer);
-  playShot.setAttribute('aria-pressed', 'false');
-  playShot.textContent = 'Play';
+  shotMove?.pause();
+  if (pendingShot && playShot.getAttribute('aria-pressed') === 'true') {
+    shotLoader.cancel();
+    pendingShot.paused = true;
+  }
+  setTransport(playShot, false);
+}
+
+function playReframe(clip, from, done) {
+  // The default portrait demo never needs the microphone clip.
+  if (clip === micMove && !clip.firstElementChild) {
+    setMoveSources(clip, 'assets/theatre/microphone');
+  }
+  clip.poster = from.src;
+  clip.muted = true;
+  if (clip.currentTime) clip.currentTime = 0;
+  clip.hidden = false;
+  shotMove = cameraMove(shotFrame, clip, () => {
+    clip.hidden = true;
+    shotMove = null;
+    done();
+  });
+  shotMove.play();
 }
 function enabledSteps() {
   return shotSteps.filter(button => !button.disabled);
@@ -202,8 +265,8 @@ function enabledSteps() {
 function nextStep() {
   return enabledSteps().find(button => Number(button.dataset.bit) & ~shownMask);
 }
-function showStep(bit) {
-  showPlate(selectedMask & (bit ? bit * 2 - 1 : 0));
+function showStep(bit, auto = false) {
+  showPlate(selectedMask & (bit ? bit * 2 - 1 : 0), auto);
 }
 function seek(bit) {
   stopShot();
@@ -213,17 +276,20 @@ shotSteps.forEach(button => button.onclick = () => seek(Number(button.dataset.bi
 scrub.oninput = () => seek(Number(enabledSteps()[scrub.value].dataset.bit));
 playShot.onclick = () => {
   if (playShot.getAttribute('aria-pressed') === 'true') return stopShot();
+  if (shotMove) {
+    setTransport(playShot, true);
+    return shotMove.play();
+  }
+  if (pendingShot?.paused) return showPlate(pendingShot.mask, pendingShot.auto);
   if (!navigator.connection?.saveData) {
     for (const step of enabledSteps()) {
       const bit = Number(step.dataset.bit);
       plate(fixedMask | (bit ? selectedMask & (2*bit-1) : 0));
     }
   }
-  playShot.setAttribute('aria-pressed','true');
-  playShot.textContent = 'Pause';
   const next = nextStep();
-  if (!next) showPlate(0);
-  else showStep(Number(next.dataset.bit));
+  if (!next) showPlate(0, true);
+  else showStep(Number(next.dataset.bit), true);
 };
 // Ignore quick scrolls and defer to any manual changes made before playback.
 function playOnceInView(element, button, getRevision, delay = 400) {
@@ -266,12 +332,25 @@ function updateReadout(el, value) {
   el.animate([highlight, {...highlight, offset:.62}, {}], {duration:1350, easing:'ease-out'});
 }
 
-function showPlate(mask) {
-  endMove();
-  shownMask = mask;
+function showPlate(mask, auto = false) {
+  if (shotMove) {
+    shotMove.pause();
+    shotMove.clip.hidden = true;
+    shotMove = null;
+  }
   const token = ++revision;
   const visible = mask | fixedMask;
   const img = plate(visible);
+  const from = variant;
+  // Only animate a matching pair of ambient-light plates (0 → 2 or 1 → 3).
+  let move;
+  if (!reduced.matches && !navigator.connection?.saveData) {
+    if (visible === 2 && from === plates.get(0)) move = micMove;
+    if (visible === 3 && from === plates.get(1)) move = singerMove;
+  }
+  setTransport(playShot, auto || !!move);
+  pendingShot = {mask, auto};
+  shownMask = mask;
   variantLabel.textContent = '';
   const steps = enabledSteps();
   const activeStep = steps.findLast(b => Number(b.dataset.bit) & mask) || steps[0];
@@ -286,22 +365,13 @@ function showPlate(mask) {
     b.setAttribute('aria-pressed', String(b === activeStep));
   });
 
-  function show() {
-    if (token !== revision) return;
-    shotFrame.removeAttribute('aria-busy');
-    if (!img.naturalWidth) {
-      stopShot();
-      plates.delete(visible);
-      variantLabel.textContent = 'Image unavailable. Select the step again to retry.';
-      return;
-    }
-    const move = !reduced.matches && !navigator.connection?.saveData &&
-      visible === 3 && variant === plates.get(1);
+  shotLoader.load(img, () => {
+    pendingShot = null;
     if (variant !== img) {
       variant.removeAttribute('id');
       img.id = 'variant';
       shotFrame.querySelector('.departing')?.remove();
-      if (!move && !reduced.matches && playShot.getAttribute('aria-pressed')==='true') {
+      if (!move && !reduced.matches && auto) {
         const old = variant.cloneNode();
         old.className = 'departing';
         old.alt = '';
@@ -327,23 +397,22 @@ function showPlate(mask) {
     const next = nextStep();
     shotFrame.classList.toggle('finished', !next && mask !== 0);
     function scheduleNext() {
-      if (token !== revision || playShot.getAttribute('aria-pressed') !== 'true') return;
+      if (token !== revision) return;
+      if (!auto) return setTransport(playShot, false);
       // Hold the framed image briefly after the move, regardless of buffering time.
       const delay = move ? 800 : next ? 1650 : 0;
       playTimer = next
-        ? setTimeout(() => showStep(Number(next.dataset.bit)), delay)
-        : setTimeout(() => showPlate(0), delay + replayDelay);
+        ? setTimeout(() => showStep(Number(next.dataset.bit), true), delay)
+        : setTimeout(() => showPlate(0, true), delay + replayDelay);
     }
-    if (move) playReframe(plates.get(1), scheduleNext);
+    if (move) playReframe(move, from, scheduleNext);
     else scheduleNext();
-  }
-  if (img.complete) return show();
-  shotFrame.setAttribute('aria-busy','true');
-  img.fetchPriority = 'high';
-  img.onload = img.onerror = () => {
-    img.onload = img.onerror = null;
-    show();
-  };
+  }, () => {
+    pendingShot.paused = true;
+    plates.delete(visible);
+    stopShot();
+    variantLabel.textContent = 'Image unavailable. Select the step again to retry.';
+  });
 }
 
 // Only fetch views one click away. Leave bandwidth for a user's next choice.
@@ -355,7 +424,7 @@ if ('IntersectionObserver' in window) {
   const nearby = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     nearby.disconnect();
-    if (!reduced.matches && !navigator.connection?.saveData) reframe.preload = 'auto';
+    if (!reduced.matches && !navigator.connection?.saveData) singerMove.preload = 'auto';
     warmChoices();
   }, {rootMargin: '360px'});
   nearby.observe(one('.workbench'));

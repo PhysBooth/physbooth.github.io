@@ -4,21 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0e1316">
-  <meta name="description" content="PhysBooth is a Python environment for agentic photography. Simulate image formation with measured lens and sensor data and a single-frame Bayer ISP.">
-  <title>PhysBooth — Agentic Photography Simulator</title>
+  <meta name="description" content="PhysBooth is a Python simulation environment for AI photography agents, featuring calibrated cameras, realistic optics, sensor simulation and 50 radiometrically calibrated 3D scenes.">
+  <title>PhysBooth — A Physically Based Simulator for Agentic Photography</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PhysBooth">
+  <meta property="og:url" content="https://physbooth.github.io/">
+  <meta property="og:title" content="PhysBooth — Agentic Photography Simulator">
+  <meta property="og:description" content="Build photography agents in Python with calibrated cameras, realistic lighting and 50 interactive 3D scenes.">
+  <meta property="og:image" content="https://physbooth.github.io/assets/physbooth-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PhysBooth, a simulation environment for agentic photography. A robot holds a camera to its face under teal and orange light.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PhysBooth — Agentic Photography Simulator">
+  <meta name="twitter:description" content="Build photography agents in Python with calibrated cameras, realistic lighting and 50 interactive 3D scenes.">
+  <meta name="twitter:image" content="https://physbooth.github.io/assets/physbooth-share.jpg">
+  <meta name="twitter:image:alt" content="PhysBooth, a simulation environment for agentic photography. A robot holds a camera to its face under teal and orange light.">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="fonts/source-serif-4.woff2" as="font" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" crossorigin>
   <script>if (location.hash === '#scene' || location.hash.startsWith('#scene/')) document.documentElement.classList.add('start-tour')</script>
   <style>.start-tour #home{display:none}</style>
-  <link rel="stylesheet" href="site.css?v=marker1">
+  <link rel="stylesheet" href="site.css?v=playback1">
   <link rel="stylesheet" href="panorama.css?v=spin1">
   <script defer src="readings.js?v=sceneNames1"></script>
   <script data-panorama-root="https://physbooth-pano.songrise.workers.dev/panoramas/" defer src="panorama.js?v=pano50hd1"></script>
   <link rel="stylesheet" href="docs.css?v=quick030">
   <script defer src="docs.js?v=shot1"></script>
-  <script defer src="site.js?v=clips1"></script>
-  <script defer src="home.js?v=clips1"></script>
+  <script defer src="site.js?v=seo1"></script>
+  <script defer src="home.js?v=playback1"></script>
   <script defer src="optics.js?v=pinch85"></script>
 </head>
 <body>
@@ -111,6 +126,7 @@
               <div class="shot-frame">
                 <img id="variant" src="assets/theatre/0.jpg?v=theatreISO3200" width="1440" height="900" alt="Empty stage seen from the balcony">
                 <video id="reframe" hidden aria-hidden="true" muted playsinline preload="none"></video>
+                <video id="mic-reframe" hidden aria-hidden="true" muted playsinline preload="none"></video>
                 <div class="shot-overlay" aria-hidden="true">
                   <div class="shot-readout"><span>A</span><span>1/28 s</span><span>f/4.5</span><span>ISO 320</span><span>37 mm</span><span>Ambient</span></div>
                   <i></i>

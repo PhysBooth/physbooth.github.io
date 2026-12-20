@@ -8,10 +8,25 @@ async function initReplay() {
   const outgoing = route.querySelector('.command');
   const incoming = route.querySelector('.response');
   const readings = one('.loop-data');
-  let move, forwardClip;
+  const loader = stillLoader(panel);
+  let move, forwardClip, pending;
   let timer, pulse, index = 0, version = 0, playing = false;
 
-  const data = await fetch('assets/metroloop/camera.json?v=gpu030').then(r => r.json());
+  control.disabled = true;
+  setTransport(control, false);
+  caption.textContent = '';
+  panel.setAttribute('aria-busy', 'true');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  let data;
+  try {
+    const response = await fetch('assets/metroloop/camera.json?v=gpu030', {signal:controller.signal});
+    if (!response.ok) throw new Error('Recording unavailable');
+    data = await response.json();
+  } finally {
+    clearTimeout(timeout);
+    panel.removeAttribute('aria-busy');
+  }
   // Show the selected compensation in aperture priority and the meter in manual.
   const meter = i => {
     const shot = data[i];
@@ -37,11 +52,11 @@ async function initReplay() {
   const buttons = steps.map(([title,call],i) => {
     const button = document.createElement('button');
     button.innerHTML = '<span>0'+(i+1)+'</span><b>'+title+'</b><code>'+call+'</code>';
-    button.onclick = async () => {
+    button.onclick = () => {
       pause();
       pulse?.cancel();
       pulse = null;
-      if (await loadFrame(i)) show(i);
+      loadFrame(i, false);
     };
     return button;
   });
@@ -77,45 +92,20 @@ async function initReplay() {
   function orbit(next, back) {
     const clip = back ? orbitClip(true) : forwardClip || orbitClip(false);
     forwardClip = null;
-    let loadTimer;
     readings.before(clip);
-    function finish() {
-      if (move?.clip !== clip) return;
-      clearTimeout(loadTimer);
+    const auto = playing;
+    move = cameraMove(panel, clip, () => {
       move = null;
-      clip.pause();
       dissolve(next, clip.ended ? 160 : 560);
-      if (playing) timer = setTimeout(advance, hold);
-    }
-    clip.onplaying = () => {
-      if (move?.clip !== clip) return;
-      clearTimeout(loadTimer);
+      playing = auto;
+      if (auto) timer = setTimeout(advance, hold);
+      else setTransport(control, false);
+    }, () => {
       if (clip.style.opacity === '0') {
         clip.style.opacity = '1';
         clip.animate({opacity:[0,1]}, {duration:130});
       }
-    };
-    clip.onended = clip.onerror = finish;
-    clip.onwaiting = () => {
-      if (!clip.paused && move?.clip === clip) {
-        clearTimeout(loadTimer);
-        loadTimer = setTimeout(finish, 4500);
-      }
-    };
-    move = {
-      clip,
-      play() {
-        clearTimeout(loadTimer);
-        loadTimer = setTimeout(finish, 4500);
-        clip.play().catch(error => {
-          if (error.name !== 'AbortError') finish();
-        });
-      },
-      pause() {
-        clearTimeout(loadTimer);
-        clip.pause();
-      }
-    };
+    });
     move.play();
   }
 
@@ -124,8 +114,8 @@ async function initReplay() {
     clearTimeout(timer);
     pulse?.pause();
     move?.pause();
-    control.textContent = index===last ? 'Replay' : 'Play';
-    control.setAttribute('aria-pressed','false');
+    loader.cancel();
+    setTransport(control, false, index === last ? 'Replay' : 'Play');
   }
 
   function show(i) {
@@ -137,7 +127,8 @@ async function initReplay() {
     const turn = (from===1 && i===2) || (from===2 && i===1);
     if (turn && !move && !reduced.matches && !navigator.connection?.saveData) {
       orbit(next, i===1);
-    } else if (move || from!==i) {
+    } else if (move || from!==i || !next.isConnected) {
+      move?.pause();
       move = null;
       dissolve(next);
     }
@@ -156,8 +147,8 @@ async function initReplay() {
       b.setAttribute('aria-pressed',String(j===i));
     });
     one('#loop-count').textContent = '0'+(i+1)+' / 0'+steps.length;
-    if (!playing) control.textContent = i===last ? 'Replay' : 'Play';
-    else if (i===last) timer = setTimeout(() => show(0), replayDelay);
+    if (!playing) setTransport(control, !!move, i===last ? 'Replay' : 'Play');
+    else if (i===last) timer = setTimeout(() => loadFrame(0, true), replayDelay);
     else if (!move) timer = setTimeout(advance, hold);
   }
 
@@ -179,29 +170,34 @@ async function initReplay() {
   }
 
   // A direct jump can request a frame that playback has never visited.
-  async function loadFrame(i) {
-    const request = ++version;
-    if (images[i]) return true;
-    const next = new Image(1296,864);
-    next.src = 'assets/metroloop/'+data[i].frame+'.jpg?v=gpu030';
-    next.alt = steps[i][4];
-    try {
-      await next.decode();
-    } catch {
-      if (request===version) {
-        pause();
-        caption.textContent = 'Could not load this frame. Select the step to retry.';
-      }
-      return false;
+  function loadFrame(i, auto) {
+    version++;
+    pending = {i, auto};
+    if (images[i]?.complete && !images[i].naturalWidth) images[i] = null;
+    const next = images[i] || new Image(1296,864);
+    if (!images[i]) {
+      next.src = 'assets/metroloop/'+data[i].frame+'.jpg?v=gpu030';
+      next.alt = steps[i][4];
     }
-    if (version!==request) return false;
-    images[i] = next;
-    return true;
+    setTransport(control, true);
+    caption.textContent = steps[index][4];
+    loader.load(next, () => {
+      pending = null;
+      images[i] = next;
+      if (auto && i !== 0) sendStep(i);
+      else show(i);
+    }, () => {
+      images[i] = null;
+      pause();
+      caption.textContent = 'Could not load this frame. Select the step to retry.';
+    });
   }
 
-  async function advance() {
-    const i = index+1;
-    if (!await loadFrame(i) || !playing) return;
+  function advance() {
+    loadFrame(index + 1, true);
+  }
+
+  function sendStep(i) {
     if (i===1 && !forwardClip && !reduced.matches && !navigator.connection?.saveData) {
       forwardClip = orbitClip(false);
     }
@@ -216,19 +212,45 @@ async function initReplay() {
   stopOutside(one('.loop'), pause, .05);
   control.disabled = false;
   control.onclick = () => {
-    if (playing) return pause();
+    if (control.getAttribute('aria-pressed') === 'true') return pause();
+    setTransport(control, true);
+    if (pending) {
+      playing = pending.auto;
+      return loadFrame(pending.i, playing);
+    }
+    if (move) return move.play();
     playing = true;
-    control.textContent = 'Pause';
-    control.setAttribute('aria-pressed','true');
-    if (move) move.play();
-    else if (pulse) pulse.play();
-    else if (index===last) show(0);
+    if (pulse) pulse.play();
+    else if (index===last) loadFrame(0, true);
     else advance();
   };
 
+  // Start the first still's timeout only when its lazy image enters view.
+  // A user action or autoplay takes over the same loader immediately.
+  const initial = version;
+  const firstView = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    firstView.disconnect();
+    if (version !== initial || images[0].naturalWidth) return;
+    loader.load(images[0], () => {}, () => {
+      images[0] = null;
+      pending = {i:0, auto:false};
+      caption.textContent = 'Could not load the first frame. Select Observe to retry.';
+    });
+  });
+  firstView.observe(panel);
   playOnceInView(panel, control, () => version);
 }
-initReplay().catch(() => { one('#loop-caption').textContent = 'Recording unavailable.'; });
+function startReplay() {
+  initReplay().catch(() => {
+    const control = one('#run-loop');
+    one('#loop-caption').textContent = 'Could not load the recording.';
+    setTransport(control, false, 'Retry');
+    control.disabled = false;
+    control.onclick = startReplay;
+  });
+}
+startReplay();
 
 // Use the panorama catalog's projected cube faces and viewpoint bearings.
 // Keep the full-resolution progressive viewer on the Scene page.
