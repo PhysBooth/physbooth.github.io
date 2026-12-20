@@ -47,7 +47,63 @@ function glideDivider(range, end, render, duration = 480, done) {
   slides.set(range,requestAnimationFrame(tick));
 }
 
-const homeTitle = document.title;
+// Only built pages have path entries. The source checkout keeps its hash router.
+const entries = JSON.parse(one('#page-entries')?.textContent || '{}');
+const homeTitle = entries.home?.title || document.title;
+let renderedPath;
+
+function updatePage(current) {
+  const primary = entries[current.id] ? current.id : current.dataset.nav;
+  const entry = entries[primary];
+  document.title = entries[current.id]?.title || (current === home ? homeTitle
+    : current.querySelector('h1').textContent + ' — PhysBooth');
+  if (!entry) return;
+
+  // Keep detailed bookmarks (including scene, lighting and SDK parameters).
+  const hash = location.hash === '#' + primary || location.hash === '#doc' ? '' : location.hash;
+  const path = entry.path + location.search + hash;
+  if (path !== location.pathname + location.search + location.hash) {
+    history.replaceState(history.state, '', path);
+  }
+  renderedPath = entry.path;
+  const canonical = one('link[rel="canonical"]');
+  const url = new URL(entry.path, canonical.href).href;
+  canonical.href = url;
+  one('meta[property="og:url"]').content = url;
+  one('meta[name="description"]').content = entry.description;
+  for (const field of ['title', 'description']) {
+    const value = field === 'title' ? entry.shareTitle : entry.shareDescription;
+    one('meta[property="og:' + field + '"]').content = value;
+    one('meta[name="twitter:' + field + '"]').content = value;
+  }
+  const schema = one('#page-schema');
+  const site = { '@type':'WebSite', name:'PhysBooth', url:new URL('/', url).href };
+  schema.textContent = JSON.stringify({
+    '@context':'https://schema.org', description:entry.description,
+    ...(primary === 'home' ? site : { '@type':'WebPage', name:entry.title, url, isPartOf:site })
+  });
+}
+
+if (entries.home) {
+  // Reuse the demos' navigation handlers, including stop-on-leave and search.
+  const notify = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-page]');
+    if (!link || link.hash || link.target || link.hasAttribute('download') ||
+        event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.href !== location.href) history.pushState(null, '', link.href);
+    notify();
+  });
+  window.addEventListener('popstate', () => {
+    // Native hashchange handles history steps with different fragments.
+    setTimeout(() => {
+      if (location.pathname !== renderedPath) notify();
+    }, 0);
+  });
+}
+
 const home = one('#home');
 const scrollCue = one('.scroll-cue');
 const masthead = one('header');
@@ -88,17 +144,18 @@ function route() {
   const pages = all('main > section');
   const target = location.hash === '#optical-bench' ? one('#optical-bench')
     : chapters.find(p => p.id === location.hash.slice(1));
-  const [pageId, anchor, time] = location.hash.slice(1).split('/');
+  const path = location.pathname.replace(/index\.html$/, '');
+  const root = Object.keys(entries).find(id => entries[id].path === path);
+  const [pageId, anchor, time] = (location.hash.slice(1) || root || 'home').split('/');
   const routeId = pageId === 'doc' ? 'guides' : pageId;
   const current = pages.find(p => p.id === routeId) || home;
   const section = anchor && document.getElementById(pageId + '/' + anchor);
   pages.forEach(p => p.hidden = p !== current);
   for (const a of all('nav a')) {
-    if (a.hash === '#' + (current.dataset.nav || current.id)) a.setAttribute('aria-current', 'page');
+    if ((a.dataset.page || a.hash.slice(1)) === (current.dataset.nav || current.id)) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  document.title = current === home ? homeTitle
-    : current.querySelector('h1').textContent + ' — PhysBooth';
+  updatePage(current);
   document.documentElement.classList.remove('start-tour');
   window.sceneTour(current.id === 'scene', anchor, time);
   if (current.id === 'gallery') showScene();
@@ -131,7 +188,7 @@ function plate(mask) {
   if (!plates.has(mask)) {
     const img = new Image(1440, 900);
     img.fetchPriority = mask === selectedMask ? 'high' : 'low';
-    img.src = 'assets/theatre/' + mask + '.jpg?v=micStudy1';
+    img.src = '/assets/theatre/' + mask + '.jpg?v=micStudy1';
     plates.set(mask, img);
   }
   return plates.get(mask);
@@ -152,7 +209,7 @@ function setMoveSources(clip, base) {
 
 const singerMove = one('#reframe');
 const micMove = one('#mic-reframe');
-setMoveSources(singerMove, 'assets/theatre/reframe');
+setMoveSources(singerMove, '/assets/theatre/reframe');
 
 function setTransport(button, active, idle = 'Play') {
   button.setAttribute('aria-pressed', String(active));
@@ -246,7 +303,7 @@ function stopShot() {
 function playReframe(clip, from, done) {
   // The default portrait demo never needs the microphone clip.
   if (clip === micMove && !clip.firstElementChild) {
-    setMoveSources(clip, 'assets/theatre/microphone');
+    setMoveSources(clip, '/assets/theatre/microphone');
   }
   clip.poster = from.src;
   clip.muted = true;
@@ -658,7 +715,7 @@ async function updateLab() {
   updatePlan();
   const request = ++labRequest;
   const sample = lightSetting();
-  const url = 'assets/ariel/'+sample+'_'+Number(extraStop)+'.jpg?v=isp1219';
+  const url = '/assets/ariel/'+sample+'_'+Number(extraStop)+'.jpg?v=isp1219';
   const next = new Image(960,720);
   next.src = url;
   next.alt = 'Ariel, key light '+(keyOn ? angle.value+'°, radius '+radius.value/100+' m' : 'off')+(extraStop?', +1 EV':', 0 EV');
@@ -693,7 +750,7 @@ buttonPair('.lab-inputs div:first-child button', i => { keyOn=!!i; updateLab(); 
 buttonPair('.lab-inputs div:last-child button', i => { extraStop=!!i; updateLab(); });
 updatePlan();
 labPhoto.addEventListener('error', () => { if (!labRequest) updateLab(); }, {once:true});
-fetch('assets/ariel/lux.json?v=side4').then(response => {
+fetch('/assets/ariel/lux.json?v=side4').then(response => {
   if (!response.ok) throw new Error('Missing illuminance table');
   return response.json();
 }).then(table => {
@@ -746,7 +803,7 @@ function showScene() {
   const scene = selector.value;
   const lighting = switches[0].getAttribute('aria-pressed') === 'true' ? 'day' : 'night';
   const frame = scene + '-' + lighting;
-  one('#capture').src = './scenes/' + frame + '.jpg';
+  one('#capture').src = '/scenes/' + frame + '.jpg';
   one('#capture').alt = scenes[scene] + ' by ' + lighting;
   one('#gallery figcaption').textContent = readings[frame];
   one('#scene-code').textContent = `from physbooth import PhysBooth

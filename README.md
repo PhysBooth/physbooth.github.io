@@ -1,14 +1,31 @@
 # PhysBooth website
 
-Serve this checkout directly. It contains the static site, the generated SDK reference, and the example photographs.
+## Build and preview
+
+Edit `index.html` and the existing scripts and styles. The public site is built from this single source using Git and Python 3.10+ with the standard library.
 
 ```sh
-python -m http.server 6896 --bind 127.0.0.1
+python3 build_site.py
+python3 -m http.server 6895 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the homepage](http://127.0.0.1:6896/). GitHub Pages can serve the repository root with `.nojekyll`. The viewer and homepage read the [panorama catalog](https://physbooth-pano.songrise.workers.dev/panoramas/index.json) and tiles from Cloudflare. To preview another host, change `data-panorama-root` on the panorama script in `index.html`.
+Open [the built site](http://127.0.0.1:6895/). The build copies tracked runtime assets, so add new assets to Git before testing. Keep `dist/` out of Git. Serving the checkout directly on port 6896 still supports the original hash links for development.
 
-The four main links are Home, Scene, Guides and Docs. Direct links to #gallery, #docs, #api and #tasks remain available.
+| Page | Public path | Original link |
+| --- | --- | --- |
+| Home | `/` | `/#home` |
+| Scenes | `/scenes/` | `/#scene` |
+| Guides | `/guides/` | `/#guides` |
+| Quick start | `/quickstart/` | `/#docs` |
+| Python SDK reference | `/docs/` | `/#ref-session` |
+
+Each entry has its own initial HTML, title, description, canonical URL, social metadata and JSON-LD. Other chapters stay in inert templates until JavaScript starts. Keep section IDs stable for bookmarks. Test the five paths directly and use the navigation and Back button to check cross-page links. The sitemap lists only the five canonical paths.
+
+The viewer and homepage read the [panorama catalog](https://physbooth-pano.songrise.workers.dev/panoramas/index.json) and tiles from Cloudflare. To preview another host, change `data-panorama-root` on the panorama script in `index.html`.
+
+## GitHub Pages
+
+The build targets the root of `https://physbooth.github.io/`. For the first deployment, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The Pages workflow builds and publishes `dist/` on pushes to `main` and can also run manually. Publishing the repository root directly only serves the original hash-based site.
 
 ## Documentation
 

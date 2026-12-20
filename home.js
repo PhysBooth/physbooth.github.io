@@ -20,7 +20,7 @@ async function initReplay() {
   const timeout = setTimeout(() => controller.abort(), 10000);
   let data;
   try {
-    const response = await fetch('assets/metroloop/camera.json?v=gpu030', {signal:controller.signal});
+    const response = await fetch('/assets/metroloop/camera.json?v=gpu030', {signal:controller.signal});
     if (!response.ok) throw new Error('Recording unavailable');
     data = await response.json();
   } finally {
@@ -85,7 +85,7 @@ async function initReplay() {
     clip.defaultPlaybackRate = clip.playbackRate = 1 / timeScale;
     clip.setAttribute('aria-hidden','true');
     clip.style.opacity = '0';
-    setMoveSources(clip, 'assets/metroloop/' + (back ? 'return' : 'orbit'));
+    setMoveSources(clip, '/assets/metroloop/' + (back ? 'return' : 'orbit'));
     return clip;
   }
 
@@ -176,7 +176,7 @@ async function initReplay() {
     if (images[i]?.complete && !images[i].naturalWidth) images[i] = null;
     const next = images[i] || new Image(1296,864);
     if (!images[i]) {
-      next.src = 'assets/metroloop/'+data[i].frame+'.jpg?v=gpu030';
+      next.src = '/assets/metroloop/'+data[i].frame+'.jpg?v=gpu030';
       next.alt = steps[i][4];
     }
     setTransport(control, true);
@@ -501,12 +501,12 @@ function initCapabilityMatrix() {
     image.alt = label;
     const version = source.startsWith('camera/lab-') ? 'matrix12b' :
       source.startsWith('reflections/dumbo-') ? 'wet1219' : source.startsWith('reflections/') ? 'reflections1' : 'isp1219';
-    image.src = 'assets/' + source + '?v=' + version;
+    image.src = '/assets/' + source + '?v=' + version;
     try {
       await image.decode();
     } catch (error) {
       if (!source.endsWith('-small.jpg')) throw error;
-      image.src = 'assets/' + source.replace('-small.jpg','.jpg') + '?v=isp1219';
+      image.src = '/assets/' + source.replace('-small.jpg','.jpg') + '?v=isp1219';
       await image.decode();
     }
     return image;
