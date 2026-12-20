@@ -140,12 +140,55 @@ const scrub = one('#scrub');
 const shotFrame = one('.shot-frame');
 const readout = all('.shot-readout span');
 // The move is rendered along the camera path for the unlit singer (plates 1 → 3).
-const reframe = one('#reframe');
-function endMove() {
-  reframe.hidden = true;
-  reframe.pause();
+// Let the browser choose a supported stream before it starts downloading.
+function setMoveSources(clip, base) {
+  for (const ext of ['mp4', 'webm']) {
+    const source = document.createElement('source');
+    source.type = 'video/' + ext;
+    source.src = base + '.' + ext + '?v=clips1';
+    clip.append(source);
+  }
 }
-reframe.onended = reframe.onerror = endMove;
+
+const reframe = one('#reframe');
+setMoveSources(reframe, 'assets/theatre/reframe');
+let cancelReframe;
+function endMove() {
+  cancelReframe?.();
+}
+
+function playReframe(from, done) {
+  // Some mobile browsers defer the first frame until play(), even with auto preload.
+  let timer;
+  function finish(completed) {
+    if (cancelReframe !== cancel) return;
+    cancelReframe = null;
+    clearTimeout(timer);
+    reframe.onplaying = reframe.onwaiting = reframe.onended = reframe.onerror = null;
+    reframe.hidden = true;
+    reframe.pause();
+    if (completed) done();
+  }
+  const cancel = () => finish(false);
+  const resume = () => finish(true);
+  const wait = () => {
+    clearTimeout(timer);
+    timer = setTimeout(resume, 4500);
+  };
+  cancelReframe = cancel;
+  reframe.poster = from.src;
+  reframe.muted = true;
+  if (reframe.currentTime) reframe.currentTime = 0;
+  reframe.onwaiting = wait;
+  reframe.onplaying = () => {
+    clearTimeout(timer);
+    timer = setTimeout(resume, 3500);
+  };
+  reframe.onended = reframe.onerror = resume;
+  reframe.hidden = false;
+  wait();
+  reframe.play().catch(resume);
+}
 let revision = 0;
 function stopShot() {
   endMove();
@@ -252,16 +295,13 @@ function showPlate(mask) {
       variantLabel.textContent = 'Image unavailable. Select the step again to retry.';
       return;
     }
-    const move = !reduced.matches && visible === 3 && variant === plates.get(1) && reframe.readyState >= 3;
+    const move = !reduced.matches && !navigator.connection?.saveData &&
+      visible === 3 && variant === plates.get(1);
     if (variant !== img) {
       variant.removeAttribute('id');
       img.id = 'variant';
       shotFrame.querySelector('.departing')?.remove();
-      if (move) {
-        reframe.currentTime = 0;
-        reframe.hidden = false;
-        reframe.play().catch(() => { if (token === revision) endMove(); });
-      } else if (!reduced.matches && playShot.getAttribute('aria-pressed')==='true') {
+      if (!move && !reduced.matches && playShot.getAttribute('aria-pressed')==='true') {
         const old = variant.cloneNode();
         old.className = 'departing';
         old.alt = '';
@@ -286,13 +326,16 @@ function showPlate(mask) {
     readout.forEach((el,i) => updateReadout(el, values[i]));
     const next = nextStep();
     shotFrame.classList.toggle('finished', !next && mask !== 0);
-    if (playShot.getAttribute('aria-pressed') === 'true') {
-      // A custom sequence can end with the camera move itself.
-      const delay = move ? 2350 : next ? 1650 : 0;
+    function scheduleNext() {
+      if (token !== revision || playShot.getAttribute('aria-pressed') !== 'true') return;
+      // Hold the framed image briefly after the move, regardless of buffering time.
+      const delay = move ? 800 : next ? 1650 : 0;
       playTimer = next
         ? setTimeout(() => showStep(Number(next.dataset.bit)), delay)
         : setTimeout(() => showPlate(0), delay + replayDelay);
     }
+    if (move) playReframe(plates.get(1), scheduleNext);
+    else scheduleNext();
   }
   if (img.complete) return show();
   shotFrame.setAttribute('aria-busy','true');

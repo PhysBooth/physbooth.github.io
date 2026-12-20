@@ -70,7 +70,7 @@ async function initReplay() {
     clip.defaultPlaybackRate = clip.playbackRate = 1 / timeScale;
     clip.setAttribute('aria-hidden','true');
     clip.style.opacity = '0';
-    clip.src = 'assets/metroloop/' + (back ? 'return' : 'orbit') + '.webm?v=metroLight2';
+    setMoveSources(clip, 'assets/metroloop/' + (back ? 'return' : 'orbit'));
     return clip;
   }
 
@@ -99,14 +99,14 @@ async function initReplay() {
     clip.onwaiting = () => {
       if (!clip.paused && move?.clip === clip) {
         clearTimeout(loadTimer);
-        loadTimer = setTimeout(finish, 2500);
+        loadTimer = setTimeout(finish, 4500);
       }
     };
     move = {
       clip,
       play() {
         clearTimeout(loadTimer);
-        loadTimer = setTimeout(finish, 2500);
+        loadTimer = setTimeout(finish, 4500);
         clip.play().catch(error => {
           if (error.name !== 'AbortError') finish();
         });
@@ -134,7 +134,7 @@ async function initReplay() {
     const from = index;
     index = i;
     const next = images[i];
-    const turn = (playing && from===1 && i===2) || (from===2 && i===1);
+    const turn = (from===1 && i===2) || (from===2 && i===1);
     if (turn && !move && !reduced.matches && !navigator.connection?.saveData) {
       orbit(next, i===1);
     } else if (move || from!==i) {
