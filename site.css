@@ -299,6 +299,12 @@ figcaption{margin-top:1em;color:var(--muted);white-space:normal}
   .cap-preview{position:sticky;top:calc(var(--nav) + 1em)}
 }
 .cap-preview img{object-fit:cover}
+.cap-preview .snr-probes{position:absolute;inset:0;width:100%;height:100%;font-family:var(--mono);stroke:none;pointer-events:none;visibility:hidden}
+.cap-preview .comparison[data-snr] .snr-probes{visibility:visible}
+@media (prefers-reduced-motion:no-preference){
+  .cap-preview .comparison[data-snr] .snr-probes{animation:reveal-snr .25s ease-out}
+  @keyframes reveal-snr{from{opacity:0}to{opacity:1}}
+}
 .cap-exposure{font:500 clamp(11px,1.32cqw,.78em)/1.45 var(--mono);color:var(--muted);margin-bottom:.8em;text-wrap:balance}
 .cap-exposure span:last-child::before{content:" · "}
 .cap-preview:not([data-optics]) .cap-exposure{display:none}

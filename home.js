@@ -476,6 +476,8 @@ function initCapabilityMatrix() {
     range.value = value;
     frame.toggleAttribute('data-edge', value === 0 || value === 100);
     frame.style.setProperty('--split',value + '%');
+    // Keep the probes at x = 55.5% clear of the moving divider.
+    frame.toggleAttribute('data-snr', current.hasAttribute('data-sensor') && value <= 51);
     settings.forEach((button,i) => button.setAttribute('aria-pressed',value === (i ? 0 : 100)));
   }
 
@@ -559,6 +561,7 @@ function initCapabilityMatrix() {
     }
     if (current !== overview) current.setAttribute('aria-pressed','false');
     current = button;
+    frame.removeAttribute('data-snr');
     if (current !== overview) current.setAttribute('aria-pressed','true');
     const labels = manual ? focusLabels : [before,after];
     settings.forEach((button,i) => button.textContent = labels[i]);

@@ -39,14 +39,14 @@
   <link rel="preload" href="fonts/inter.woff2" as="font" crossorigin>
   <script>if (location.hash === '#scene' || location.hash.startsWith('#scene/')) document.documentElement.classList.add('start-tour')</script>
   <style>.start-tour #home{display:none}</style>
-  <link rel="stylesheet" href="site.css?v=playback1">
+  <link rel="stylesheet" href="site.css?v=snr1">
   <link rel="stylesheet" href="panorama.css?v=spin1">
   <script defer src="readings.js?v=sceneNames1"></script>
   <script data-panorama-root="https://physbooth-pano.songrise.workers.dev/panoramas/" defer src="panorama.js?v=pano50hd1"></script>
   <link rel="stylesheet" href="docs.css?v=quick030">
   <script defer src="docs.js?v=shot1"></script>
   <script defer src="site.js?v=pages1"></script>
-  <script defer src="home.js?v=pages1"></script>
+  <script defer src="home.js?v=snr1"></script>
   <script defer src="optics.js?v=rainPortrait2"></script>
 </head>
 <body>
@@ -662,7 +662,7 @@
                   <tr>
                     <th scope="row"><button type="button" aria-pressed="false" data-sensor data-crop="8" data-exposure="1/8000 s · ISO 3200" data-tour="7" data-guide="#ref-simulation/noise"
                       data-photos="camera/lab-noise-off.png|camera/lab-noise-on.png" data-split="47" data-before="Noise off" data-after="Noise on"
-                      data-caption="Look into the shadows">Sensor simulation</button></th>
+                      data-caption="See how SNR falls in shadow">Sensor simulation</button></th>
                     <td>—</td><td>—</td><td>✓</td>
                   </tr>
                   <tr>
@@ -680,6 +680,32 @@
               <div class="comparison">
                 <img loading="lazy" alt="Rear sync · 1/16" src="assets/studio/flash-1.jpg?v=isp1219">
                 <img loading="lazy" alt="Flash off" src="assets/studio/flash-0.jpg?v=isp1219">
+                <svg class="snr-probes" viewBox="0 0 320 256" role="img" aria-label=+desc+>
+                  <g fill="#dff45b" font-size="14" text-anchor="middle">
+                    <g transform="translate(177.5 30.5)">
+                      <path d="M5 0H50" stroke="#f9f4e9" stroke-width=".9"/>
+                      <circle r="4.5" fill="#0c1215" stroke="#f9f4e9" stroke-width=".9"/>
+                      <circle r="2.3"/>
+                      <rect x="47" y="-12" width="87" height="24" rx="2" fill="#0c1215" fill-opacity=".94"/>
+                      <text x="90.5" y="5">21.3 dB</text>
+                    </g>
+                    <g transform="translate(177.5 92.5)">
+                      <path d="M5 0H50" stroke="#f9f4e9" stroke-width=".9"/>
+                      <circle r="4.5" fill="#0c1215" stroke="#f9f4e9" stroke-width=".9"/>
+                      <circle r="2.3"/>
+                      <rect x="47" y="-12" width="87" height="24" rx="2" fill="#0c1215" fill-opacity=".94"/>
+                      <text x="90.5" y="5">15.0 dB</text>
+                    </g>
+                    <g transform="translate(177.5 157.5)">
+                      <path d="M5 0H50" stroke="#f9f4e9" stroke-width=".9"/>
+                      <circle r="4.5" fill="#0c1215" stroke="#f9f4e9" stroke-width=".9"/>
+                      <circle r="2.3"/>
+                      <rect x="47" y="-12" width="87" height="24" rx="2" fill="#0c1215" fill-opacity=".94"/>
+                      <text x="90.5" y="5">10.3 dB</text>
+                    </g>
+                    <text x="268" y="14" fill="#f9f4e9" font-size="10" letter-spacing="1">SNR</text>
+                  </g>
+                </svg>
                 <span class="divider" aria-hidden="true"></span>
                 <input type="range" min="0" max="100" value="30" aria-label="Compare flash off and rear sync">
                 <button type="button" class="meter-view" hidden>
