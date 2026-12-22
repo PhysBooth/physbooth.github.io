@@ -153,7 +153,7 @@ def build():
     for name in filter(None, files):
         path = Path(name)
         if not (path.parts[0] in {"assets", "scenes", "fonts"} or
-                name in {"actions.json", ".nojekyll"} or
+                name in {"actions.json", ".nojekyll", "google4cd07c61d4de575a.html"} or
                 (len(path.parts) == 1 and path.suffix in {".css", ".js"})):
             continue
         if (ROOT / path).is_symlink():
