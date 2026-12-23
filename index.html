@@ -1106,6 +1106,7 @@ shot = SceneCatalog().shot_presets(<i>"subway_platform"</i>)[<i>"farewell"</i>]
       <figure><img src="scenes/record_shop-day.jpg" loading="lazy" alt="Record Shop by daylight."><figcaption>default · day</figcaption></figure>
       <figure><img src="scenes/record_shop-night.jpg" loading="lazy" alt="Record Shop under the shop lights at night."><figcaption>default · night</figcaption></figure>
     </div>
+    <p>Already have the scene? <a href="#docs/scene-updates">Check for scene updates</a> before starting a new experiment.</p>
     <h2>Load a shot preset</h2>
     <p>After <a href="#docs">Quick start</a>, install Record Shop and its presets.</p>
     <pre class="shell"><code>python -m physbooth setup scenes record_shop</code></pre>
@@ -1170,6 +1171,7 @@ with PhysBooth.from_preset(shot, lighting_condition="night") as env:
     cam.look_at("head", (0.42, 0.68))
     cam.set_auto_focus(True)
     env.planner.observe().viewfinder.save("framed.jpg")</code></pre>
+    <p>When you move the camera, PhysBooth checks a sphere with a 10 cm radius along its path. A <a href="#ref-camera-truck">sideways move</a> can slide along a wall. An <a href="#ref-camera-orbit">orbit</a> stops at the first obstruction and turns only as far as the camera travelled.</p>
     <p>Run the following examples inside the same <code>with</code> block.</p>
     <details class="try-code"><summary>Focus once and adjust white balance</summary>
     <p>Keep the default joint task and image processing settings. Focus on the head, then compare a fixed color temperature with automatic white balance.</p>
@@ -1329,10 +1331,10 @@ python -m physbooth view runs/portrait --comparison runs/repeated --output runs/
     <h1>Take your first photo</h1>
     <p>Photograph XBot waving at a train on Subway Platform. These examples use a GPU. To run them on a CPU, replace <code>device="gpu"</code> with <code>device="cpu"</code>.</p>
     <h2>01 &nbsp; Install PhysBooth</h2>
-    <p>Use Linux x86-64 and Python 3.10 or later. Open a terminal in the folder containing the SDK wheel.</p>
-    <pre class="shell"><code>python -m pip install ./physbooth-0.3.0-py3-none-any.whl
+    <p>Use Python 3.10 or later on Linux x86-64. Install or upgrade the SDK from <a href="https://pypi.org/project/physbooth/">PyPI</a>.</p>
+    <pre class="shell"><code>python -m pip install --upgrade physbooth
 python -m physbooth setup</code></pre>
-    <p>Setup fetches the starter scenes and presets from <a href="https://huggingface.co/datasets/Ruixiang/PhysBooth">Hugging Face</a> (about 22 MB). It checks for Blender 4.5 LTS with Cycles and installs Blender 4.5.8 if needed. Allow 2.5 GB of free space for a new Blender installation.</p>
+    <p>Setup downloads Subway Platform, Imaging Lab and their supporting assets from <a href="https://huggingface.co/datasets/Ruixiang/PhysBooth">Hugging Face</a>. It reuses a compatible Blender 4.5 LTS installation with Cycles or installs Blender 4.5.18. Allow 2.5 GB of free space for a new Blender installation.</p>
     <p><b>When Mixamo opens,</b> choose <b>X Bot</b> and <b>Y Bot</b> under <a href="https://www.mixamo.com/">Characters</a>. Download each as FBX Binary with skin and no animation. Keep the original filenames in <code>~/Downloads</code>. Setup converts and checks both characters automatically.</p>
     <details class="try-code" id="docs/install">
       <summary>Check the installation or use a different setup</summary>
@@ -1343,12 +1345,22 @@ python -m physbooth setup</code></pre>
 python -m physbooth setup</code></pre>
       <p><b>On a server.</b> Copy both FBX files to one folder, then supply its path.</p>
       <pre class="shell"><code>python -m physbooth setup --source /path/to/downloads</code></pre>
-      <p><b>Studio only.</b> After installing the wheel, run the command below and skip to the <a href="#docs/studio">studio portrait</a>. Omit <code>actor="XBot"</code> to use the built-in mannequin without downloading scenes or characters.</p>
+      <p><b>Studio only.</b> After installing the SDK, run the command below and skip to the <a href="#docs/studio">studio portrait</a>. Omit <code>actor="XBot"</code> to use the built-in mannequin without downloading scenes or characters.</p>
       <pre class="shell"><code>python -m physbooth setup blender</code></pre>
       <p><b>More scenes.</b> Install a scene with its presets or download the full library (about 12 GB).</p>
       <pre class="shell"><code>python -m physbooth setup scenes hong_kong</code></pre>
       <pre class="shell"><code>python -m physbooth setup scenes --all</code></pre>
       <p><b>Genesis 9 loader coming soon.</b> Compatible Genesis 9 <code>.blend</code> files already work.</p>
+    </details>
+    <details class="try-code" id="docs/scene-updates">
+      <summary>Update scenes independently of the SDK · 0.3.1</summary>
+      <p>Setup keeps the scenes and presets in each library on one Hugging Face revision. Adding a scene uses that same revision. To see what is available and preview an update, run</p>
+      <pre class="shell"><code>python -m physbooth setup scenes --list
+python -m physbooth setup scenes --update --dry-run</code></pre>
+      <p>Apply the update to all managed assets in the library, then check the files offline. Setup stops if it finds local edits that would be overwritten. Your Mixamo characters stay separate.</p>
+      <pre class="shell"><code>python -m physbooth setup scenes --update
+python -m physbooth setup scenes --check</code></pre>
+      <p>For a reproducible experiment, keep a <a href="#ref-session/runtime-and-paths">separate library at a specific revision</a>.</p>
     </details>
     <h2 id="docs/subway">02 &nbsp; Take the first shot</h2>
     <p>Load the <code>farewell</code> pose and save your first photograph. We recommend the SDK defaults for all examples on this page. <code>reset()</code> renders a standard preview (up to 64 samples per pixel) and <code>shoot()</code> takes a high-quality photograph (up to 256).</p>
@@ -1492,7 +1504,7 @@ with PhysBooth(actor="XBot", device="gpu", width=480) as env:
       <ellipse cx="10" rx="4" ry="12" fill="currentColor"/>
     </g>
     </defs></svg>
-<section id="ref-session" class="page sdk-ref" data-nav="ref-session" data-version="0.3.0" hidden>
+<section id="ref-session" class="page sdk-ref" data-nav="ref-session" data-version="0.3.1" hidden>
 <h1>PhysBooth</h1>
 <p>Create a host session, select a scene and define what the planner can control. The constructor prepares the configuration. <code>reset()</code> opens a fresh private scene and returns the first observation.</p>
 <details class="signature"><summary>Python signature<span>33 parameters</span></summary><pre><code>PhysBooth(
@@ -1545,6 +1557,7 @@ with PhysBooth(actor="XBot", device="gpu", width=480) as env:
 <table><thead><tr><th scope="col">Preset</th><th scope="col">Preview / final spp</th><th scope="col">Scale</th><th scope="col">Time limit</th></tr></thead><tbody><tr><td>draft</td><td>8 / 32</td><td>Scene</td><td>10 s</td></tr><tr><td>standard</td><td>64 / 64</td><td>80%</td><td>30 s</td></tr><tr><td>high</td><td>256 / 256</td><td>100%</td><td>60 s</td></tr></tbody></table>
 <p>The time limit covers rendering. Scene loading and image processing take additional time. See the <a href="#sdk-capture">capture guide</a> for example images.</p>
 <h2>Runtime and paths</h2>
+<p>To repeat a shot, use the dataset commit recorded in <code>.physbooth/asset-lock.json</code>. Set <code>REVISION</code> to the full commit SHA, then run <code>python -m physbooth setup scenes subway_platform --revision "$REVISION" --assets ./experiment</code> in a terminal. Pass <code>assets="./experiment"</code> to PhysBooth and install any required characters in that library too. See <a href="#docs/scene-updates">scene updates</a> to move an existing library to a newer revision.</p>
 <dl class="spec-list">
 <div data-key="assets"><dt><a href="#ref-session/assets">assets</a><small>str or Path <code>None</code></small></dt><dd><p>Library root. Resolution order is explicit path, <code>PHYSBOOTH_ASSETS</code>, existing <code>assets-local/</code> in the working directory, then <code>$XDG_DATA_HOME/physbooth/assets</code> (normally <code>~/.local/share/physbooth/assets</code>).</p></dd></div>
 <div data-key="blender"><dt><a href="#ref-session/blender">blender</a><small>str or Path <code>None</code></small></dt><dd><p>Blender executable. Falls back to <code>PHYSBOOTH_BLENDER</code>, the user installation from <code>python -m physbooth setup blender</code>, then <code>blender</code> on PATH. SDK sessions never install Blender.</p></dd></div>
@@ -1581,7 +1594,7 @@ with PhysBooth.from_preset(
 <p><code>PhysBooth(...)</code> returns the session. <code>reset()</code> closes any previous worker, initializes the selected scene and returns an <code>Observation</code> with <code>image</code>, <code>camera</code>, <code>results</code> and <code>scene_options</code>. Access planner controls through <code>env.planner</code>.</p>
 <p>Use <code>env.validate()</code> before reset to resolve local assets. <code>env.validate(blender=True)</code> also binds a private scene for inspection. Missing character files raise <code>FileNotFoundError</code>. Invalid configuration can raise <code>ValueError</code> or <code>TypeError</code>. A missing viewport or unsupported lighting condition raises <code>SceneError</code>. For action and checkpoint failures, inspect <a href="#ref-errors-request-error">RequestError</a> or <a href="#ref-errors-simulation-error">SimulationError</a>. Both expose structured feedback through <code>to_dict()</code>.</p>
 </section>
-<section id="ref-simulation" class="page sdk-ref" data-nav="ref-session" data-version="0.3.0" hidden>
+<section id="ref-simulation" class="page sdk-ref" data-nav="ref-session" data-version="0.3.1" hidden>
 <h1>SimulationConfig</h1>
 <p>Choose how PhysBooth converts light into an image. Pass this configuration to <a href="#ref-session/simulation">PhysBooth</a> before reset. It stays fixed across captures, task changes and checkpoint restores.</p>
 <details class="signature" open><summary>Python signature<span>5 parameters</span></summary><pre><code>SimulationConfig(
@@ -1603,6 +1616,8 @@ with PhysBooth.from_preset(
 <p>The <a href="https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx100m7/specifications">RX100 VII</a> uses <a href="https://www.photoreview.com.au/reviews/compact-fixed-lens-cameras/sony-cyber-shot-rx100-vii-dscrx100m7/">Photo Review Imatest results</a> at five focal lengths as a sharpness proxy. Its radial falloff uses the <a href="https://github.com/lensfun/lensfun/blob/master/data/db/compact-sony.xml">shared Lensfun VI/VII profile</a> at the uncropped RAW corner. Distortion correction is omitted. Intermediate aperture limits approximate <a href="https://www.cameralabs.com/sony-rx100-vi-review/">RX100 VI measurements</a>. Near focus interpolates between the lens-front distances of 8 cm and 1 m. The simulation uses a round pupil and the common ISP.</p>
 <p>For Canon RF, the fit uses OpticalLimits full-frame measurements at four field positions. The simulator accounts for the test sensor's sampling pitch separately from the selected body. The <a href="https://opticallimits.com/canon/canon-rf/canon-rf-28-70mm-f-2-usm-l/">28–70 mm f/2</a> uses the 45 MP chart. The other five profiles use 30 MP charts. An APS-C body samples the central part of the same image circle.</p>
 <p>Fujinon GF uses the medium-format image circle. The <a href="https://blog.kasson.com/the-last-word/off-axis-testing-of-the-fuji-23-4-gf-on-the-gfx-100s/">23 mm</a>, <a href="https://blog.kasson.com/gfx-50s/off-axis-testing-of-the-fuji-80-gf-on-the-gfx-100s-2/">80 mm</a> and <a href="https://blog.kasson.com/gfx-50s/off-axis-testing-of-the-fuji-110-2-gf-on-the-gfx-100s/">110 mm</a> fits combine two edge orientations from raw MTF50 tests. The <a href="https://www.photoreview.com.au/reviews/medium_format/fujinon-gf-55mm-f-1-7-r-wr-lens/">55 mm</a> uses a downsampled Imatest chart as a proxy. The fit excludes measurements beyond the sampling limit. The 23 mm and 110 mm use corner losses derived from <a href="https://github.com/lensfun/lensfun/blob/master/data/db/mil-fujifilm.xml">Lensfun</a>. The <a href="https://www.ephotozine.com/article/fujifilm-fujinon-gf-55mm-f-1-7-r-wr-lens-review-36814">55 mm</a> and <a href="https://www.ephotozine.com/article/fujifilm-fujinon-gf-80mm-f-1-7-r-wr-lens-review-35460/performance">80 mm</a> use reported falloff that may include correction.</p>
+<p><strong>Color fringing.</strong> Look for red and blue fringes along high-contrast edges near the corners. PhysBooth shifts the red and blue channels radially relative to green before lens shading and sensor sampling. The Sony FE 24–70 mm f/2.8 GM II uses a calibrated profile. Other non-ideal lenses use that profile as an estimate at the equivalent focal length.</p>
+<p><strong>Light scatter.</strong> A bright point spreads a small fraction of its light across three scales. Of that scattered light, 55% stays in the narrowest halo, 30% in the middle and 15% in the widest. These weights are estimates shared across lenses. The <a href="#ref-equipment/oracle-controls">Oracle lens</a> bypasses both scatter and color fringing.</p>
 <p><strong>Sensor.</strong> The Sony-inspired full-frame and APS-C profiles use ISO 100 photon transfer measurements for the Sony A7 and <a href="https://www.photonstophotos.net/Charts/PTC.htm#Sony%20ILCE-6000">Sony A6000</a>. Their modeled read noise is 4.70 and 7.25 electrons respectively. Canon R5 and R7 profiles use <a href="https://www.photonstophotos.net/Charts/RN_e.htm#Canon%20EOS%20R5_14,Canon%20EOS%20R7_14">Photons to Photos</a> 14-bit ISO 100 input-referred read noise (4.14 and 3.97 electrons) and estimated full-well capacities (49,605 and 25,499 electrons). Both use a nominal 2048 DN pedestal and the common ISP. The <a href="https://www.fujifilm-x.com/global/products/cameras/gfx100s-ii/specifications/">GFX100S II</a> profile uses the <a href="https://www.photonstophotos.net/Charts/RN_e.htm#FujiFilm%20GFX%20100S%20II_16">16-bit ISO 100 series</a> with 3.46 electrons read noise, estimated 41,871 electrons full well and an assumed 4096 DN pedestal. It retains the common ISO range, render grid and ISP, including the selected scene aspect ratio. Film simulations are omitted. The RX100 VII uses <a href="https://www.photonstophotos.net/Charts/RN_e.htm#Sony%20DSC-RX100M7_14">14-bit ISO 100 data</a> with 3.12 electrons of read noise, an estimated 12,338 electrons of full well capacity and an assumed 512 DN pedestal. The phone profile uses <a href="https://doi.org/10.1117/1.JBO.28.8.086003">iPhone 11 RAW measurements</a> at ISO 400. The simulator approximates the response at other ISO settings.</p>
 <p><strong>Image signal processor.</strong> The shared single-frame ISP corrects 80% of the modeled corner loss in EV, reconstructs RGB from Bayer samples with <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/Demosaicing_ICASSP04.pdf">Malvar–He–Cutler demosaicing</a> and reduces noise using the sensor model. White balance, color processing and denoising use simulator settings. The profiles do not reproduce a particular manufacturer's JPEG processing.</p>
 <p><strong>Homepage comparison.</strong> <a href="?comparison=optics#comparison">Compare the calibration target</a> at 50 mm, f/1.4, 1/4000 s and ISO 1600. Both views use the same linear Cycles render and crop. Blender Native uses Blender’s AgX view transform with equivalent exposure. Full pipeline uses the PhysBooth lens, sensor and ISP. The comparison includes differences in tone mapping.</p>
@@ -1649,7 +1664,7 @@ for name, noise, isp in [
 <h2>Configuration conflicts</h2>
 <p><code>PhysBooth</code> also accepts <code>handheld_blur</code> and <code>motion_blur</code> directly. An explicit value must agree with the corresponding simulation field. A <code>SimulationConfig</code> instance carries all defaults, while a dictionary can omit fields. Unknown dictionary keys and non-boolean switches raise <code>ValueError</code>.</p>
 </section>
-<section id="ref-equipment" class="page sdk-ref" data-nav="ref-session" data-version="0.3.0" hidden>
+<section id="ref-equipment" class="page sdk-ref" data-nav="ref-session" data-version="0.3.1" hidden>
 <h1>Equipment</h1>
 <p>Define the camera body, lens, on-camera flash and portable devices available to a session. The <a href="#ref-task">task</a> determines which controls the planner can use within these limits.</p>
 <details class="signature" open><summary>Python signature<span>6 parameters</span></summary><pre><code>Equipment(
@@ -1808,7 +1823,7 @@ for name, noise, isp in [
 </tbody>
 </table>
 <p>Lens profiles apply a near focus limit and optical vignetting automatically. Stopping down reduces corner falloff. APS-C captures the central region of the lens image circle. The macro profile models closer focusing without specifying a reproduction ratio.</p>
-<p>For nineteen prime and zoom profiles, PhysBooth fits the core of the point spread function (PSF) to published sharpness measurements across the frame and aperture range. The <code>generic_zoom</code>, <code>macro_100_f28</code> and <code>phone_dual_zoom</code> profiles use a generic PSF core. PhysBooth models weak scatter separately for these three profiles and the nineteen calibrated lenses. The <a href="#ref-equipment/oracle-controls">Oracle lens</a> preserves geometric defocus without adding a lens PSF or scatter. An optional diffusion filter can still spread light. See <a href="#ref-simulation/imaging-calibration">imaging calibration</a> for the measurements and assumptions.</p>
+<p>For nineteen prime and zoom profiles, PhysBooth fits the core of the point spread function (PSF) to published sharpness measurements across the frame and aperture range. The <code>generic_zoom</code>, <code>macro_100_f28</code> and <code>phone_dual_zoom</code> profiles use a generic PSF core. All 22 profiles also simulate three scales of light scatter and lateral chromatic aberration. The <a href="#ref-equipment/oracle-controls">Oracle lens</a> preserves geometric defocus without adding a lens PSF or scatter. An optional diffusion filter can still spread light. See <a href="#ref-simulation/imaging-calibration">imaging calibration</a> for the measurements and assumptions.</p>
 <p>The RX100 VII compact has a built-in <code>rx100_9_72</code> lens. Choose <code>Equipment(camera="sony_rx100_vii")</code>. It starts at the widest allowed focal length. Zoom in physical millimetres from 9 to 72. The nominal 24–200 mm equivalent is read-only.</p>
 <p>The maximum aperture changes in steps from f/2.8 at 9 mm to f/4.5 at 72 mm. The smallest aperture is f/11. Read <code>env.capabilities["camera"]["min_f_stop_by_focal_mm"]</code> for the lower f-number bound at each zoom breakpoint. Zooming preserves the current f-number when possible and raises it when required, including in composition-only tasks. Zooming back out does not reopen the lens. Explicit aperture requests outside the current interval fail. A zoom exposure uses one f-number valid for the entire sweep.</p>
 <p>The <code>smartphone</code> equipment kit selects the <code>apple_iphone_11</code> body with its integrated <code>phone_dual_zoom</code> lens. The simulator approximates the two rear cameras with one sensor. Focal length and aperture vary continuously between the two endpoints. This model omits sensor switching, parallax and digital cropping.</p>
@@ -1919,7 +1934,7 @@ with PhysBooth(actor=&quot;XBot&quot;, equipment=kit) as env:
 <h2>Validation</h2>
 <p><code>Equipment.parse("portrait").inventory()</code> returns the device list. An unrestricted kit returns <code>None</code>. Device definitions are checked at construction. Camera and lens constraints are resolved against a profile when creating the session. Unknown keys, duplicate IDs and unsupported choices raise <code>ValueError</code>. A task without a compatible mode fails at activation.</p>
 </section>
-<section id="ref-task" class="page sdk-ref" data-nav="ref-session" data-version="0.3.0" hidden>
+<section id="ref-task" class="page sdk-ref" data-nav="ref-session" data-version="0.3.1" hidden>
 <h1>Task</h1>
 <p>Choose the decisions a planner can make. A field can be controllable by the planner, fixed at setup or managed automatically. The active camera, equipment and actor can further narrow the available actions.</p>
 <details class="signature" open><summary>Python signature<span>6 parameters</span></summary><pre><code>Task(
@@ -2032,7 +2047,7 @@ with PhysBooth.from_preset(shot, task=task) as env:
     shutter: auto
 </code></pre>
 </section>
-<section id="ref-camera-adjust-exposure-compensation" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-adjust-exposure-compensation" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>adjust_exposure_compensation</h1>
 <!-- status: ready -->
 <!-- camera/adjust_exposure_compensation -->
@@ -2063,7 +2078,7 @@ with PhysBooth.from_preset(shot, task=task) as env:
 <p><a href="#api/adjust_exposure_compensation">View adjust_exposure_compensation in Action space →</a></p>
 
 </section>
-<section id="ref-camera-camera-meter-human" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-camera-meter-human" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>camera_meter_human</h1>
 <!-- status: ready -->
 
@@ -2130,7 +2145,7 @@ with PhysBooth(
 <p><a href="#api/camera_meter_human">View camera_meter_human in Action space →</a></p>
 
 </section>
-<section id="ref-camera-camera-meter-matrix" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-camera-meter-matrix" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>camera_meter_matrix</h1>
 <!-- status: ready -->
 <!-- camera/camera_meter_matrix -->
@@ -2155,7 +2170,7 @@ with PhysBooth(
 <p><a href="#api/camera_meter_matrix">View camera_meter_matrix in Action space →</a></p>
 
 </section>
-<section id="ref-camera-camera-meter-spot" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-camera-meter-spot" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>camera_meter_spot</h1>
 <!-- status: ready -->
 <!-- camera/camera_meter_spot -->
@@ -2241,7 +2256,7 @@ with PhysBooth(
 <p><a href="#api/camera_meter_spot">View camera_meter_spot in Action space →</a></p>
 
 </section>
-<section id="ref-camera-camera-meter-uv" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-camera-meter-uv" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>camera_meter_uv</h1>
 <!-- status: ready -->
 <!-- camera/camera_meter_uv -->
@@ -2288,7 +2303,7 @@ with PhysBooth(
 <p><a href="#api/camera_meter_uv">View camera_meter_uv in Action space →</a></p>
 
 </section>
-<section id="ref-camera-dolly" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-dolly" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>dolly</h1>
 <!-- status: ready -->
 <!-- camera/dolly -->
@@ -2312,14 +2327,14 @@ with PhysBooth(
 }</code></pre></details>
 <h2>Results and side effects</h2>
 
-<p>The new viewpoint changes perspective. For a tighter crop from the same position, use <a href="#ref-camera-zoom">zoom</a>.</p>
+<p>The camera sweeps a sphere with a 10 cm radius along the move. It can stop short of a wall or slide along it at an angle. The new viewpoint changes perspective. For a tighter crop from the same position, use <a href="#ref-camera-zoom">zoom</a>.</p>
 <h2>Availability</h2>
 <p>Required controls include <code>camera.position</code>. After reset, use <code>env.planner.action_schemas()</code> for current restrictions.</p>
 
 <p><a href="#api/dolly">View dolly in Action space →</a></p>
 
 </section>
-<section id="ref-camera-dolly-zoom" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-dolly-zoom" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>dolly_zoom</h1>
 <!-- status: ready -->
 <!-- camera/dolly_zoom -->
@@ -2401,7 +2416,7 @@ with PhysBooth(
 <p><a href="#api/dolly_zoom">View dolly_zoom in Action space →</a></p>
 
 </section>
-<section id="ref-camera-focus-uv" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-focus-uv" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>focus_uv</h1>
 <!-- status: ready -->
 
@@ -2476,7 +2491,7 @@ with PhysBooth(
 <p><a href="#api/focus_uv">View focus_uv in Action space →</a></p>
 
 </section>
-<section id="ref-camera-look-at-body-part" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-look-at-body-part" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>look_at_body_part</h1>
 <!-- status: ready -->
 <!-- camera/look_at_body_part -->
@@ -2518,7 +2533,7 @@ with PhysBooth(
 <p><a href="#api/look_at_body_part">View look_at_body_part in Action space →</a></p>
 
 </section>
-<section id="ref-camera-orbit" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-orbit" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>orbit</h1>
 <!-- status: ready -->
 
@@ -2558,7 +2573,7 @@ with PhysBooth(
 <h2>Calling the action</h2>
 <pre class="python"><code>env.planner.camera.orbit(direction, degree, subject=&#x27;full_body&#x27;)</code></pre>
 <h2>Parameters</h2>
-<dl class="spec-list"><div data-key="direction"><dt><a href="#ref-camera-orbit/direction">direction</a><small>string · required</small></dt><dd><p>Choose the camera’s initial travel direction. The axes follow the camera’s roll at the start of the move. Use left, right, up or down.</p></dd></div><div data-key="degree"><dt><a href="#ref-camera-orbit/degree">degree</a><small>number · required</small></dt><dd><p>Set the size of the orbit in degrees. Collisions can shorten or deflect the move. Use a nonnegative angle. Set the direction separately.</p></dd></div><div data-key="subject"><dt><a href="#ref-camera-orbit/subject">subject</a><small>string · default <code>&#x27;full_body&#x27;</code></small></dt><dd><p>Choose the pivot on the subject. The camera keeps this point in the same part of the frame along an unobstructed path. Use full_body for the mesh centre or a supported body landmark such as head.</p></dd></div></dl>
+<dl class="spec-list"><div data-key="direction"><dt><a href="#ref-camera-orbit/direction">direction</a><small>string · required</small></dt><dd><p>Choose the camera’s initial travel direction. The axes follow the camera’s roll at the start of the move. Use left, right, up or down.</p></dd></div><div data-key="degree"><dt><a href="#ref-camera-orbit/degree">degree</a><small>number · required</small></dt><dd><p>Set the orbit angle in degrees. The camera stops at the first obstacle along the arc and turns only through the angle travelled. Use a nonnegative angle. Set the direction separately.</p></dd></div><div data-key="subject"><dt><a href="#ref-camera-orbit/subject">subject</a><small>string · default <code>&#x27;full_body&#x27;</code></small></dt><dd><p>Choose the pivot on the subject. The camera keeps this point in the same part of the frame along an unobstructed path. Use full_body for the mesh centre or a supported body landmark such as head.</p></dd></div></dl>
 <details class="signature"><summary>Base JSON schema</summary><pre class="json"><code>{
   &quot;type&quot;: &quot;object&quot;,
   &quot;additionalProperties&quot;: false,
@@ -2584,14 +2599,14 @@ with PhysBooth(
 <figure class="ref-diagram"><img loading="lazy" src="assets/reference/camera/orbit.svg" alt="orbit diagram"></figure>
 <h2>Results and side effects</h2>
 
-<p>The action changes both camera position and orientation. An obstacle can shorten or redirect the move. Check the next viewfinder image to see the framing the camera reached.</p>
+<p>The action changes both camera position and orientation. PhysBooth checks a 10 cm radius sphere along short segments of the arc. If the path is blocked, the camera stops on the arc and turns through the angle it reached. For example, if a wall stops a 30° orbit after 12°, the camera turns 12°.</p>
 <h2>Availability</h2>
 <p>Required controls include <code>camera.position</code>, <code>camera.orientation</code>. This action requires a <a href="#ref-session/initial_placement">placed actor</a>. After reset, use <code>env.planner.action_schemas()</code> for current restrictions.</p>
 
 <p><a href="#api/orbit">View orbit in Action space →</a></p>
 
 </section>
-<section id="ref-camera-pan" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-pan" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>pan</h1>
 <!-- status: ready -->
 <!-- camera/pan -->
@@ -2627,7 +2642,7 @@ with PhysBooth(
 <p><a href="#api/pan">View pan in Action space →</a></p>
 
 </section>
-<section id="ref-camera-pedestal" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-pedestal" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>pedestal</h1>
 <!-- status: ready -->
 <!-- camera/pedestal -->
@@ -2658,7 +2673,7 @@ with PhysBooth(
 <p><a href="#api/pedestal">View pedestal in Action space →</a></p>
 
 </section>
-<section id="ref-camera-place-spherical" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-place-spherical" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>place_spherical</h1>
 <!-- status: ready -->
 <!-- camera/place_spherical -->
@@ -2767,7 +2782,7 @@ with PhysBooth(
 <p><a href="#api/place_spherical">View place_spherical in Action space →</a></p>
 
 </section>
-<section id="ref-camera-roll" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-roll" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>roll</h1>
 <!-- status: ready -->
 <!-- camera/roll -->
@@ -2803,7 +2818,7 @@ with PhysBooth(
 <p><a href="#api/roll">View roll in Action space →</a></p>
 
 </section>
-<section id="ref-camera-rule-of-thirds" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-rule-of-thirds" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>rule_of_thirds</h1>
 <!-- status: ready -->
 <!-- camera/rule_of_thirds -->
@@ -2887,7 +2902,7 @@ with PhysBooth(
 <p><a href="#api/rule_of_thirds">View rule_of_thirds in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-ae-lock" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-ae-lock" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_ae_lock</h1>
 <!-- status: ready -->
 
@@ -2946,7 +2961,7 @@ with PhysBooth(
 <p><a href="#api/set_ae_lock">View set_ae_lock in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-aperture" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-aperture" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_aperture</h1>
 <!-- status: ready -->
 
@@ -3011,7 +3026,7 @@ with PhysBooth(
 <p><a href="#api/set_aperture">View set_aperture in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-auto-focus" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-auto-focus" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_auto_focus</h1>
 <!-- status: ready -->
 <!-- camera/set_auto_focus -->
@@ -3043,7 +3058,7 @@ with PhysBooth(
 <p><a href="#api/set_auto_focus">View set_auto_focus in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-camera-flash" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-camera-flash" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_camera_flash</h1>
 <!-- status: ready -->
 
@@ -3125,7 +3140,7 @@ with PhysBooth(
 <p><a href="#api/set_camera_flash">View set_camera_flash in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-camera-mode" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-camera-mode" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_camera_mode</h1>
 <!-- status: ready -->
 <!-- camera/set_camera_mode -->
@@ -3157,7 +3172,7 @@ with PhysBooth(
 <p><a href="#api/set_camera_mode">View set_camera_mode in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-diffusion-filter" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-diffusion-filter" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_diffusion_filter</h1>
 <!-- status: ready -->
 
@@ -3267,7 +3282,7 @@ with PhysBooth(
 <p><a href="#api/set_diffusion_filter">View set_diffusion_filter in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-exposure-motion" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-exposure-motion" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_exposure_motion</h1>
 <!-- status: ready -->
 <!-- camera/set_exposure_motion -->
@@ -3357,7 +3372,7 @@ with PhysBooth(
 <p><a href="#api/set_exposure_motion">View set_exposure_motion in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-focus-distance" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-focus-distance" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_focus_distance</h1>
 <!-- status: ready -->
 <!-- camera/set_focus_distance -->
@@ -3398,7 +3413,7 @@ if &quot;set_focus_distance&quot; in p.action_schemas():
 <p><a href="#api/set_focus_distance">View set_focus_distance in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-iso" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-iso" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_iso</h1>
 <!-- status: ready -->
 <!-- camera/set_iso -->
@@ -3465,7 +3480,7 @@ with PhysBooth(
 <p><a href="#api/set_iso">View set_iso in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-nd-filter" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-nd-filter" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_nd_filter</h1>
 <!-- status: ready -->
 
@@ -3543,7 +3558,7 @@ with PhysBooth(
 <p><a href="#api/set_nd_filter">View set_nd_filter in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-shutter-speed" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-shutter-speed" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_shutter_speed</h1>
 <!-- status: ready -->
 <!-- camera/set_shutter_speed -->
@@ -3605,7 +3620,7 @@ with PhysBooth(
 <p><a href="#api/set_shutter_speed">View set_shutter_speed in Action space →</a></p>
 
 </section>
-<section id="ref-camera-set-white-balance" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-set-white-balance" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>set_white_balance</h1>
 <!-- status: ready -->
 
@@ -3694,7 +3709,7 @@ with PhysBooth(
 <p><a href="#api/set_white_balance">View set_white_balance in Action space →</a></p>
 
 </section>
-<section id="ref-camera-tilt" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-tilt" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>tilt</h1>
 <!-- status: ready -->
 <!-- camera/tilt -->
@@ -3730,7 +3745,7 @@ with PhysBooth(
 <p><a href="#api/tilt">View tilt in Action space →</a></p>
 
 </section>
-<section id="ref-camera-truck" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-truck" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>truck</h1>
 <!-- status: ready -->
 <!-- camera/truck -->
@@ -3754,14 +3769,14 @@ with PhysBooth(
 }</code></pre></details>
 <h2>Results and side effects</h2>
 
-<p>The camera translates without turning. Nearby objects move farther across the image than distant ones. Check the next preview for the actual displacement.</p>
+<p>The camera translates without turning. Its 10 cm radius collision sphere can slide along a surface or stop the move early. Nearby objects move farther across the image than distant ones. Check the next preview for the actual displacement.</p>
 <h2>Availability</h2>
 <p>Required controls include <code>camera.position</code>. After reset, use <code>env.planner.action_schemas()</code> for current restrictions.</p>
 
 <p><a href="#api/truck">View truck in Action space →</a></p>
 
 </section>
-<section id="ref-camera-zoom" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.0" hidden>
+<section id="ref-camera-zoom" class="page sdk-ref" data-nav="ref-session" data-ref-group="Camera" data-guide="sdk-camera" data-version="0.3.1" hidden>
 <h1>zoom</h1>
 <!-- status: ready -->
 <!-- camera/zoom -->
@@ -3792,7 +3807,7 @@ with PhysBooth(
 <p><a href="#api/zoom">View zoom in Action space →</a></p>
 
 </section>
-<section id="ref-actor-apply-pose-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-actor-apply-pose-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>apply_pose_preset</h1>
 <!-- status: ready -->
 
@@ -3841,7 +3856,7 @@ with PhysBooth.from_preset(shot, initial_pose=None, task=&quot;staging_only&quot
 <p><a href="#api/apply_pose_preset">View apply_pose_preset in Action space →</a></p>
 
 </section>
-<section id="ref-actor-set-pose" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-actor-set-pose" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>set_pose</h1>
 <!-- status: ready -->
 
@@ -4080,7 +4095,7 @@ with PhysBooth.from_preset(shot,
 <p><a href="#api/set_pose">View set_pose in Action space →</a></p>
 
 </section>
-<section id="ref-actor-set-props" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-actor-set-props" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>set_props</h1>
 <!-- status: ready -->
 
@@ -4151,7 +4166,7 @@ with PhysBooth.from_preset(shot, actor=None, initial_pose=None) as env:
 <p><a href="#api/set_props">View set_props in Action space →</a></p>
 
 </section>
-<section id="ref-actor-set-subject-gaze-to-camera" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-actor-set-subject-gaze-to-camera" class="page sdk-ref" data-nav="ref-session" data-ref-group="Actor" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>set_subject_gaze_to_camera</h1>
 <!-- status: ready -->
 
@@ -4209,7 +4224,7 @@ with PhysBooth(
 <p><a href="#api/set_subject_gaze_to_camera">View set_subject_gaze_to_camera in Action space →</a></p>
 
 </section>
-<section id="ref-lighting-apply-lighting-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.0" hidden>
+<section id="ref-lighting-apply-lighting-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.1" hidden>
 <h1>apply_lighting_preset</h1>
 <!-- status: ready -->
 
@@ -4589,7 +4604,7 @@ with PhysBooth(
 <p><a href="#api/apply_lighting_preset">View apply_lighting_preset in Action space →</a></p>
 
 </section>
-<section id="ref-lighting-control-light-group" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.0" hidden>
+<section id="ref-lighting-control-light-group" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.1" hidden>
 <h1>control_light_group</h1>
 <!-- status: ready -->
 
@@ -4681,7 +4696,7 @@ with PhysBooth(
 <p><a href="#api/control_light_group">View control_light_group in Action space →</a></p>
 
 </section>
-<section id="ref-lighting-remove-lighting-device" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.0" hidden>
+<section id="ref-lighting-remove-lighting-device" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.1" hidden>
 <h1>remove_lighting_device</h1>
 <!-- status: ready -->
 <!-- lighting/remove_lighting_device -->
@@ -4713,7 +4728,7 @@ with PhysBooth(
 <p><a href="#api/remove_lighting_device">View remove_lighting_device in Action space →</a></p>
 
 </section>
-<section id="ref-lighting-set-black-flag" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.0" hidden>
+<section id="ref-lighting-set-black-flag" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.1" hidden>
 <h1>set_black_flag</h1>
 <!-- status: ready -->
 
@@ -4812,7 +4827,7 @@ with PhysBooth(
 <p><a href="#api/set_black_flag">View set_black_flag in Action space →</a></p>
 
 </section>
-<section id="ref-lighting-set-light" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.0" hidden>
+<section id="ref-lighting-set-light" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.1" hidden>
 <h1>set_light</h1>
 <!-- status: ready -->
 <!-- lighting/set_light -->
@@ -4943,7 +4958,7 @@ with PhysBooth(
 <p><a href="#api/set_light">View set_light in Action space →</a></p>
 
 </section>
-<section id="ref-lighting-set-reflector" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.0" hidden>
+<section id="ref-lighting-set-reflector" class="page sdk-ref" data-nav="ref-session" data-ref-group="Lighting" data-guide="sdk-lighting" data-version="0.3.1" hidden>
 <h1>set_reflector</h1>
 <!-- status: ready -->
 
@@ -5052,7 +5067,7 @@ with PhysBooth(
 <p><a href="#api/set_reflector">View set_reflector in Action space →</a></p>
 
 </section>
-<section id="ref-session-attach" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-attach" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.attach</h1>
 <!-- status: ready -->
 <!-- session/attach -->
@@ -5068,7 +5083,7 @@ with PhysBooth(
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-close" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-close" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.close</h1>
 <!-- status: ready -->
 <!-- session/close -->
@@ -5084,7 +5099,7 @@ with PhysBooth(
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-from-config" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-from-config" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>PhysBooth.from_config</h1>
 <!-- status: ready -->
 <!-- session/from_config -->
@@ -5100,7 +5115,7 @@ with PhysBooth(
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-from-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<section id="ref-session-from-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.1" hidden>
 <h1>PhysBooth.from_preset</h1>
 <!-- status: ready -->
 
@@ -5124,7 +5139,7 @@ with PhysBooth.from_preset(shot, task=&quot;composition_only&quot;) as env:
 <p><a href="#sdk-scenes">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-initial-viewport" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-initial-viewport" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.initial_viewport</h1>
 <!-- status: ready -->
 <!-- session/`initial_viewport` -->
@@ -5140,7 +5155,7 @@ with PhysBooth.from_preset(shot, task=&quot;composition_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-lighting-condition" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-lighting-condition" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.lighting_condition</h1>
 <!-- status: ready -->
 <!-- session/lighting_condition -->
@@ -5156,7 +5171,7 @@ with PhysBooth.from_preset(shot, task=&quot;composition_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<section id="ref-session-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.1" hidden>
 <h1>SceneCatalog.options</h1>
 <!-- status: ready -->
 
@@ -5177,7 +5192,7 @@ print(options.props)  # Includes paper_boat at the pool anchor.</code></pre>
 <p><a href="#sdk-scenes">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-reset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-reset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.reset</h1>
 <!-- status: ready -->
 <!-- session/reset -->
@@ -5237,7 +5252,7 @@ with PhysBooth(actor=&quot;XBot&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-scene-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-scene-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.scene_options</h1>
 <!-- status: ready -->
 <!-- session/scene_options -->
@@ -5253,7 +5268,7 @@ with PhysBooth(actor=&quot;XBot&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-set-task" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-set-task" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.set_task</h1>
 <!-- status: ready -->
 <!-- session/set_task -->
@@ -5269,7 +5284,7 @@ with PhysBooth(actor=&quot;XBot&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-shot-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<section id="ref-session-shot-preset" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.1" hidden>
 <h1>ShotPreset</h1>
 <!-- status: ready -->
 
@@ -5291,7 +5306,7 @@ with PhysBooth.from_preset(shot, props=[]) as env:
 <p><a href="#sdk-scenes">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-shot-presets" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.0" hidden>
+<section id="ref-session-shot-presets" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-scenes" data-version="0.3.1" hidden>
 <h1>SceneCatalog.shot_presets</h1>
 <!-- status: ready -->
 
@@ -5480,7 +5495,7 @@ for name, shot in shots.items():
 <p><a href="#sdk-scenes">Read the related guide →</a></p>
 
 </section>
-<section id="ref-session-validate" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-session-validate" class="page sdk-ref" data-nav="ref-session" data-ref-group="Session controls" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.validate</h1>
 <!-- status: ready -->
 <!-- session/validate -->
@@ -5496,7 +5511,7 @@ for name, shot in shots.items():
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-action-schemas" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-action-schemas" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.action_schemas</h1>
 <!-- status: ready -->
 <!-- observation/action_schemas -->
@@ -5523,7 +5538,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-apply" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-apply" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.apply</h1>
 <!-- status: ready -->
 <!-- observation/apply -->
@@ -5539,7 +5554,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-available-actions" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-available-actions" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.available_actions</h1>
 <!-- status: ready -->
 <!-- observation/available_actions -->
@@ -5555,7 +5570,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-deployed-devices" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-deployed-devices" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.deployed_devices</h1>
 <!-- status: ready -->
 <!-- observation/deployed_devices -->
@@ -5571,7 +5586,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-observation" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-observation" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>Observation</h1>
 <!-- status: ready -->
 <!-- observation/observation -->
@@ -5587,7 +5602,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-observation-policy" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-observation-policy" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>ObservationPolicy</h1>
 <!-- status: ready -->
 <!-- observation/observation_policy -->
@@ -5603,7 +5618,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-observe" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-observe" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.observe</h1>
 <!-- status: ready -->
 <!-- observation/observe -->
@@ -5619,7 +5634,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-scene-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-scene-options" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>SceneOptions</h1>
 <!-- status: ready -->
 <!-- observation/scene_options -->
@@ -5636,7 +5651,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-shoot" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-shoot" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.shoot</h1>
 <!-- status: ready -->
 <!-- observation/shoot -->
@@ -5652,7 +5667,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-step" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-step" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.step</h1>
 <!-- status: ready -->
 <!-- observation/step -->
@@ -5668,7 +5683,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-task-usage" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-task-usage" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.task_usage</h1>
 <!-- status: ready -->
 <!-- observation/task_usage -->
@@ -5684,7 +5699,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-observation-usage" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-observation-usage" class="page sdk-ref" data-nav="ref-session" data-ref-group="Observations" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.usage</h1>
 <!-- status: ready -->
 <!-- observation/usage -->
@@ -5700,7 +5715,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-checkpoints-release-state" class="page sdk-ref" data-nav="ref-session" data-ref-group="Checkpoints" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-checkpoints-release-state" class="page sdk-ref" data-nav="ref-session" data-ref-group="Checkpoints" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.release_state</h1>
 <!-- status: ready -->
 <!-- checkpoints/release_state -->
@@ -5717,7 +5732,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-checkpoints-restore-state" class="page sdk-ref" data-nav="ref-session" data-ref-group="Checkpoints" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-checkpoints-restore-state" class="page sdk-ref" data-nav="ref-session" data-ref-group="Checkpoints" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.restore_state</h1>
 <!-- status: ready -->
 <!-- checkpoints/restore_state -->
@@ -5734,7 +5749,7 @@ with PhysBooth.from_preset(shot, task=&quot;staging_only&quot;) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-checkpoints-save-state" class="page sdk-ref" data-nav="ref-session" data-ref-group="Checkpoints" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-checkpoints-save-state" class="page sdk-ref" data-nav="ref-session" data-ref-group="Checkpoints" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>env.save_state</h1>
 <!-- status: ready -->
 <!-- checkpoints/save_state -->
@@ -5785,7 +5800,7 @@ with PhysBooth(
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-replay-profiler" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.0" hidden>
+<section id="ref-replay-profiler" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.1" hidden>
 <h1>Profiler</h1>
 <!-- status: ready -->
 <!-- replay/profiler -->
@@ -5801,7 +5816,7 @@ with PhysBooth(
 <p><a href="#sdk-replay">Read the related guide →</a></p>
 
 </section>
-<section id="ref-replay-recorder" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.0" hidden>
+<section id="ref-replay-recorder" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.1" hidden>
 <h1>Recorder</h1>
 <!-- status: ready -->
 <!-- replay/recorder -->
@@ -5829,7 +5844,7 @@ print(rec.path)</code></pre>
 <p><a href="#sdk-replay">Read the related guide →</a></p>
 
 </section>
-<section id="ref-replay-replay" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.0" hidden>
+<section id="ref-replay-replay" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.1" hidden>
 <h1>replay</h1>
 <!-- status: ready -->
 <!-- replay/replay -->
@@ -5854,7 +5869,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-replay">Read the related guide →</a></p>
 
 </section>
-<section id="ref-replay-summary" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.0" hidden>
+<section id="ref-replay-summary" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.1" hidden>
 <h1>profiler.summary</h1>
 <!-- status: ready -->
 <!-- replay/summary -->
@@ -5870,7 +5885,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-replay">Read the related guide →</a></p>
 
 </section>
-<section id="ref-replay-visualize" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.0" hidden>
+<section id="ref-replay-visualize" class="page sdk-ref" data-nav="ref-session" data-ref-group="Recording and replay" data-guide="sdk-replay" data-version="0.3.1" hidden>
 <h1>visualize</h1>
 <!-- status: ready -->
 <!-- replay/visualize -->
@@ -5887,7 +5902,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-replay">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-from-proposal" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-from-proposal" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>env.planner.actor.from_proposal</h1>
 <!-- status: ready -->
 <!-- staging/from_proposal -->
@@ -5903,7 +5918,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-generate" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-generate" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>ProposalProvider.generate</h1>
 <!-- status: ready -->
 <!-- staging/generate -->
@@ -5919,7 +5934,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-lift" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-lift" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>LiftingProvider.lift</h1>
 <!-- status: ready -->
 <!-- staging/lift -->
@@ -5935,7 +5950,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-openai-proposal" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-openai-proposal" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>OpenAIProposal</h1>
 <!-- status: ready -->
 <!-- staging/openai_proposal -->
@@ -5951,7 +5966,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-pose-correction" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-pose-correction" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>PoseCorrection</h1>
 <!-- status: ready -->
 <!-- staging/pose_correction -->
@@ -5967,7 +5982,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-rokoko" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-rokoko" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>Rokoko</h1>
 <!-- status: ready -->
 <!-- staging/rokoko -->
@@ -5983,7 +5998,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-smplestx" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-smplestx" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>SMPLestX</h1>
 <!-- status: ready -->
 <!-- staging/smplestx -->
@@ -5999,7 +6014,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-smplx-pose" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-smplx-pose" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>SMPLXPose</h1>
 <!-- status: ready -->
 <!-- staging/smplx_pose -->
@@ -6015,7 +6030,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-stage" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-stage" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>env.planner.actor.stage</h1>
 <!-- status: ready -->
 <!-- staging/stage -->
@@ -6031,7 +6046,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-stage-result" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-stage-result" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>StageResult</h1>
 <!-- status: ready -->
 <!-- staging/stage_result -->
@@ -6047,7 +6062,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-staging-staging" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.0" hidden>
+<section id="ref-staging-staging" class="page sdk-ref" data-nav="ref-session" data-ref-group="Optional staging" data-guide="sdk-staging" data-version="0.3.1" hidden>
 <h1>Staging</h1>
 <!-- status: ready -->
 <!-- staging/staging -->
@@ -6063,7 +6078,7 @@ print(page.resolve())</code></pre>
 <p><a href="#sdk-staging">Read the related guide →</a></p>
 
 </section>
-<section id="ref-errors-request-error" class="page sdk-ref" data-nav="ref-session" data-ref-group="Exceptions" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-errors-request-error" class="page sdk-ref" data-nav="ref-session" data-ref-group="Exceptions" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>RequestError</h1>
 <!-- status: ready -->
 <!-- errors/request_error -->
@@ -6128,7 +6143,7 @@ with PhysBooth(actor=None) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-errors-scene-error" class="page sdk-ref" data-nav="ref-session" data-ref-group="Exceptions" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-errors-scene-error" class="page sdk-ref" data-nav="ref-session" data-ref-group="Exceptions" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>SceneError</h1>
 <!-- status: ready -->
 <!-- errors/scene_error -->
@@ -6145,7 +6160,7 @@ with PhysBooth(actor=None) as env:
 <p><a href="#sdk-loop">Read the related guide →</a></p>
 
 </section>
-<section id="ref-errors-simulation-error" class="page sdk-ref" data-nav="ref-session" data-ref-group="Exceptions" data-guide="sdk-loop" data-version="0.3.0" hidden>
+<section id="ref-errors-simulation-error" class="page sdk-ref" data-nav="ref-session" data-ref-group="Exceptions" data-guide="sdk-loop" data-version="0.3.1" hidden>
 <h1>SimulationError</h1>
 <!-- status: ready -->
 <!-- errors/simulation_error -->
